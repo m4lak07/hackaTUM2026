@@ -1,1 +1,9 @@
 .board/
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+*.iml
+.DS_Store
+captures/
