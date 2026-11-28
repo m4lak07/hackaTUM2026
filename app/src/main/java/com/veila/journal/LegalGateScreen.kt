@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.veila.R
 import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoBody
+import com.veila.legal.LegalTopic
 import com.veila.region.SafetyNoticeCard
 import com.veila.ui.AppScaffold
 
@@ -30,6 +31,8 @@ import com.veila.ui.AppScaffold
 @Composable
 fun LegalGateScreen(
     info: LegalInfo,
+    /** The topic of the entry about to be captured; null shows all topics. */
+    topic: LegalTopic?,
     onOpenSource: (String) -> Unit,
     onContinue: () -> Unit,
     onBack: () -> Unit,
@@ -42,7 +45,7 @@ fun LegalGateScreen(
         ) {
             SafetyNoticeCard()
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Column(Modifier.padding(16.dp)) { LegalInfoBody(info, onOpenSource) }
+                Column(Modifier.padding(16.dp)) { LegalInfoBody(info, onOpenSource, only = topic) }
             }
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.legal_gate_continue))

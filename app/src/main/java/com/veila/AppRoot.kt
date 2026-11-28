@@ -41,6 +41,7 @@ import com.veila.journal.ShareJournalScreen
 import com.veila.journal.NewEntryScreen
 import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoRepository
+import com.veila.legal.LegalTopic
 import com.veila.legal.LegalInfoScreen
 import com.veila.onboarding.FirstRunNote
 import com.veila.region.Region
@@ -191,6 +192,12 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             BackHandler(onBack = toTypes)
             LegalGateScreen(
                 info = info,
+                topic = when (vm.legalGateFor) {
+                    EntryType.PHOTO -> LegalTopic.PHOTO
+                    EntryType.AUDIO -> LegalTopic.AUDIO
+                    EntryType.MEDICAL -> LegalTopic.MEDICAL
+                    else -> null
+                },
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
                 onContinue = { vm.go(vm.legalGateFor.captureScreen()) },
                 onBack = toTypes,

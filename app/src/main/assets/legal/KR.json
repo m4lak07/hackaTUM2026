@@ -1,8 +1,69 @@
 {
-  "whatToRecord": "",
-  "admissibility": "",
-  "steps": [],
-  "caveats": "",
-  "sourceUrl": null,
-  "checkedOn": null
+ "lastChecked": "28 Nov 2026",
+ "lawyerReviewed": false,
+ "sections": [
+  {
+   "topic": "AUDIO",
+   "statusEn": "Depends who is speaking",
+   "statusDe": "Kommt darauf an, wer spricht",
+   "textEn": "Recording a conversation you take part in is reported as legal. Secretly recording other people's conversations is illegal and can't be used as evidence; courts have made some distinctions. Get advice first.",
+   "textDe": "Ein Gespräch aufzunehmen, an dem du selbst teilnimmst, gilt Berichten zufolge als legal. Gespräche anderer heimlich aufzunehmen ist illegal und kann nicht als Beweis verwendet werden; Gerichte haben dabei einige Unterscheidungen getroffen. Lass dich vorher beraten.",
+   "verified": false,
+   "sources": [
+    {
+     "url": "https://klawguru.com/2014/10/30/is-it-legal-to-secretly-record-a-conversation-in-korea/",
+     "verified": false
+    },
+    {
+     "url": "https://www.koreajoongangdaily.com/opinion/supreme-court-can-protect-those-who-cannot-speak-for-themselves/12932456",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "topic": "PHOTO",
+   "statusEn": "Can help",
+   "statusDe": "Kann helfen",
+   "textEn": "Dated photos of injuries and medical records can be important evidence.",
+   "textDe": "Datierte Fotos von Verletzungen und medizinische Unterlagen können wichtige Beweise sein.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://www.daeryunlaw.com/kr_en/field_new/1914",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "topic": "MEDICAL",
+   "statusEn": "Ideally within 72 hours",
+   "statusDe": "Am besten innerhalb von 72 Stunden",
+   "textEn": "Sunflower Centers offer medical, counselling and legal support and collect evidence, ideally within 72 hours. Seek help even if later.",
+   "textDe": "Sunflower Centers bieten medizinische Hilfe, Beratung und rechtliche Unterstützung und sichern Beweise, am besten innerhalb von 72 Stunden. Hol dir auch später noch Hilfe.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://view.asiae.co.kr/en/article/2026071212272625444",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "labelEn": "Police",
+   "labelDe": "Polizei",
+   "number": "112"
+  },
+  {
+   "labelEn": "Emergency (ambulance)",
+   "labelDe": "Notruf (Rettungsdienst)",
+   "number": "119"
+  },
+  {
+   "labelEn": "Women's emergency line",
+   "labelDe": "Notruf für Frauen",
+   "number": "1366"
+  }
+ ]
 }

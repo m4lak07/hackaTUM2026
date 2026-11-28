@@ -1,8 +1,52 @@
 {
-  "whatToRecord": "",
-  "admissibility": "",
-  "steps": [],
-  "caveats": "Recording private speech without permission can be a crime.",
-  "sourceUrl": "https://www.gesetze-im-internet.de/stgb/__201.html",
-  "checkedOn": null
+ "lastChecked": "28 Nov 2026",
+ "lawyerReviewed": false,
+ "sections": [
+  {
+   "topic": "AUDIO",
+   "statusEn": "Can be a crime",
+   "statusDe": "Kann strafbar sein",
+   "textEn": "Recording private speech without permission, or sharing that recording, can mean up to 3 years in prison. A court may still use it in some cases. Get advice first.",
+   "textDe": "Private Gespräche ohne Erlaubnis aufzunehmen oder eine solche Aufnahme weiterzugeben, kann mit bis zu 3 Jahren Freiheitsstrafe bestraft werden. Ein Gericht kann sie in manchen Fällen trotzdem verwenden. Lass dich vorher beraten.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://www.gesetze-im-internet.de/stgb/__201.html",
+     "verified": true
+    },
+    {
+     "url": "https://dost-rechtsanwalt.de/heimliche-tonaufnahme-beweismittel/",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "topic": "PHOTO",
+   "statusEn": "Can help",
+   "statusDe": "Kann helfen",
+   "textEn": "Photos can be evidence. A medical record may carry more weight.",
+   "textDe": "Fotos können Beweismittel sein. Ein ärztlicher Befund kann mehr Gewicht haben.",
+   "verified": false,
+   "sources": [
+    {
+     "url": "https://mieterschutz.bund.de/WebS/hilfeinfo/DE/EigeneRechteKennen/Strafverfahren/Strafverfahren_node.html",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "topic": "MEDICAL",
+   "statusEn": "As soon as you can",
+   "statusDe": "So bald wie möglich",
+   "textEn": "Injuries and traces can be secured without reporting to police first.",
+   "textDe": "Verletzungen und Spuren können gesichert werden, ohne vorher Anzeige bei der Polizei zu erstatten.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tu-dresden.de/med/mf/rem/das-institut/gewaltschutzambulanz/vertrauliche-spurensicherung",
+     "verified": true
+    }
+   ]
+  }
+ ]
 }

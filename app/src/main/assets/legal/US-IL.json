@@ -1,8 +1,75 @@
 {
-  "whatToRecord": "",
-  "admissibility": "",
-  "steps": [],
-  "caveats": "",
-  "sourceUrl": null,
-  "checkedOn": null
+ "lastChecked": "28 Nov 2026",
+ "lawyerReviewed": false,
+ "sections": [
+  {
+   "topic": "AUDIO",
+   "statusEn": "Can be a crime",
+   "statusDe": "Kann strafbar sein",
+   "textEn": "Secretly recording a private conversation generally needs everyone's consent. A narrow exception has conditions. Get advice first.",
+   "textDe": "Ein privates Gespräch heimlich aufzunehmen, erfordert in der Regel die Zustimmung aller Beteiligten. Es gibt eine enge Ausnahme mit Bedingungen. Lass dich vorher beraten.",
+   "verified": false,
+   "sources": [
+    {
+     "url": "https://www.rcfp.org/reporters-recording-guide/illinois/",
+     "verified": false
+    },
+    {
+     "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072000050K14-3.htm",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "topic": "PHOTO",
+   "statusEn": "Can help",
+   "statusDe": "Kann helfen",
+   "textEn": "For an order of protection, dated photos of injuries and medical reports can be evidence.",
+   "textDe": "Für eine Schutzanordnung (order of protection) können datierte Fotos von Verletzungen und ärztliche Berichte Beweismittel sein.",
+   "verified": false,
+   "sources": [
+    {
+     "url": "https://www.kendallcountyil.gov/offices/state-s-attorney/victim-services/illinois-domestic-violence-act",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "topic": "MEDICAL",
+   "statusEn": "As soon as you can",
+   "statusDe": "So bald wie möglich",
+   "textEn": "The medical forensic exam is free and you don't have to report to police to get it. Hospitals notify police, but you don't have to speak to them.",
+   "textDe": "Die rechtsmedizinische Untersuchung ist kostenlos, und du musst dafür keine Anzeige bei der Polizei erstatten. Krankenhäuser informieren die Polizei, aber du musst nicht mit ihr sprechen.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://illinoisattorneygeneral.gov/Page-Attachments/MandatoryNoticeForSurvivorsOfSexualAssaultFormA.pdf",
+     "verified": false
+    },
+    {
+     "url": "https://www.northwestern.edu/csaw/help-now/emergency-care-for-sexual-assault.html",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "labelEn": "Emergency",
+   "labelDe": "Notruf",
+   "number": "911"
+  },
+  {
+   "labelEn": "Chicago Rape Crisis Hotline (all genders)",
+   "labelDe": "Chicago Rape Crisis Hotline (alle Geschlechter)",
+   "number": "888-293-2080",
+   "notYetVerified": true
+  },
+  {
+   "labelEn": "Illinois Domestic Violence Hotline",
+   "labelDe": "Illinois Domestic Violence Hotline",
+   "number": "877-863-6338",
+   "notYetVerified": true
+  }
+ ]
 }

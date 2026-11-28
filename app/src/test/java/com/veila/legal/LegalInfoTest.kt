@@ -1,54 +1,48 @@
 package com.veila.legal
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
-/** Mirrors the real per-region JSON assets under app/src/main/assets/legal, verbatim. */
+/** Checks the real per-place JSON assets under app/src/main/assets/legal. */
 class LegalInfoTest {
-    private val de = """
-        {"whatToRecord":"","admissibility":"","steps":[],
-         "caveats":"Recording private speech without permission can be a crime.",
-         "sourceUrl":"https://www.gesetze-im-internet.de/stgb/__201.html","checkedOn":null}
-    """.trimIndent()
+    private val codes = listOf("DE", "NL", "IN", "KR", "US-IL")
+    private fun load(code: String) = parseLegalInfo(File("src/main/assets/legal/$code.json").readText())
 
-    private val nl = """
-        {"whatToRecord":"","admissibility":"","steps":[],
-         "caveats":"Recording a conversation you take part in is not a crime; do not record others' conversations.",
-         "sourceUrl":"https://lawandmore.nl/undercover-opnames-en-heimelijk-filmen-als-bewijs-toegestaan-of-niet/","checkedOn":null}
-    """.trimIndent()
-
-    private val empty = """
-        {"whatToRecord":"","admissibility":"","steps":[],"caveats":"","sourceUrl":null,"checkedOn":null}
-    """.trimIndent()
-
-    @Test fun everyRegionIsCheckedOnNull() {
-        listOf(de, nl, empty).forEach { assertNull(parseLegalInfo(it).checkedOn) }
+    @Test fun everyPlaceHasTheSameThreeSectionsInOrder() {
+        codes.forEach { code ->
+            val info = load(code)
+            assertEquals(code, listOf(LegalTopic.AUDIO, LegalTopic.PHOTO, LegalTopic.MEDICAL), info.sections.map { it.topic })
+            assertEquals(code, "28 Nov 2026", info.lastChecked)
+            assertFalse(code, info.lawyerReviewed)
+            assertEquals(LegalStatus.NOT_YET_VERIFIED, legalStatus(info))
+            info.sections.forEach { s ->
+                listOf(s.statusEn, s.statusDe, s.textEn, s.textDe).forEach { assertTrue("$code ${s.topic}", it.isNotBlank()) }
+                assertTrue("$code ${s.topic}", s.sources.isNotEmpty() && s.sources.all { it.url.startsWith("https://") })
+                // A section counts as verified only if at least one of its sources was confirmed.
+                if (s.verified) assertTrue("$code ${s.topic}", s.sources.any { it.verified })
+            }
+        }
     }
 
-    @Test fun germanyAndNetherlandsHaveDraftCaveatsAndASource() {
-        val germany = parseLegalInfo(de)
-        assertTrue(germany.caveats.isNotBlank())
-        assertEquals("https://www.gesetze-im-internet.de/stgb/__201.html", germany.sourceUrl)
-        assertEquals(LegalStatus.NOT_YET_VERIFIED, legalStatus(germany))
-
-        val netherlands = parseLegalInfo(nl)
-        assertTrue(netherlands.caveats.isNotBlank())
-        assertEquals(LegalStatus.NOT_YET_VERIFIED, legalStatus(netherlands))
+    @Test fun newPlacesListTheirOwnNumbersWithoutSeparateMensLines() {
+        listOf("IN", "KR", "US-IL").forEach { code ->
+            val numbers = load(code).numbers
+            assertTrue(code, !numbers.isNullOrEmpty())
+            assertFalse(code, numbers!!.any { Regex("""\bmen\b""", RegexOption.IGNORE_CASE).containsMatchIn(it.labelEn) })
+        }
+        // Munich and Amsterdam keep using the place's standard numbers.
+        assertNull(load("DE").numbers)
+        assertNull(load("NL").numbers)
     }
 
-    @Test fun regionsWithNothingDraftedWarnThatAudioMayBeIllegal() {
-        val info = parseLegalInfo(empty)
+    @Test fun placesWithNothingDraftedWarnThatAudioMayBeIllegal() {
+        val info = parseLegalInfo("{}")
         assertTrue(info.isEmpty)
         assertEquals(LegalStatus.NO_CONTENT_AUDIO_WARNING, legalStatus(info))
-    }
-
-    @Test fun missingFieldsDecodeToEmptyDefaultsNotCrashes() {
-        val minimal = parseLegalInfo("{}")
-        assertEquals("", minimal.caveats)
-        assertNull(minimal.sourceUrl)
-        assertNull(minimal.checkedOn)
-        assertTrue(minimal.isEmpty)
+        assertNull(info.lastChecked)
     }
 }

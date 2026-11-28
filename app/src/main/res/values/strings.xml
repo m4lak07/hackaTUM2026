@@ -121,12 +121,14 @@
 
     <string name="card_source">Open source</string>
 
-    <string name="legal_not_yet_verified">Not yet verified. This is draft text, not checked by a lawyer - it may be wrong or incomplete.</string>
+    <string name="legal_sample_warning">Sample text for testing. It may be wrong or incomplete and is not legal advice. Check with a lawyer or an advice service before you act on it.</string>
+    <string name="legal_topic_audio">Audio recording</string>
+    <string name="legal_topic_photo">Photo of injuries or damage</string>
+    <string name="legal_topic_medical">Medical examination</string>
+    <string name="legal_section_not_verified">Not yet verified</string>
+    <string name="legal_source_not_verified">Open source (not yet verified)</string>
+    <string name="legal_not_yet_verified_short">not yet verified</string>
     <string name="legal_no_content_warning">Nothing has been checked for this place yet. Audio recording may be illegal here - get advice first.</string>
-    <string name="legal_what_to_record">What you may record</string>
-    <string name="legal_admissibility">Whether it can be used as evidence</string>
-    <string name="legal_steps">What to do</string>
-    <string name="legal_caveats">Things to know</string>
     <string name="legal_info_link">See legal information</string>
 
 
@@ -207,4 +209,6 @@
     <string name="share_confirm_yes">Share</string>
     <string name="share_email_subject">Journal</string>
     <string name="share_email_body">My journal is attached.</string>
+    <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
+    <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
 </resources>

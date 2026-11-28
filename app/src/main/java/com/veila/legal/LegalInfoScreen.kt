@@ -29,6 +29,7 @@ import com.veila.ui.AppScaffold
 fun LegalInfoScreen(
     region: Region?,
     info: LegalInfo,
+    /** The place's standard numbers; used when the legal file doesn't list its own. */
     numbers: List<RegionNumber>,
     onOpenSource: (String) -> Unit,
     onCallNumber: (String) -> Unit,
@@ -48,12 +49,21 @@ fun LegalInfoScreen(
                 Column(Modifier.padding(12.dp)) { LegalInfoBody(info, onOpenSource) }
             }
             Text(stringResource(R.string.legal_info_help_title), style = MaterialTheme.typography.titleMedium)
-            numbers.forEach { n ->
-                Column {
+            val own = info.numbers
+            if (own != null) {
+                own.forEach { n ->
                     OutlinedButton(onClick = { onCallNumber(n.number) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("${n.label}: ${n.number}")
+                        Text("${legalNumberLabel(n)}: ${n.number}")
                     }
-                    n.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
+            } else {
+                numbers.forEach { n ->
+                    Column {
+                        OutlinedButton(onClick = { onCallNumber(n.number) }, modifier = Modifier.fillMaxWidth()) {
+                            Text("${n.label}: ${n.number}")
+                        }
+                        n.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    }
                 }
             }
         }

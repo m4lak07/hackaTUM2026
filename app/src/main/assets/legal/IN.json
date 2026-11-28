@@ -1,8 +1,77 @@
 {
-  "whatToRecord": "",
-  "admissibility": "",
-  "steps": [],
-  "caveats": "",
-  "sourceUrl": null,
-  "checkedOn": null
+ "lastChecked": "28 Nov 2026",
+ "lawyerReviewed": false,
+ "sections": [
+  {
+   "topic": "AUDIO",
+   "statusEn": "May be used",
+   "statusDe": "Kann verwendet werden",
+   "textEn": "The Supreme Court allowed a secretly recorded call between spouses as evidence in a divorce case. This does not mean secret recording is always legal. Get advice first.",
+   "textDe": "Der Oberste Gerichtshof hat ein heimlich aufgenommenes Telefonat zwischen Eheleuten in einem Scheidungsverfahren als Beweis zugelassen. Das heißt nicht, dass heimliches Aufnehmen immer legal ist. Lass dich vorher beraten.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://www.livelaw.in/top-stories/secretly-recorded-telephonic-conversation-of-spouse-admissible-in-matrimonial-cases-supreme-court-297390",
+     "verified": true
+    },
+    {
+     "url": "https://www.legalserviceindia.com/Legal-Articles/?p=31785",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "topic": "PHOTO",
+   "statusEn": "Keep originals",
+   "statusDe": "Originale aufbewahren",
+   "textEn": "Electronic files may need a Section 63 certificate to be used in court. Keep the original files and device.",
+   "textDe": "Elektronische Dateien brauchen vor Gericht unter Umständen eine Bescheinigung nach Section 63. Bewahre die Originaldateien und das Gerät auf.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://blog.ipleaders.in/electronic-evidence-under-the-bsa-2023/",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "topic": "MEDICAL",
+   "statusEn": "As soon as you can",
+   "statusDe": "So bald wie möglich",
+   "textEn": "No police report (FIR) is needed for the exam, and treatment is free. Doctors must still inform the police. You can refuse all or part of the exam.",
+   "textDe": "Für die Untersuchung ist keine Anzeige bei der Polizei (FIR) nötig, und die Behandlung ist kostenlos. Ärztinnen und Ärzte müssen die Polizei trotzdem informieren. Du kannst die ganze Untersuchung oder Teile davon ablehnen.",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://nyaaya.org/?p=344",
+     "verified": true
+    },
+    {
+     "url": "https://nyaaya.org/themes/crime-and-violence/page/5/",
+     "verified": true
+    },
+    {
+     "url": "https://services.bis.gov.in/tmp/1734019714.pdf",
+     "verified": false
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "labelEn": "Police",
+   "labelDe": "Polizei",
+   "number": "100"
+  },
+  {
+   "labelEn": "Emergency",
+   "labelDe": "Notruf",
+   "number": "112"
+  },
+  {
+   "labelEn": "Women's helpline",
+   "labelDe": "Hilfetelefon für Frauen",
+   "number": "181"
+  }
+ ]
 }
