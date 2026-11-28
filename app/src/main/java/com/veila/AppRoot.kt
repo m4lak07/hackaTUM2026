@@ -16,6 +16,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.veila.core.LOCATION_PERMISSIONS
 import com.veila.core.LocationHelper
 import com.veila.decoy.CalculatorLanding
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.veila.decoy.onSwipeUp
 import com.veila.emergency.ContactChannel
 import com.veila.emergency.ContactEditScreen
 import com.veila.emergency.EmergencyScreen
@@ -67,15 +77,38 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
-    val tab = vm.screen.shellTab(vm.contactReturn)
+    // Switching between the calculator and the app slides the new side up from the bottom,
+    // like the swipe. Moves within the app (same content key) are not animated.
+    AnimatedContent(
+        targetState = vm.screen,
+        contentKey = { it == Screen.CALCULATOR },
+        transitionSpec = {
+            slideInVertically(tween(SWIPE_MS)) { it } togetherWith slideOutVertically(tween(SWIPE_MS)) { -it }
+        },
+        label = "calculator-swipe",
+    ) { screen ->
+        if (screen == Screen.CALCULATOR) {
+            AppScreens(vm, screen, onQuickExit)
+        } else {
+            // Swiping up from the bottom of any app screen goes back to the calculator.
+            Box(Modifier.fillMaxSize().onSwipeUp(fromBottom = 120.dp, distance = 80.dp, onSwipeUp = onQuickExit)) {
+                Framed(vm, screen, onQuickExit)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Framed(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
+    val tab = screen.shellTab(vm.contactReturn)
     if (tab == null) {
-        AppScreens(vm, onQuickExit)
+        AppScreens(vm, screen, onQuickExit)
     } else {
         MainShell(
             selected = tab,
             onSelect = { vm.go(it.rootScreen()) },
             onQuickExit = onQuickExit,
-        ) { AppScreens(vm, onQuickExit) }
+        ) { AppScreens(vm, screen, onQuickExit) }
     }
 }
 
@@ -84,11 +117,12 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
  * Screens themselves hold no logic.
  */
 @Composable
-private fun AppScreens(vm: AppViewModel, onQuickExit: () -> Unit) {
+private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
     // "Home" is the Evidence section, the middle of the bottom bar.
     val home = { vm.go(Screen.JOURNAL) }
     val toLegalTab = { vm.go(Screen.LEGAL_TAB) }
-    when (vm.screen) {
+    // [screen] is passed in (not read from vm) so the outgoing side of the animation keeps its content.
+    when (screen) {
         Screen.FIRST_RUN -> FirstRunNote(onDone = vm::firstRunDone)
 
         // The calculator is the app's face. Back here leaves the app (system default).
@@ -611,6 +645,8 @@ private fun Screen.shellTab(contactReturn: Screen): ShellTab? = when (this) {
     Screen.ENTRY_IMPORT, Screen.ENTRY_PHOTO, Screen.ENTRY_AUDIO, Screen.ENTRY_MEDICAL,
     Screen.JOURNAL_SHARE, Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
 }
+
+private const val SWIPE_MS = 90
 
 private fun ShellTab.rootScreen(): Screen = when (this) {
     ShellTab.EXPERT -> Screen.LEGAL_TAB
