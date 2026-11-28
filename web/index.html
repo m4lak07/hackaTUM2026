@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1A0118" />
+    <title>Veila helper sign-up</title>
+  </head>
+  <body>
+    <h1 class="brand">Veila</h1>
+    <main>
+      <header>
+        <p class="lead">For lawyers who want to be listed as a contact for people facing domestic violence.</p>
+      </header>
+
+      <p id="config-error" class="banner error" hidden></p>
+
+      <form id="signup" novalidate>
+        <fieldset>
+          <legend>Region</legend>
+          <div id="regions" class="regions"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>About you</legend>
+          <label>Full name <input name="full_name" autocomplete="name" required maxlength="120" /></label>
+          <label>Firm <span class="optional">(optional)</span> <input name="firm" autocomplete="organization" maxlength="160" /></label>
+          <label>Professional email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" required maxlength="40" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Registration</legend>
+          <label><span id="registration-label">Bar or registration number</span> <input name="registration_number" required maxlength="60" /></label>
+          <label>Registering authority <input name="registering_authority" required maxlength="160" /></label>
+          <p class="hint">Used only to check your registration. It is never published.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Areas of law</legend>
+          <div id="areas" class="checks"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pro bono</legend>
+          <p class="hint">Do you take some cases without charge?</p>
+          <div class="checks inline">
+            <label class="check"><input type="radio" name="pro_bono" value="yes" /> Yes</label>
+            <label class="check"><input type="radio" name="pro_bono" value="no" /> No</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Languages you advise in</legend>
+          <p id="languages-hint" class="hint">Choose a region first.</p>
+          <div id="languages" class="checks"></div>
+          <label>Other languages <span class="optional">(comma-separated)</span> <input name="other_languages" maxlength="200" /></label>
+        </fieldset>
+
+        <!-- spam trap: hidden from people, bots tend to fill it in -->
+        <div class="trap" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <fieldset>
+          <legend>Privacy notice</legend>
+          <div class="privacy">
+            <p><strong>What we collect:</strong> only the details in this form. We do not ask for ID documents.</p>
+            <p><strong>Why:</strong> to confirm that you are a registered lawyer. If your registration is confirmed and you
+              agree below, we may show your name, firm, email, phone, registering authority, areas of law, languages and
+              pro bono availability to people using the Veila app in your region.</p>
+            <p><strong>Never published:</strong> your registration number. No details are published before verification.</p>
+            <p><strong>Where it is stored:</strong> in the Veila team's Supabase database.</p>
+            <p><strong>Changes or removal:</strong> email <a href="mailto:viela.team26@gmail.com">viela.team26@gmail.com</a> to update or delete your entry.</p>
+          </div>
+          <label class="check"><input type="checkbox" name="privacy_accepted" /> I have read the privacy notice.</label>
+          <label class="check"><input type="checkbox" name="consent_publish" /> Once I am verified, my contact details may be shown in the Veila app.</label>
+        </fieldset>
+
+        <p id="form-error" class="banner error" role="alert" hidden></p>
+        <button type="submit" id="submit">Sign up</button>
+      </form>
+
+      <section id="done" hidden>
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h2>Pending verification</h2>
+        <p>Thank you. Your sign-up was received and will be checked by hand. Nothing is published until it has been verified.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
