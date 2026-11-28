@@ -60,8 +60,12 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
     var replyCheck by mutableStateOf<ReplyCheck?>(null)
         private set
 
+    /** Reads and decrypts off the main thread: a Keystore decrypt on the UI thread stalled
+     *  the tab-switch animation every time the Legal help tab opened. */
     fun load() {
-        request = store.load()
+        viewModelScope.launch {
+            request = withContext(Dispatchers.IO) { store.load() }
+        }
     }
 
     /** None preselected, per brief §2.2. */
