@@ -123,4 +123,52 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
             onSaved()
         }
     }
+
+    var photoMedia by mutableStateOf<List<MediaRef>>(emptyList())
+        private set
+
+    val hasOverviewPhoto: Boolean get() = photoMedia.any { it.label == LABEL_OVERVIEW }
+    val hasCloseupPhoto: Boolean get() = photoMedia.any { it.label == LABEL_CLOSEUP }
+    val canSavePhoto: Boolean get() = !saving && photoMedia.isNotEmpty()
+
+    fun startNewPhoto() {
+        photoMedia = emptyList()
+        saving = false
+    }
+
+    /** Simulated: no camera is opened. Each tap adds one placeholder image, once per kind. */
+    fun addOverviewPhoto() = addPhoto(LABEL_OVERVIEW, hasOverviewPhoto)
+    fun addCloseupPhoto() = addPhoto(LABEL_CLOSEUP, hasCloseupPhoto)
+
+    private fun addPhoto(label: String, already: Boolean) {
+        if (already) return
+        viewModelScope.launch {
+            val file = withContext(Dispatchers.IO) { media.put(PlaceholderMedia.png("$label photo (simulated)")) }
+            photoMedia = photoMedia + MediaRef(file, MediaKind.IMAGE, label = label)
+        }
+    }
+
+    fun savePhoto(regionName: String?, onSaved: () -> Unit) {
+        if (!canSavePhoto) return
+        saving = true
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                store.add(
+                    JournalEntry(
+                        createdAt = System.currentTimeMillis(),
+                        type = EntryType.PHOTO,
+                        regionName = regionName,
+                        media = photoMedia,
+                    )
+                )
+            }
+            startNewPhoto()
+            onSaved()
+        }
+    }
+
+    private companion object {
+        const val LABEL_OVERVIEW = "Overview"
+        const val LABEL_CLOSEUP = "Close-up"
+    }
 }

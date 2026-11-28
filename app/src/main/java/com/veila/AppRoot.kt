@@ -25,10 +25,12 @@ import com.veila.journal.EntryType
 import com.veila.journal.EntryTypeScreen
 import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
+import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
 import com.veila.onboarding.FirstRunNote
 import com.veila.region.RegionGuides
+import com.veila.region.RegionIntents
 import com.veila.region.RegionPickerScreen
 import com.veila.region.RegionViewModel
 import com.veila.settings.SettingsScreen
@@ -119,7 +121,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     when (type) {
                         EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
                         EntryType.IMPORT -> { journal.startNewImport(); vm.go(Screen.ENTRY_IMPORT) }
-                        // Photo/Audio/Medical screens land in the following commits.
+                        EntryType.PHOTO -> { journal.startNewPhoto(); vm.go(Screen.ENTRY_PHOTO) }
+                        // Audio/Medical screens land in the following commits.
                         else -> {}
                     }
                 },
@@ -173,6 +176,32 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onSenderChange = journal::onImportSenderChange,
                 onImport = journal::simulateImport,
                 onSave = { journal.saveImport(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onBack = toTypes,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.ENTRY_PHOTO -> {
+            val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val toTypes = { vm.go(Screen.ENTRY_TYPE) }
+            BackHandler(onBack = toTypes)
+            PhotoEntryScreen(
+                adultConfirmed = region.adultConfirmed,
+                hasOverview = journal.hasOverviewPhoto,
+                hasCloseup = journal.hasCloseupPhoto,
+                saving = journal.saving,
+                canSave = journal.canSavePhoto,
+                regionGuide = region.guide,
+                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_PHOTO) },
+                onConfirmAdult = region::confirmAdult,
+                onAddOverview = journal::addOverviewPhoto,
+                onAddCloseup = journal::addCloseupPhoto,
+                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onCallNumber = { launch(RegionIntents.dial(it)) },
+                onOpenHelp = { vm.go(Screen.HELP) },
+                onSave = { journal.savePhoto(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
