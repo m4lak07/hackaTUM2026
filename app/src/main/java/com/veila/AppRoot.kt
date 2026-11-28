@@ -174,6 +174,8 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 onSavePin = vm::savePin,
                 onRemovePin = vm::removePin,
                 onChangePlace = { vm.goRegionPicker(Screen.SETTINGS) },
+                themeMode = vm.themeMode,
+                onThemeMode = vm::setTheme,
                 emergencyMessage = em.messageDraft,
                 messageIncludesLocation = em.locationDraft,
                 messageSaved = em.messageSaved,

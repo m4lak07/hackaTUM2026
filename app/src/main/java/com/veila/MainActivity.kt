@@ -8,6 +8,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.veila.ui.theme.VeilaTheme
+import com.veila.ui.theme.isDark
+import android.graphics.Color
+import androidx.activity.SystemBarStyle
+import androidx.compose.runtime.DisposableEffect
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -21,7 +25,14 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.DEBUG) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         setContent {
-            VeilaTheme { AppRoot(vm, onQuickExit = ::quickExit) }
+            // Status/navigation bar icons follow the in-app theme choice, not only the phone's.
+            val dark = vm.themeMode.isDark()
+            DisposableEffect(dark) {
+                val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                onDispose {}
+            }
+            VeilaTheme(vm.themeMode) { AppRoot(vm, onQuickExit = ::quickExit) }
         }
     }
 

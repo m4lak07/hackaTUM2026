@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.veila.core.PIN_MAX
 import com.veila.core.PIN_MIN
 import com.veila.core.Settings
+import com.veila.core.ThemeMode
 import com.veila.decoy.CalculatorEngine
 import com.veila.journal.EntryType
 import com.veila.settings.PinFormMessage
@@ -38,6 +39,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var pinForm by mutableStateOf(PinFormState())
         private set
+    var themeMode by mutableStateOf(settings.themeMode)
+        private set
+
+    fun setTheme(mode: ThemeMode) {
+        settings.themeMode = mode
+        themeMode = mode
+    }
 
     /** Swipe-up entry only exists while no PIN is set. */
     val swipeEntryEnabled: Boolean get() = !hasPin

@@ -26,6 +26,12 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_ADULT, false)
         set(v) = prefs.edit().putBoolean(KEY_ADULT, v).apply()
 
+    /** Light/dark choice; unknown or missing values fall back to SYSTEM. */
+    var themeMode: ThemeMode
+        get() = prefs.getString(KEY_THEME, null)
+            ?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: ThemeMode.SYSTEM
+        set(v) = prefs.edit().putString(KEY_THEME, v.name).apply()
+
     fun hasPin(): Boolean = prefs.contains(KEY_PIN_HASH)
 
     fun setPin(pin: String) {
@@ -53,5 +59,6 @@ class Settings(context: Context) {
         const val KEY_PIN_HASH = "pin_hash"
         const val KEY_REGION = "region"
         const val KEY_ADULT = "adult_confirmed"
+        const val KEY_THEME = "theme_mode"
     }
 }

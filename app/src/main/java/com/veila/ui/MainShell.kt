@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,7 +112,9 @@ fun MainShell(
         Box(
             Modifier.weight(1f).fillMaxWidth().background(colors.surfaceContainerLow),
         ) {
-            CompositionLocalProvider(LocalInShell provides true) { content() }
+            // The page draws its own background (no Surface), so set the text colour here too;
+            // otherwise plain text stays black in dark mode.
+            CompositionLocalProvider(LocalInShell provides true, LocalContentColor provides colors.onSurface) { content() }
         }
         ShellNavBar(
             items = items,

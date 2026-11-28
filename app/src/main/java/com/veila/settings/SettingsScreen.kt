@@ -26,9 +26,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.MenuAnchorType
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.veila.R
 import com.veila.core.PIN_MAX
 import com.veila.core.PIN_MIN
+import com.veila.core.ThemeMode
 import com.veila.ui.AppScaffold
 
 enum class PinFormMessage { TOO_SHORT, MISMATCH, SAVED, REMOVED }
@@ -49,6 +59,8 @@ fun SettingsScreen(
     onSavePin: () -> Unit,
     onRemovePin: () -> Unit,
     onChangePlace: () -> Unit,
+    themeMode: ThemeMode,
+    onThemeMode: (ThemeMode) -> Unit,
     emergencyMessage: String,
     messageIncludesLocation: Boolean,
     messageSaved: Boolean,
@@ -105,6 +117,8 @@ fun SettingsScreen(
             OutlinedButton(onClick = onChangePlace, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.settings_change_place))
             }
+            Text(stringResource(R.string.settings_theme_title), style = MaterialTheme.typography.titleMedium)
+            ThemeDropdown(themeMode, onThemeMode)
             HorizontalDivider()
             Text(stringResource(R.string.settings_message_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.settings_message_body), style = MaterialTheme.typography.bodySmall)
@@ -126,4 +140,35 @@ fun SettingsScreen(
             if (messageSaved) Text(stringResource(R.string.settings_message_saved), color = MaterialTheme.colorScheme.primary)
         }
     }
+}
+
+/** Drop-down with the three theme choices: system default, light, dark. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ThemeDropdown(selected: ThemeMode, onSelect: (ThemeMode) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+        OutlinedTextField(
+            value = stringResource(selected.label()),
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(MenuAnchorType.PrimaryNotEditable),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            ThemeMode.entries.forEach { mode ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(mode.label())) },
+                    onClick = { onSelect(mode); expanded = false },
+                )
+            }
+        }
+    }
+}
+
+private fun ThemeMode.label(): Int = when (this) {
+    ThemeMode.SYSTEM -> R.string.theme_system
+    ThemeMode.LIGHT -> R.string.theme_light
+    ThemeMode.DARK -> R.string.theme_dark
 }
