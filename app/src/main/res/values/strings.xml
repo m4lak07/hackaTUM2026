@@ -125,6 +125,8 @@
     <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
     <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
     <string name="card_not_checked">Not checked for this place</string>
+    <string name="card_sample_warning">Sample text for testing. It may be wrong or incomplete and is not legal advice. Check with a lawyer or an advice service before you act on it.</string>
+    <string name="card_no_source">No official source yet.</string>
 
     <string name="safety_notice">If you are in danger, call the emergency number first. Calls can show in your phone\'s history. This is legal information, not legal advice.</string>
     <string name="share_warning">Sharing a recording can be a separate offence. Consider getting advice first.</string>

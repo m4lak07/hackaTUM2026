@@ -79,12 +79,23 @@ fun WhatShouldIKnowPanel(card: LegalCard?, onOpenSource: (String) -> Unit) {
                 if (card == null) {
                     Text(stringResource(R.string.card_not_checked))
                 } else {
+                    if (!card.reviewedByLawyer) {
+                        // These cards are draft sample text; say so before the user relies on them.
+                        Text(
+                            stringResource(R.string.card_sample_warning),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
                     Text(card.status, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     Text(card.text)
                     card.sources.forEach { url ->
                         TextButton(onClick = { onOpenSource(url) }) { Text(stringResource(R.string.card_source)) }
                     }
                     card.sourceNote?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    if (card.sources.isEmpty()) {
+                        Text(stringResource(R.string.card_no_source), style = MaterialTheme.typography.bodySmall)
+                    }
                     Text(
                         stringResource(
                             if (card.reviewedByLawyer) R.string.card_checked_reviewed else R.string.card_checked,
