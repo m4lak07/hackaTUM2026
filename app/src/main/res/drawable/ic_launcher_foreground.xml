@@ -1,10 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generic calculator: body, display and a 3x4 key grid. Safe zone is the centre 66dp of 108dp. -->
+<!-- Calculator keys (+ - x =) with a small heart tucked into the corner of the plus.
+     108dp canvas; everything sits inside the 66dp safe zone (21..87). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFECEFF1" android:pathData="M38,26h32a4,4 0,0 1,4 4v48a4,4 0,0 1,-4 4h-32a4,4 0,0 1,-4 -4v-48a4,4 0,0 1,4 -4z" />
-    <path android:fillColor="#FF90A4AE" android:pathData="M40,31h28v11h-28z" />
-    <path android:fillColor="#FF37474F" android:pathData="M40,46h7v6h-7zM50.5,46h7v6h-7zM61,46h7v6h-7zM40,55h7v6h-7zM50.5,55h7v6h-7zM61,55h7v6h-7zM40,64h7v6h-7zM50.5,64h7v6h-7zM40,73h7v5h-7zM50.5,73h7v5h-7z" />
-    <path android:fillColor="#FFFF8F00" android:pathData="M61,64h7v14h-7z" />
+
+  <!-- Scaled down a little so round launcher masks don't crowd the symbols. -->
+  <group android:pivotX="54" android:pivotY="54" android:scaleX="0.8" android:scaleY="0.8">
+    <!-- plus -->
+    <path android:strokeColor="#FF560450" android:strokeWidth="5.5" android:strokeLineCap="round"
+        android:pathData="M31,41H51M41,31V51" />
+    <!-- minus -->
+    <path android:strokeColor="#FF560450" android:strokeWidth="5.5" android:strokeLineCap="round"
+        android:pathData="M58,41H76" />
+    <!-- times -->
+    <path android:strokeColor="#FF560450" android:strokeWidth="5.5" android:strokeLineCap="round"
+        android:pathData="M34.5,60.5L47.5,73.5M47.5,60.5L34.5,73.5" />
+    <!-- equals -->
+    <path android:strokeColor="#FF560450" android:strokeWidth="5.5" android:strokeLineCap="round"
+        android:pathData="M58,63H76M58,71H76" />
+
+    <!-- heart, tilted so its tip points into the centre of the plus -->
+    <group android:translateX="34.2" android:translateY="34.2" android:rotation="-45"
+        android:scaleX="0.85" android:scaleY="0.85">
+        <path android:strokeColor="#FFB01884" android:strokeWidth="4.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M0,8C-3,5 -8,2 -8,-2.5C-8,-6 -5.2,-8 -2.6,-8C-1.3,-8 -0.4,-7.2 0,-6C0.4,-7.2 1.3,-8 2.6,-8C5.2,-8 8,-6 8,-2.5C8,2 3,5 0,8Z" />
+    </group>
+  </group>
 </vector>
