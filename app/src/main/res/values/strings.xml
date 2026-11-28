@@ -37,6 +37,7 @@
     <string name="journal_new">New entry</string>
     <string name="journal_note">Entries are encrypted on this phone. There is no edit - a correction is a new entry. Deleting one removes its content but keeps a signed record that something was deleted.</string>
     <string name="journal_empty">No entries yet.</string>
+    <string name="journal_history_title">History</string>
     <string name="journal_text_label">What happened?</string>
     <string name="journal_keyboard_voice_note">Tip: you can dictate with the microphone on your keyboard. Keyboard voice typing may send your audio to the keyboard provider (for example Google or Samsung).</string>
     <string name="journal_add_location">Add my current location</string>

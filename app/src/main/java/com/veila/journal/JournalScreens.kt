@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -99,6 +98,7 @@ fun JournalScreen(
                     Text(stringResource(R.string.share_title))
                 }
             }
+            Text(stringResource(R.string.journal_history_title), style = MaterialTheme.typography.titleLarge)
             if (isEmpty) Text(stringResource(R.string.journal_empty))
             // One continuous timeline line runs across both groups below - chain entries (newest)
             // then legacy entries - so isFirst/isLast are computed against the combined sequence,
@@ -376,11 +376,14 @@ private fun ChainEntryCard(
                     if (noteText != null) {
                         Text(noteText, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    TextButton(
-                        onClick = onDelete,
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                        modifier = Modifier.heightIn(min = 1.dp),
-                    ) { Text(stringResource(R.string.chain_delete_action)) }
+                    // A plain clickable Text, not TextButton - TextButton enforces a 40dp
+                    // minimum touch height internally that no outer modifier can shrink.
+                    Text(
+                        stringResource(R.string.chain_delete_action),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.clickable(onClick = onDelete),
+                    )
                 }
             }
         }
