@@ -112,4 +112,71 @@
     <string name="map_hint">Showing the %1$d nearest places. Tap a pin to see details. The map needs internet; the list works offline.</string>
     <string name="map_navigate">Navigate in maps app</string>
 
+    <string name="place_title">Place</string>
+    <string name="place_choose_title">Choose a place</string>
+    <string name="place_choose_body">The rules about recordings and evidence are different in each place. Pick yours.</string>
+    <string name="place_change">Change</string>
+    <string name="place_current">Place: %1$s</string>
+    <string name="place_not_chosen">No place chosen</string>
+    <string name="place_selected">Currently selected</string>
+
+    <string name="card_what_to_know">What should I know?</string>
+    <string name="card_source">Open source</string>
+    <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
+    <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
+    <string name="card_not_checked">Not checked for this place</string>
+
+    <string name="safety_notice">If you are in danger, call the emergency number first. Calls can show in your phone\'s history. This is legal information, not legal advice.</string>
+    <string name="share_warning">Sharing a recording can be a separate offence. Consider getting advice first.</string>
+    <string name="simulated_notice">This is a prototype. Nothing is really recorded; a sample is saved instead.</string>
+
+    <string name="entry_type_title">New entry</string>
+    <string name="entry_note">Written note</string>
+    <string name="entry_note_sub">Write down what happened in your own words.</string>
+    <string name="entry_import">Messages and screenshots</string>
+    <string name="entry_import_sub">Keep threatening messages with date and sender.</string>
+    <string name="entry_photo">Photo of injuries or damage</string>
+    <string name="entry_photo_sub">One overview photo and one close-up, with a coin or ruler for scale. No filters.</string>
+    <string name="entry_audio">Audio recording</string>
+    <string name="entry_audio_sub">See what applies in your place first.</string>
+    <string name="entry_medical">Medical examination</string>
+    <string name="entry_medical_sub">Log the date and place of an exam.</string>
+
+    <string name="note_when">When (optional)</string>
+    <string name="note_where">Where (optional)</string>
+    <string name="note_what">What happened (optional)</string>
+    <string name="note_who">Who was there (optional)</string>
+
+    <string name="import_add">Import a message or screenshot</string>
+    <string name="import_sender">Sender (optional)</string>
+    <string name="import_badge">imported</string>
+
+    <string name="photo_overview">Add overview photo</string>
+    <string name="photo_closeup">Add close-up photo</string>
+    <string name="photo_scale_hint">Put a coin or ruler next to the injury so the size is clear.</string>
+    <string name="photo_no_intimate">Do not take intimate photos here. If you need those documented, a doctor can do it.</string>
+
+    <string name="age_gate_question">Are you 18 or older?</string>
+    <string name="age_gate_yes">Yes, I am 18 or older</string>
+    <string name="age_gate_no">No</string>
+    <string name="age_gate_change">Not you? Change this</string>
+    <string name="age_under18_title">Get help from a person</string>
+    <string name="age_under18_body">Photos of your body are switched off here. A doctor can document injuries safely. These numbers can help you now.</string>
+    <string name="age_under18_help">Help near me</string>
+
+    <string name="audio_start">Start recording</string>
+    <string name="audio_stop">Stop recording</string>
+    <string name="audio_write_instead">Write a note instead</string>
+    <string name="audio_length">Length: %1$s</string>
+
+    <string name="medical_when">Date of the exam (optional)</string>
+    <string name="medical_where">Where (optional)</string>
+
+    <string name="timeline_type_note">Written note</string>
+    <string name="timeline_type_import">Messages</string>
+    <string name="timeline_type_photo">Photo</string>
+    <string name="timeline_type_audio">Audio</string>
+    <string name="timeline_type_medical">Medical exam</string>
+    <string name="timeline_simulated">simulated</string>
+
 </resources>

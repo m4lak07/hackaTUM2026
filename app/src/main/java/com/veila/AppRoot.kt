@@ -25,6 +25,9 @@ import com.veila.journal.JournalScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
 import com.veila.onboarding.FirstRunNote
+import com.veila.region.RegionGuides
+import com.veila.region.RegionPickerScreen
+import com.veila.region.RegionViewModel
 import com.veila.settings.SettingsScreen
 import com.veila.ui.rememberIntentLauncher
 
@@ -74,18 +77,36 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
             BackHandler(onBack = home)
             JournalScreen(
                 entries = journal.entries,
-                onNew = { journal.startNewEntry(); vm.go(Screen.JOURNAL_NEW) },
+                onNew = {
+                    journal.startNewEntry()
+                    if (region.region == null) vm.goRegionPicker(Screen.JOURNAL_NEW) else vm.go(Screen.JOURNAL_NEW)
+                },
                 onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.REGION_PICKER -> {
+            val region: RegionViewModel = viewModel()
+            val back = { vm.go(if (region.region == null) Screen.JOURNAL else vm.regionReturn) }
+            BackHandler(onBack = back)
+            RegionPickerScreen(
+                guides = RegionGuides.all,
+                selected = region.region,
+                onChoose = { region.choose(it); vm.go(vm.regionReturn) },
+                onBack = back,
                 onQuickExit = onQuickExit,
             )
         }
 
         Screen.JOURNAL_NEW -> {
             val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
             val toList = { vm.go(Screen.JOURNAL) }
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
                 journal.toggleLocation(true)
@@ -96,6 +117,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 withLocation = journal.withLocation,
                 saving = journal.saving,
                 canSave = journal.canSave,
+                regionGuide = region.guide,
+                onChangeRegion = { vm.goRegionPicker(Screen.JOURNAL_NEW) },
                 onTextChange = journal::onDraftChange,
                 onToggleLocation = { on ->
                     if (on && !journal.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)

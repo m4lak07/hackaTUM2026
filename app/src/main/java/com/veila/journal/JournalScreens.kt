@@ -26,6 +26,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.veila.R
+import com.veila.region.RegionGuide
+import com.veila.region.RegionHeader
+import com.veila.region.SafetyNoticeCard
 import com.veila.ui.AppScaffold
 import java.text.DateFormat
 import java.util.Date
@@ -65,6 +68,8 @@ fun NewEntryScreen(
     withLocation: Boolean,
     saving: Boolean,
     canSave: Boolean,
+    regionGuide: RegionGuide?,
+    onChangeRegion: () -> Unit,
     onTextChange: (String) -> Unit,
     onToggleLocation: (Boolean) -> Unit,
     onSave: () -> Unit,
@@ -76,6 +81,8 @@ fun NewEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            RegionHeader(regionGuide, onChangeRegion)
+            SafetyNoticeCard()
             OutlinedTextField(
                 value = text,
                 onValueChange = onTextChange,

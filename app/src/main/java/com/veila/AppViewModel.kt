@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 
 enum class Screen {
     FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL, JOURNAL_NEW,
+    REGION_PICKER,
     EMERGENCY, CONTACT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
 }
 
@@ -41,6 +42,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun go(to: Screen) {
         if (to == Screen.SETTINGS) pinForm = PinFormState()
         screen = to
+    }
+
+    /** Where "Change place" / the first-time place gate returns to once a place is chosen. */
+    var regionReturn by mutableStateOf(Screen.JOURNAL_NEW)
+        private set
+
+    fun goRegionPicker(returnTo: Screen) {
+        regionReturn = returnTo
+        go(Screen.REGION_PICKER)
     }
 
     fun firstRunDone() {
