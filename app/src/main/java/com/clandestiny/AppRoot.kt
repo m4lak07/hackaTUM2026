@@ -15,6 +15,9 @@ import com.clandestiny.emergency.ContactEditScreen
 import com.clandestiny.emergency.EmergencyScreen
 import com.clandestiny.emergency.EmergencyViewModel
 import com.clandestiny.decoy.CalculatorViewModel
+import com.clandestiny.help.HelpListScreen
+import com.clandestiny.help.HelpViewModel
+import com.clandestiny.help.RegisterInfoScreen
 import com.clandestiny.home.ClandestinyLanding
 import com.clandestiny.home.HomeTile
 import com.clandestiny.journal.JournalScreen
@@ -61,6 +64,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             ClandestinyLanding(
                 tiles = listOf(
                     HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
+                    HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },
                     HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
                     HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
                 ),
@@ -149,6 +153,35 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onBack = toEmergency,
                 onQuickExit = onQuickExit,
             )
+        }
+    
+        Screen.HELP -> {
+            val help: HelpViewModel = viewModel()
+            val launch = rememberIntentLauncher()
+            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+                help.refreshLocation()
+            }
+            BackHandler(onBack = home)
+            HelpListScreen(
+                places = help.places,
+                isSample = help.isSample,
+                hasLocation = help.myLocation != null,
+                locating = help.locating,
+                onUseLocation = {
+                    if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
+                },
+                onOpenPlace = { launch(help.mapsIntent(it)) },
+                onShowMap = null,
+                onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
+                onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.REGISTER_INFO -> {
+            val toHelp = { vm.go(Screen.HELP) }
+            BackHandler(onBack = toHelp)
+            RegisterInfoScreen(onBack = toHelp, onQuickExit = onQuickExit)
         }
     }
 }

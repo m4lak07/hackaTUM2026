@@ -1,0 +1,14 @@
+{
+  "sample": true,
+  "note": "FICTIONAL SAMPLE DATA for development. Names, addresses and hours are invented. Real entries must be public bodies and carry a source URL and the date they were checked.",
+  "places": [
+    { "id": "s1", "name": "Sample Police Station Centre", "type": "POLICE", "address": "Example Street 1, Munich", "lat": 48.1391, "lon": 11.5802, "open24h": true, "hours": "", "verified": true, "source": null, "checked": null },
+    { "id": "s2", "name": "Sample Police Station North", "type": "POLICE", "address": "Example Avenue 12, Munich", "lat": 48.1612, "lon": 11.5860, "open24h": true, "hours": "", "verified": true, "source": null, "checked": null },
+    { "id": "s3", "name": "Sample Primary School West", "type": "SCHOOL", "address": "Sample Road 5, Munich", "lat": 48.1350, "lon": 11.5480, "open24h": false, "hours": "Mo-Fr 07:30-16:00", "verified": true, "source": null, "checked": null },
+    { "id": "s4", "name": "Sample Secondary School East", "type": "SCHOOL", "address": "Demo Lane 8, Munich", "lat": 48.1310, "lon": 11.6020, "open24h": false, "hours": "Mo-Fr 07:45-15:30", "verified": false, "source": null, "checked": null },
+    { "id": "s5", "name": "Sample Town Hall Citizens' Office", "type": "PUBLIC_OFFICE", "address": "Placeholder Square 2, Munich", "lat": 48.1374, "lon": 11.5755, "open24h": false, "hours": "Mo-Fr 08:00-12:00, Th 14:00-18:00", "verified": true, "source": null, "checked": null },
+    { "id": "s6", "name": "Sample Municipal Family Counselling", "type": "PUBLIC_SUPPORT", "address": "Test Street 21, Munich", "lat": 48.1450, "lon": 11.5600, "open24h": false, "hours": "Mo-Fr 09:00-17:00", "verified": true, "source": null, "checked": null },
+    { "id": "s7", "name": "Sample District Youth Office", "type": "PUBLIC_OFFICE", "address": "Example Way 4, Munich", "lat": 48.1205, "lon": 11.5650, "open24h": false, "hours": "Mo-Fr 08:30-15:00", "verified": false, "source": null, "checked": null },
+    { "id": "s8", "name": "Sample Public Library South", "type": "PUBLIC_SUPPORT", "address": "Sample Park 9, Munich", "lat": 48.1100, "lon": 11.5800, "open24h": false, "hours": "Tu-Sa 10:00-19:00", "verified": false, "source": null, "checked": null }
+  ]
+}
