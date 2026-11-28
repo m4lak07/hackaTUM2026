@@ -8,12 +8,8 @@
    "statusDe": "In bestimmten Fällen erlaubt",
    "textEn": "If you take part in the conversation, you may usually record it even without the other person's permission. Recording a conversation you are not part of without permission can be a crime, with up to 6 months in prison. A court may still decide whether to allow it as evidence.",
    "textDe": "Wenn du selbst am Gespräch teilnimmst, darfst du es meist auch ohne Erlaubnis der anderen Person aufnehmen. Ein Gespräch aufzunehmen, an dem du nicht teilnimmst, kann ohne Erlaubnis strafbar sein, mit bis zu 6 Monaten Freiheitsstrafe. Ein Gericht entscheidet trotzdem, ob es als Beweis zugelassen wird.",
-   "verified": false,
+   "verified": true,
    "sources": [
-    {
-     "url": "https://lexlint.io/l/nl-wetboek-van-strafrecht-artt-139a-139c",
-     "verified": false
-    },
     {
      "url": "https://recordinglaw.com/netherlands-recording-laws/",
      "verified": true
@@ -26,11 +22,11 @@
    "statusDe": "Kann helfen",
    "textEn": "Photos of injuries can support a report, especially kept with their original file so the date stays attached. A doctor's injury statement may carry more weight.",
    "textDe": "Fotos von Verletzungen können eine Anzeige unterstützen, vor allem mit der Originaldatei, damit das Datum erhalten bleibt. Eine ärztliche Bescheinigung über die Verletzungen kann mehr Gewicht haben.",
-   "verified": false,
+   "verified": true,
    "sources": [
     {
      "url": "https://lawandmore.nl/mishandeling/",
-     "verified": false
+     "verified": true
     }
    ]
   },
@@ -40,11 +36,11 @@
    "statusDe": "So bald wie möglich",
    "textEn": "Centrum Seksueel Geweld can do a forensic exam and store the evidence without you reporting to the police first; you can decide whether to report later.",
    "textDe": "Das Centrum Seksueel Geweld kann eine rechtsmedizinische Untersuchung durchführen und die Spuren aufbewahren, ohne dass du vorher Anzeige bei der Polizei erstattest. Ob du Anzeige erstattest, kannst du später entscheiden.",
-   "verified": false,
+   "verified": true,
    "sources": [
     {
      "url": "https://centrumseksueelgeweld.nl/en/faqs-about-sexual-violence/",
-     "verified": false
+     "verified": true
     }
    ]
   }

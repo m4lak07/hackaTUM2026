@@ -22,11 +22,11 @@
    "statusDe": "Kann helfen",
    "textEn": "Photos can be evidence. A medical record may carry more weight.",
    "textDe": "Fotos können Beweismittel sein. Ein ärztlicher Befund kann mehr Gewicht haben.",
-   "verified": false,
+   "verified": true,
    "sources": [
     {
      "url": "https://mieterschutz.bund.de/WebS/hilfeinfo/DE/EigeneRechteKennen/Strafverfahren/Strafverfahren_node.html",
-     "verified": false
+     "verified": true
     }
    ]
   },

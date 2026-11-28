@@ -13,10 +13,6 @@
     {
      "url": "https://www.rcfp.org/reporters-recording-guide/illinois/",
      "verified": false
-    },
-    {
-     "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072000050K14-3.htm",
-     "verified": false
     }
    ]
   },
@@ -26,11 +22,11 @@
    "statusDe": "Kann helfen",
    "textEn": "For an order of protection, dated photos of injuries and medical reports can be evidence.",
    "textDe": "Für eine Schutzanordnung (order of protection) können datierte Fotos von Verletzungen und ärztliche Berichte Beweismittel sein.",
-   "verified": false,
+   "verified": true,
    "sources": [
     {
      "url": "https://www.kendallcountyil.gov/offices/state-s-attorney/victim-services/illinois-domestic-violence-act",
-     "verified": false
+     "verified": true
     }
    ]
   },
@@ -42,10 +38,6 @@
    "textDe": "Die rechtsmedizinische Untersuchung ist kostenlos, und du musst dafür keine Anzeige bei der Polizei erstatten. Krankenhäuser informieren die Polizei, aber du musst nicht mit ihr sprechen.",
    "verified": true,
    "sources": [
-    {
-     "url": "https://illinoisattorneygeneral.gov/Page-Attachments/MandatoryNoticeForSurvivorsOfSexualAssaultFormA.pdf",
-     "verified": false
-    },
     {
      "url": "https://www.northwestern.edu/csaw/help-now/emergency-care-for-sexual-assault.html",
      "verified": true
