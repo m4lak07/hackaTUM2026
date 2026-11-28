@@ -112,10 +112,7 @@
     <string name="cat_medical_sub">Hospitals, clinics and medical centres near you</string>
     <string name="cat_shelters">Women\'s shelters</string>
     <string name="cat_shelters_sub">A safe place to stay. Reached by phone</string>
-    <string name="cat_support">Counselling &amp; support</string>
-    <string name="cat_support_sub">Someone to talk to: hotlines and advice centres</string>
     <string name="help_all_categories">All categories</string>
-    <string name="help_back_to_list">Back to list</string>
     <string name="help_nearby">Near you</string>
     <string name="help_open_website">Open website</string>
     <string name="help_browser_note">Websites open in your browser and may show up in its history.</string>

@@ -64,7 +64,6 @@ fun categoryTitle(c: HelpCategory): String = stringResource(
         HelpCategory.POLICE -> R.string.cat_police
         HelpCategory.MEDICAL -> R.string.cat_medical
         HelpCategory.SHELTERS -> R.string.cat_shelters
-        HelpCategory.SUPPORT -> R.string.cat_support
     }
 )
 
@@ -74,7 +73,6 @@ private fun categorySubtitle(c: HelpCategory): String = stringResource(
         HelpCategory.POLICE -> R.string.cat_police_sub
         HelpCategory.MEDICAL -> R.string.cat_medical_sub
         HelpCategory.SHELTERS -> R.string.cat_shelters_sub
-        HelpCategory.SUPPORT -> R.string.cat_support_sub
     }
 )
 

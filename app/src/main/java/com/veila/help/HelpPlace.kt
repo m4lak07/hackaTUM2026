@@ -17,7 +17,6 @@ enum class HelpCategory(val showsPlaces: Boolean) {
     MEDICAL(showsPlaces = true),
     /** Shelter addresses are kept secret for safety: phone contacts only, never places. */
     SHELTERS(showsPlaces = false),
-    SUPPORT(showsPlaces = false),
 }
 
 val PlaceType.category: HelpCategory
