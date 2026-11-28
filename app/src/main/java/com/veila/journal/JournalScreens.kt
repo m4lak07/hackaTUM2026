@@ -58,7 +58,6 @@ fun NewEntryScreen(
     saving: Boolean,
     canSave: Boolean,
     regionGuide: RegionGuide?,
-    onChangeRegion: () -> Unit,
     onTextChange: (String) -> Unit,
     onWhereChange: (String) -> Unit,
     onWhoChange: (String) -> Unit,
@@ -72,7 +71,7 @@ fun NewEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide, onChangeRegion)
+            RegionHeader(regionGuide)
             SafetyNoticeCard()
             Text(stringResource(R.string.entry_note_sub))
             OutlinedTextField(

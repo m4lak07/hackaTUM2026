@@ -33,7 +33,6 @@ fun AudioEntryScreen(
     canSave: Boolean,
     regionGuide: RegionGuide?,
     offerWrittenNoteInstead: Boolean,
-    onChangeRegion: () -> Unit,
     onStart: () -> Unit,
     onStop: () -> Unit,
     onOpenSource: (String) -> Unit,
@@ -47,7 +46,7 @@ fun AudioEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide, onChangeRegion)
+            RegionHeader(regionGuide)
             SafetyNoticeCard()
             WhatShouldIKnowPanel(regionGuide?.card(CardTopic.AUDIO), onOpenSource)
             if (offerWrittenNoteInstead) {

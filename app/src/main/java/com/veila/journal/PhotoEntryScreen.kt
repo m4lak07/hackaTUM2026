@@ -42,7 +42,6 @@ fun PhotoEntryScreen(
     saving: Boolean,
     canSave: Boolean,
     regionGuide: RegionGuide?,
-    onChangeRegion: () -> Unit,
     onConfirmAdult: (Boolean) -> Unit,
     onAddOverview: () -> Unit,
     onAddCloseup: () -> Unit,
@@ -59,7 +58,7 @@ fun PhotoEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide, onChangeRegion)
+            RegionHeader(regionGuide)
             if (!adultConfirmed) {
                 if (!answeredNo) {
                     Text(stringResource(R.string.age_gate_question), style = MaterialTheme.typography.titleMedium)

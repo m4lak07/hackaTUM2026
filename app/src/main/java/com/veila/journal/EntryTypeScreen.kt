@@ -21,7 +21,6 @@ import com.veila.ui.BigChoiceButton
 @Composable
 fun EntryTypeScreen(
     guide: RegionGuide?,
-    onChangeRegion: () -> Unit,
     onPick: (EntryType) -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -31,7 +30,7 @@ fun EntryTypeScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(guide, onChangeRegion)
+            RegionHeader(guide)
             BigChoiceButton(
                 stringResource(R.string.entry_note),
                 stringResource(R.string.entry_note_sub),

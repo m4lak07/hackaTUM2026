@@ -84,15 +84,12 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
-            val region: RegionViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
             BackHandler(onBack = home)
             JournalScreen(
                 entries = journal.entries,
-                onNew = {
-                    journal.startNewEntry()
-                    if (region.region == null) vm.goRegionPicker(Screen.ENTRY_TYPE) else vm.go(Screen.ENTRY_TYPE)
-                },
+                // A place is always chosen by now - it's required right after the first-run note.
+                onNew = { journal.startNewEntry(); vm.go(Screen.ENTRY_TYPE) },
                 onBack = home,
                 onQuickExit = onQuickExit,
             )
@@ -118,7 +115,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             BackHandler(onBack = toList)
             EntryTypeScreen(
                 guide = region.guide,
-                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_TYPE) },
                 onPick = { type ->
                     when (type) {
                         EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
@@ -149,7 +145,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 saving = journal.saving,
                 canSave = journal.canSave,
                 regionGuide = region.guide,
-                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_NOTE) },
                 onTextChange = journal::onDraftChange,
                 onWhereChange = journal::onWhereChange,
                 onWhoChange = journal::onWhoChange,
@@ -174,7 +169,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 saving = journal.saving,
                 canSave = journal.canSaveImport,
                 regionGuide = region.guide,
-                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_IMPORT) },
                 onSenderChange = journal::onImportSenderChange,
                 onImport = journal::simulateImport,
                 onSave = { journal.saveImport(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
@@ -196,7 +190,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 saving = journal.saving,
                 canSave = journal.canSavePhoto,
                 regionGuide = region.guide,
-                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_PHOTO) },
                 onConfirmAdult = region::confirmAdult,
                 onAddOverview = journal::addOverviewPhoto,
                 onAddCloseup = journal::addCloseupPhoto,
@@ -222,7 +215,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 canSave = journal.canSaveAudio,
                 regionGuide = region.guide,
                 offerWrittenNoteInstead = RegionGuides.offerWrittenAlternative(region.region),
-                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_AUDIO) },
                 onStart = journal::startAudioRecording,
                 onStop = journal::stopAudioRecording,
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
@@ -245,7 +237,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 saving = journal.saving,
                 canSave = journal.canSaveMedical,
                 regionGuide = region.guide,
-                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_MEDICAL) },
                 onWhenChange = journal::onExamWhenChange,
                 onWhereChange = journal::onExamWhereChange,
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },

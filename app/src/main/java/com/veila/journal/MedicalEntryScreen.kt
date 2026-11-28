@@ -30,7 +30,6 @@ fun MedicalEntryScreen(
     saving: Boolean,
     canSave: Boolean,
     regionGuide: RegionGuide?,
-    onChangeRegion: () -> Unit,
     onWhenChange: (String) -> Unit,
     onWhereChange: (String) -> Unit,
     onOpenSource: (String) -> Unit,
@@ -43,7 +42,7 @@ fun MedicalEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide, onChangeRegion)
+            RegionHeader(regionGuide)
             SafetyNoticeCard()
             Text(stringResource(R.string.entry_medical_sub))
             WhatShouldIKnowPanel(regionGuide?.card(CardTopic.MEDICAL), onOpenSource)
