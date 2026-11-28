@@ -21,6 +21,8 @@ import com.veila.help.HelpViewModel
 import com.veila.help.RegisterInfoScreen
 import com.veila.home.VeilaLanding
 import com.veila.home.HomeTile
+import com.veila.journal.EntryType
+import com.veila.journal.EntryTypeScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
@@ -84,7 +86,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 entries = journal.entries,
                 onNew = {
                     journal.startNewEntry()
-                    if (region.region == null) vm.goRegionPicker(Screen.JOURNAL_NEW) else vm.go(Screen.JOURNAL_NEW)
+                    if (region.region == null) vm.goRegionPicker(Screen.ENTRY_TYPE) else vm.go(Screen.ENTRY_TYPE)
                 },
                 onBack = home,
                 onQuickExit = onQuickExit,
@@ -104,28 +106,47 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             )
         }
 
-        Screen.JOURNAL_NEW -> {
-            val journal: JournalViewModel = viewModel()
+        Screen.ENTRY_TYPE -> {
             val region: RegionViewModel = viewModel()
             val toList = { vm.go(Screen.JOURNAL) }
+            BackHandler(onBack = toList)
+            EntryTypeScreen(
+                guide = region.guide,
+                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_TYPE) },
+                onPick = { type ->
+                    when (type) {
+                        EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
+                        // Import/Photo/Audio/Medical screens land in the following commits.
+                        else -> {}
+                    }
+                },
+                onBack = toList,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.ENTRY_NOTE -> {
+            val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
+            val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
                 journal.toggleLocation(true)
             }
-            BackHandler(onBack = toList)
+            BackHandler(onBack = toTypes)
             NewEntryScreen(
                 text = journal.draft,
                 withLocation = journal.withLocation,
                 saving = journal.saving,
                 canSave = journal.canSave,
                 regionGuide = region.guide,
-                onChangeRegion = { vm.goRegionPicker(Screen.JOURNAL_NEW) },
+                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_NOTE) },
                 onTextChange = journal::onDraftChange,
                 onToggleLocation = { on ->
                     if (on && !journal.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
                     else journal.toggleLocation(on)
                 },
-                onSave = { journal.save(onSaved = toList) },
-                onBack = toList,
+                onSave = { journal.save(onSaved = { vm.go(Screen.JOURNAL) }) },
+                onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
         }

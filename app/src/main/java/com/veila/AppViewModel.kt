@@ -17,8 +17,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 enum class Screen {
-    FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL, JOURNAL_NEW,
-    REGION_PICKER,
+    FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL,
+    REGION_PICKER, ENTRY_TYPE, ENTRY_NOTE,
     EMERGENCY, CONTACT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
 }
 
@@ -45,7 +45,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Where "Change place" / the first-time place gate returns to once a place is chosen. */
-    var regionReturn by mutableStateOf(Screen.JOURNAL_NEW)
+    var regionReturn by mutableStateOf(Screen.ENTRY_TYPE)
         private set
 
     fun goRegionPicker(returnTo: Screen) {
