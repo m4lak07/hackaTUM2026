@@ -56,6 +56,45 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     fun onWhereChange(text: String) { whereText = text }
     fun onWhoChange(text: String) { whoText = text }
 
+    var importSender by mutableStateOf("")
+        private set
+    var importAdded by mutableStateOf(false)
+        private set
+
+    val canSaveImport: Boolean get() = !saving && importAdded
+
+    fun startNewImport() {
+        importSender = ""
+        importAdded = false
+        saving = false
+    }
+
+    fun onImportSenderChange(text: String) { importSender = text }
+
+    /** Simulated: a real import would pick a message/screenshot. This just marks one "added". */
+    fun simulateImport() { importAdded = true }
+
+    fun saveImport(regionName: String?, onSaved: () -> Unit) {
+        if (!canSaveImport) return
+        saving = true
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val file = media.put(PlaceholderMedia.png("Imported message (simulated)"))
+                store.add(
+                    JournalEntry(
+                        createdAt = System.currentTimeMillis(),
+                        type = EntryType.IMPORT,
+                        regionName = regionName,
+                        imported = true,
+                        media = listOf(MediaRef(file, MediaKind.SCREENSHOT, label = importSender.trim().ifBlank { null })),
+                    )
+                )
+            }
+            startNewImport()
+            onSaved()
+        }
+    }
+
     fun hasLocationPermission(): Boolean = LocationHelper.hasPermission(app)
 
     fun toggleLocation(on: Boolean) { withLocation = on && hasLocationPermission() }

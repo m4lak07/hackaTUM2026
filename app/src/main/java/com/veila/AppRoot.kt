@@ -23,6 +23,7 @@ import com.veila.home.VeilaLanding
 import com.veila.home.HomeTile
 import com.veila.journal.EntryType
 import com.veila.journal.EntryTypeScreen
+import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
@@ -107,6 +108,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         }
 
         Screen.ENTRY_TYPE -> {
+            val journal: JournalViewModel = viewModel()
             val region: RegionViewModel = viewModel()
             val toList = { vm.go(Screen.JOURNAL) }
             BackHandler(onBack = toList)
@@ -116,7 +118,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onPick = { type ->
                     when (type) {
                         EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
-                        // Import/Photo/Audio/Medical screens land in the following commits.
+                        EntryType.IMPORT -> { journal.startNewImport(); vm.go(Screen.ENTRY_IMPORT) }
+                        // Photo/Audio/Medical screens land in the following commits.
                         else -> {}
                     }
                 },
@@ -150,6 +153,26 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     else journal.toggleLocation(on)
                 },
                 onSave = { journal.save(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onBack = toTypes,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.ENTRY_IMPORT -> {
+            val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
+            val toTypes = { vm.go(Screen.ENTRY_TYPE) }
+            BackHandler(onBack = toTypes)
+            ImportEntryScreen(
+                senderText = journal.importSender,
+                added = journal.importAdded,
+                saving = journal.saving,
+                canSave = journal.canSaveImport,
+                regionGuide = region.guide,
+                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_IMPORT) },
+                onSenderChange = journal::onImportSenderChange,
+                onImport = journal::simulateImport,
+                onSave = { journal.saveImport(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
