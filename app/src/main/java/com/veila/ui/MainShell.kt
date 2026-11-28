@@ -143,21 +143,21 @@ private fun ShellHeader(settingsSelected: Boolean, onSettings: () -> Unit) {
         )
         Spacer(Modifier.weight(1f))
         val fill by animateColorAsState(
-            if (settingsSelected) colors.primaryContainer else Color.Transparent, label = "settingsFill",
+            if (settingsSelected) colors.secondaryContainer else Color.Transparent, label = "settingsFill",
         )
         Box(
             Modifier
                 .size(46.dp)
                 .clip(CircleShape)
                 .background(fill)
-                .border(StrokeWidth, colors.primary, CircleShape)
+                .border(StrokeWidth, colors.secondary, CircleShape)
                 .selectable(selected = settingsSelected, role = Role.Tab, onClick = onSettings),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painterResource(R.drawable.ic_nav_settings),
                 contentDescription = stringResource(R.string.settings),
-                tint = colors.primary,
+                tint = colors.secondary,
                 modifier = Modifier.size(24.dp),
             )
         }
