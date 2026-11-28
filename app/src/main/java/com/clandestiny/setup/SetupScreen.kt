@@ -19,10 +19,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -66,8 +62,7 @@ fun DisguisePicker(selected: Disguise, onSelect: (Disguise) -> Unit) {
 
 /** First run: choose a disguise, then set a PIN (recommended) or skip. */
 @Composable
-fun SetupScreen(initial: Disguise, onSetPin: (Disguise) -> Unit, onSkipPin: (Disguise) -> Unit) {
-    var disguise by remember { mutableStateOf(initial) }
+fun SetupScreen(disguise: Disguise, onDisguise: (Disguise) -> Unit, onSetPin: () -> Unit, onSkipPin: () -> Unit) {
     Surface(Modifier.fillMaxSize()) {
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -77,14 +72,14 @@ fun SetupScreen(initial: Disguise, onSetPin: (Disguise) -> Unit, onSkipPin: (Dis
             Text(stringResource(R.string.setup_intro))
             Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.setup_disguise_title), style = MaterialTheme.typography.titleMedium)
-            DisguisePicker(disguise) { disguise = it }
+            DisguisePicker(disguise, onDisguise)
             Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.setup_pin_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.setup_pin_body))
-            Button(onClick = { onSetPin(disguise) }, modifier = Modifier.fillMaxWidth()) {
+            Button(onClick = onSetPin, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.setup_set_pin))
             }
-            OutlinedButton(onClick = { onSkipPin(disguise) }, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = onSkipPin, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.setup_skip_pin))
             }
         }

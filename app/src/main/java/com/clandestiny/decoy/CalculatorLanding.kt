@@ -9,21 +9,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.clandestiny.ui.theme.AppShape
+import com.clandestiny.ui.theme.AppText
 
 private val ROWS = listOf(
     listOf("C", "±", "%", "÷"),
@@ -32,43 +28,38 @@ private val ROWS = listOf(
     listOf("1", "2", "3", "+"),
     listOf("⌫", "0", ".", "="),
 )
+private val OPERATORS = setOf("÷", "×", "−", "+", "=")
 
-/** A fully working calculator. A long swipe up anywhere opens the real app. */
+/** Calculator landing page (decoy). Shows [display]; a long swipe up opens the real app. */
 @Composable
-fun CalculatorScreen(onSwipeUp: () -> Unit) {
-    val engine = remember { CalculatorEngine() }
-    var display by remember { mutableStateOf(engine.display) }
-
+fun CalculatorLanding(display: String, onKey: (String) -> Unit, onSwipeUp: () -> Unit) {
     Surface(Modifier.fillMaxSize().onSwipeUp(onSwipeUp)) {
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
-            verticalArrangement = Arrangement.Bottom,
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Bottom),
         ) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomEnd) {
                 Text(
                     display,
-                    fontSize = if (display.length > 9) 44.sp else 64.sp,
+                    style = if (display.length > 9) AppText.calculatorDisplaySmall else AppText.calculatorDisplay,
                     textAlign = TextAlign.End,
                     maxLines = 1,
-                    modifier = Modifier.padding(bottom = 24.dp),
+                    modifier = Modifier.padding(bottom = 12.dp),
                 )
             }
             ROWS.forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { key ->
-                        val isOp = key in setOf("÷", "×", "−", "+", "=")
                         Button(
-                            onClick = { engine.press(key); display = engine.display },
-                            shape = CircleShape,
-                            colors = if (isOp) ButtonDefaults.buttonColors()
+                            onClick = { onKey(key) },
+                            shape = AppShape.calculatorKey,
+                            colors = if (key in OPERATORS) ButtonDefaults.buttonColors()
                             else ButtonDefaults.filledTonalButtonColors(),
                             modifier = Modifier.weight(1f).aspectRatio(1f),
-                        ) { Text(key, fontSize = 26.sp) }
+                        ) { Text(key, style = AppText.calculatorKey) }
                     }
                 }
-                Box(Modifier.padding(bottom = 12.dp))
             }
         }
     }
 }
-

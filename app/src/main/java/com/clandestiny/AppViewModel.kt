@@ -7,38 +7,54 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import com.clandestiny.core.Disguise
 import com.clandestiny.core.Settings
+import com.clandestiny.lock.PinController
+import com.clandestiny.lock.PinMode
 
-enum class Screen { SETUP, DECOY, UNLOCK, CREATE_PIN, HOME, SETTINGS }
+enum class Screen { SETUP, DECOY, UNLOCK, CREATE_PIN, HOME, SETTINGS, JOURNAL, JOURNAL_NEW }
 
-/** Holds which screen is showing and the lock state. Features plug in as new [Screen] values. */
+/** Navigation, lock state, disguise and PIN. Feature state lives in each feature's own ViewModel. */
 class AppViewModel(app: Application) : AndroidViewModel(app) {
-    val settings = Settings(app)
+    private val settings = Settings(app)
+    val pin = PinController(settings)
 
     var disguise by mutableStateOf(settings.disguise)
         private set
     var hasPin by mutableStateOf(settings.hasPin())
         private set
-    var screen by mutableStateOf(if (settings.setupDone) lockedScreen() else Screen.SETUP)
+    var screen by mutableStateOf(Screen.SETUP)
         private set
 
     private var afterPinCreate = Screen.HOME
     private var pinCreateCancel = Screen.SETUP
 
-    /** What the user sees when the app is (re)opened or after quick exit. */
-    fun lockedScreen(): Screen = when {
+    init {
+        if (settings.setupDone) lock()
+    }
+
+    private fun lockedScreen(): Screen = when {
         disguise != Disguise.CLANDESTINY -> Screen.DECOY
         hasPin -> Screen.UNLOCK
         else -> Screen.HOME
     }
 
-    fun go(to: Screen) { screen = to }
+    fun go(to: Screen) {
+        if (to == Screen.UNLOCK) pin.start(PinMode.UNLOCK)
+        screen = to
+    }
 
     /** Hides everything sensitive. Called on quick exit and whenever the app leaves the foreground. */
     fun lock() {
-        if (settings.setupDone) screen = lockedScreen()
+        if (settings.setupDone) go(lockedScreen())
     }
 
-    fun enterFromDecoy() { screen = if (hasPin) Screen.UNLOCK else Screen.HOME }
+    fun enterFromDecoy() = go(if (hasPin) Screen.UNLOCK else Screen.HOME)
+
+    /** Back from the PIN screen: to the decoy if there is one. */
+    fun leaveUnlock(): Boolean {
+        if (disguise == Disguise.CLANDESTINY) return false
+        go(Screen.DECOY)
+        return true
+    }
 
     fun updateDisguise(d: Disguise) {
         settings.disguise = d
@@ -48,17 +64,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun startPinCreate(returnTo: Screen, cancelTo: Screen) {
         afterPinCreate = returnTo
         pinCreateCancel = cancelTo
+        pin.start(PinMode.CREATE)
         screen = Screen.CREATE_PIN
     }
 
-    fun pinCreated(pin: String) {
-        settings.setPin(pin)
-        hasPin = true
-        settings.setupDone = true
-        screen = afterPinCreate
+    fun submitPin() {
+        if (!pin.submit()) return
+        if (screen == Screen.CREATE_PIN) {
+            hasPin = true
+            settings.setupDone = true
+            go(afterPinCreate)
+        } else {
+            go(Screen.HOME)
+        }
     }
 
-    fun cancelPinCreate() { screen = pinCreateCancel }
+    fun cancelPinCreate() = go(pinCreateCancel)
 
     fun removePin() {
         settings.clearPin()
@@ -67,6 +88,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun finishSetupWithoutPin() {
         settings.setupDone = true
-        screen = Screen.HOME
+        go(Screen.HOME)
     }
 }

@@ -29,4 +29,14 @@
     <string name="pin_mismatch">The PINs didn\'t match. Start again.</string>
     <string name="pin_change">Change PIN</string>
     <string name="pin_remove">Remove PIN</string>
+
+    <string name="journal">Journal</string>
+    <string name="journal_new">New entry</string>
+    <string name="journal_note">Entries are encrypted on this phone. They can\'t be edited or deleted, so they keep a reliable record.</string>
+    <string name="journal_empty">No entries yet.</string>
+    <string name="journal_text_label">What happened?</string>
+    <string name="journal_add_location">Add my current location</string>
+    <string name="journal_save">Save entry</string>
+    <string name="journal_saving">Saving…</string>
+    <string name="journal_location_value">Location: %1$.5f, %2$.5f</string>
 </resources>

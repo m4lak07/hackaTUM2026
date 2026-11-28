@@ -12,15 +12,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.clandestiny.R
 import com.clandestiny.ui.AppScaffold
+import com.clandestiny.ui.theme.AppShape
+import com.clandestiny.ui.theme.AppText
 
-/** One entry on the home screen. New features add a tile here. */
+/** One entry on the Clandestiny landing page. New features add a tile. */
 data class HomeTile(val label: String, val onClick: () -> Unit)
 
+/** Clandestiny landing page: the real app's start screen. */
 @Composable
-fun HomeScreen(tiles: List<HomeTile>, onQuickExit: () -> Unit) {
+fun ClandestinyLanding(tiles: List<HomeTile>, onQuickExit: () -> Unit) {
     AppScaffold(title = stringResource(R.string.app_name), onQuickExit = onQuickExit) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(16.dp),
@@ -29,8 +31,9 @@ fun HomeScreen(tiles: List<HomeTile>, onQuickExit: () -> Unit) {
             tiles.forEach { tile ->
                 FilledTonalButton(
                     onClick = tile.onClick,
+                    shape = AppShape.tile,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
-                ) { Text(tile.label, fontSize = 20.sp) }
+                ) { Text(tile.label, style = AppText.homeTile) }
             }
         }
     }
