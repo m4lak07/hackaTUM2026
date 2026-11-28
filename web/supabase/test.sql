@@ -49,8 +49,8 @@ select pg_temp.expect_fail('anon cannot read the helpers table',
   'select * from public.helpers');
 select pg_temp.expect_fail('anon cannot read helper_regions',
   'select * from public.helper_regions');
-select pg_temp.expect_true('anon sees no pending entries through public_helpers',
-  (select count(*) = 0 from public.public_helpers('DE')));
+select pg_temp.expect_fail('anon cannot call public_helpers (no lawyer directory in the API)',
+  'select * from public.public_helpers(''DE'')');
 select pg_temp.expect_fail('anon cannot insert status = verified',
   pg_temp.row_sql('verified@example.invalid', ', status', ', ''verified'''));
 select pg_temp.expect_fail('anon cannot set verified_at',
@@ -89,16 +89,19 @@ select pg_temp.expect_true('verified_at is filled when you verify',
   (select verified_at is not null from public.helpers where email = 'valid@example.invalid'));
 
 set role anon;
-select pg_temp.expect_true('public_helpers shows the verified entry',
+select pg_temp.expect_fail('anon still cannot call public_helpers after a verification',
+  'select * from public.public_helpers(''DE'')');
+reset role;
+-- the function itself is kept for the team (run as admin):
+select pg_temp.expect_true('public_helpers (admin) shows the verified entry',
   (select count(*) = 1 from public.public_helpers('DE')));
 select pg_temp.expect_true('public_helpers hides registration number, status, id, timestamps',
   (select not (to_jsonb(p) ?| array['registration_number', 'status', 'id', 'created_at', 'verified_at'])
    from public.public_helpers('DE') p));
 select pg_temp.expect_true('public_helpers returns nothing for other regions',
   (select count(*) = 0 from public.public_helpers('NL')));
-select pg_temp.expect_true('the pending Mumbai entry is not public',
+select pg_temp.expect_true('the pending Mumbai entry is not in public_helpers',
   (select count(*) = 0 from public.public_helpers('IN')));
-reset role;
 
 -- --------------------------------------------------------- rate limits
 set role anon;

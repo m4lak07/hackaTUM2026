@@ -8,6 +8,7 @@
     <title>Veila helper sign-up</title>
   </head>
   <body>
+    <nav class="top-link top-right"><a href="/lawyer.html">Lawyer sign in</a></nav>
     <h1 class="brand">Veila</h1>
     <main>
       <header>
@@ -67,15 +68,15 @@
           <legend>Privacy notice</legend>
           <div class="privacy">
             <p><strong>What we collect:</strong> only the details in this form. We do not ask for ID documents.</p>
-            <p><strong>Why:</strong> to confirm that you are a registered lawyer. If your registration is confirmed and you
-              agree below, we may show your name, firm, email, phone, registering authority, areas of law, languages and
-              pro bono availability to people using the Veila app in your region.</p>
-            <p><strong>Never published:</strong> your registration number. No details are published before verification.</p>
+            <p><strong>Why:</strong> to confirm that you are a registered lawyer and, if you agree below, so the Veila team
+              can contact you about receiving cases.</p>
+            <p><strong>Never shown to app users:</strong> people using the Veila app never see your name or any of your
+              details. Nothing is published.</p>
             <p><strong>Where it is stored:</strong> in the Veila team's Supabase database.</p>
             <p><strong>Changes or removal:</strong> email <a href="mailto:viela.team26@gmail.com">viela.team26@gmail.com</a> to update or delete your entry.</p>
           </div>
           <label class="check"><input type="checkbox" name="privacy_accepted" /> I have read the privacy notice.</label>
-          <label class="check"><input type="checkbox" name="consent_publish" /> Once I am verified, my contact details may be shown in the Veila app.</label>
+          <label class="check"><input type="checkbox" name="consent_publish" /> Once I am verified, the Veila team may contact me about receiving cases.</label>
         </fieldset>
 
         <p id="form-error" class="banner error" role="alert" hidden></p>

@@ -38,6 +38,33 @@ body {
   background-attachment: fixed;
 }
 
+/* ---- small corner link (Lawyer sign in / Back to sign-up) ----------------- */
+.top-link { position: absolute; top: 18px; z-index: 2; }
+.top-link.top-right { right: 20px; }
+.top-link.top-left { left: 20px; }
+.top-link a {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(26, 1, 24, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.top-link a:hover { background: rgba(26, 1, 24, 0.65); border-color: rgba(245, 215, 227, 0.45); }
+.top-link a:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .top-link { top: 12px; }
+  .top-link.top-right { right: 12px; }
+  .top-link.top-left { left: 12px; }
+  .top-link a { padding: 7px 13px; font-size: 0.85rem; }
+}
+
 /* ---- background layers ---------------------------------------------------- */
 .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .bg-blobs { position: absolute; inset: 0; }
@@ -278,7 +305,7 @@ button:disabled { opacity: 0.6; cursor: default; transform: none; }
 /* ---- mobile ---------------------------------------------------------------- */
 @media (max-width: 720px) {
   main { margin: 0 16px 16px; padding: 28px 20px 32px; border-radius: 22px; }
-  .brand { margin: 28px auto 18px; font-size: 3rem; -webkit-text-stroke-width: 1px; }
+  .brand { margin: 60px auto 18px; font-size: 3rem; -webkit-text-stroke-width: 1px; }
   .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .checks { grid-template-columns: 1fr; }
 }

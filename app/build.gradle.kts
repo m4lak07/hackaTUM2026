@@ -1,9 +1,22 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
+
+// Supabase connection for "Get legal advice", from the git-ignored local.properties:
+//   SUPABASE_URL=https://<project>.supabase.co
+//   SUPABASE_PUBLISHABLE_KEY=sb_publishable_...   (publishable key only, never a secret key)
+// Missing values leave the feature in its offline prototype mode.
+val localProps = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun localProp(name: String): String = (localProps.getProperty(name) ?: "").trim()
+val supabaseKey = localProp("SUPABASE_PUBLISHABLE_KEY")
+require(!supabaseKey.startsWith("sb_secret_")) { "local.properties: use the publishable key, never a secret key" }
 
 android {
     namespace = "com.veila"
@@ -15,6 +28,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1"
+        buildConfigField("String", "SUPABASE_URL", "\"${localProp("SUPABASE_URL")}\"")
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$supabaseKey\"")
     }
 
     buildTypes {

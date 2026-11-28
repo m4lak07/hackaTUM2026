@@ -43,6 +43,7 @@ import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.LegalGateScreen
 import com.veila.journal.chain.ExportScreen
+import com.veila.journal.legaladvice.LegalAdviceCase
 import com.veila.journal.legaladvice.LegalAdviceIntroScreen
 import com.veila.journal.legaladvice.LegalAdviceSelectScreen
 import com.veila.journal.legaladvice.LegalAdviceStatus
@@ -567,6 +568,7 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val legalAdvice: LegalAdviceViewModel = viewModel()
             BackHandler(onBack = toLegalTab)
             LegalAdviceIntroScreen(
+                connected = legalAdvice.connected,
                 onContinue = { legalAdvice.startNewRequest(); vm.go(Screen.LEGAL_ADVICE_SELECT) },
                 onEmergency = { vm.go(Screen.EMERGENCY) },
                 onBack = toLegalTab,
@@ -588,6 +590,14 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 conflictNames = legalAdvice.conflictNames,
                 reviewing = legalAdvice.reviewing,
                 sending = legalAdvice.sending,
+                connected = legalAdvice.connected,
+                includeName = legalAdvice.includeName,
+                senderName = legalAdvice.senderName,
+                filesLeftOut = LegalAdviceCase.filesLeftOut(journal.visibleChainEntries().filter { it.id in legalAdvice.selectedIds }),
+                sendError = legalAdvice.sendError,
+                canSend = legalAdvice.canSend,
+                onIncludeNameChange = legalAdvice::chooseIncludeName,
+                onSenderNameChange = legalAdvice::onSenderNameChange,
                 onToggle = legalAdvice::toggleSelect,
                 onSelectAll = { legalAdvice.selectAll(journal.visibleChainEntries().map { it.id }) },
                 onQuestionChange = legalAdvice::onQuestionChange,
@@ -611,6 +621,10 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             legalAdvice.request?.let { req ->
                 LegalAdviceStatusScreen(
                     request = req,
+                    connected = legalAdvice.connected,
+                    checkingReply = legalAdvice.checkingReply,
+                    replyCheck = legalAdvice.replyCheck,
+                    onCheckReply = legalAdvice::checkForReply,
                     onWithdraw = legalAdvice::withdraw,
                     onSimulateAdvance = legalAdvice::simulateAdvanceStatus,
                     onBack = toLegalTab,
