@@ -117,6 +117,9 @@
     <string name="place_selected">Currently selected</string>
     <string name="settings_place_label">Place: %1$s</string>
     <string name="settings_change_place">Change place</string>
+    <string name="legal_info">Legal information</string>
+    <string name="legal_info_help_title">Numbers that can help</string>
+    <string name="legal_gate_continue">Continue</string>
 
     <string name="card_what_to_know">What should I know?</string>
     <string name="card_source">Open source</string>

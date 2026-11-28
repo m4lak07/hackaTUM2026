@@ -31,6 +31,7 @@ import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
 import com.veila.onboarding.FirstRunNote
+import com.veila.region.LegalInfoScreen
 import com.veila.region.RegionGuides
 import com.veila.region.RegionIntents
 import com.veila.region.RegionPickerScreen
@@ -62,6 +63,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
                     HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },
                     HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
+                    HomeTile(stringResource(R.string.legal_info)) { vm.go(Screen.LEGAL_INFO) },
                     HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
                 ),
                 onQuickExit = onQuickExit,
@@ -108,6 +110,19 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 selected = region.region,
                 onChoose = { region.choose(it); vm.go(vm.regionReturn) },
                 onBack = back,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_INFO -> {
+            val region: RegionViewModel = viewModel()
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            BackHandler(onBack = home)
+            LegalInfoScreen(
+                guide = region.guide,
+                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onCallNumber = { launch(RegionIntents.dial(it)) },
+                onBack = home,
                 onQuickExit = onQuickExit,
             )
         }
