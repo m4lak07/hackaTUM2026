@@ -55,6 +55,7 @@
     <string name="chain_delete_confirm">Delete</string>
     <string name="chain_delete_action">Delete…</string>
     <string name="chain_content_removed">Content removed on request. A signed deletion record is kept.</string>
+    <string name="entry_detail_close">Close</string>
 
     <string name="export_title">Export (verified)</string>
     <string name="export_warning_title">Before you export</string>
