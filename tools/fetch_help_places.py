@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch Munich hospitals, clinics, medical centres and police stations from OpenStreetMap.
+"""Fetch Munich police stations, hospitals, clinics, medical centres and doctors from OpenStreetMap.
 
 Writes app/src/main/assets/help_locations.json for offline use in the app.
 Only values present in OpenStreetMap are copied; missing values stay empty (never invented).
 Places without a name are skipped because they can't be shown meaningfully.
+Women's shelters are deliberately NOT fetched: their addresses are kept secret for safety.
 
 Data: (c) OpenStreetMap contributors, ODbL 1.0. Run from the repo root:
     python3 tools/fetch_help_places.py
@@ -26,6 +27,8 @@ area["name"="München"]["boundary"="administrative"]["admin_level"="6"]->.city;
   nwr["amenity"="clinic"](area.city);
   nwr["healthcare"="clinic"](area.city);
   nwr["healthcare"="centre"](area.city);
+  nwr["amenity"="doctors"](area.city);
+  nwr["healthcare"="doctor"](area.city);
   nwr["amenity"="police"](area.city);
 );
 out center tags;
@@ -41,6 +44,8 @@ def place_type(tags):
         return "CLINIC"
     if tags.get("healthcare") == "centre":
         return "MEDICAL_CENTRE"
+    if tags.get("amenity") == "doctors" or tags.get("healthcare") == "doctor":
+        return "DOCTOR"
     return None
 
 

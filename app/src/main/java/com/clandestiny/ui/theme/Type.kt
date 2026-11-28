@@ -28,4 +28,5 @@ object AppText {
     val pinKey = TextStyle(fontFamily = AppFont, fontSize = 26.sp)
     val pinDots = TextStyle(fontFamily = AppFont, fontSize = 28.sp, letterSpacing = 8.sp)
     val homeTile = TextStyle(fontFamily = AppFont, fontSize = 20.sp)
+    val bigButtonTitle = TextStyle(fontFamily = AppFont, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
 }

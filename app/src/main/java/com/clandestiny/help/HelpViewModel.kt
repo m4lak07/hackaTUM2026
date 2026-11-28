@@ -15,13 +15,21 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-/** Help locations bundled from OpenStreetMap. Works fully offline. */
+/** A contact ready to show, in the user's language. */
+data class ContactUi(val id: String, val name: String, val phone: String?, val url: String?, val hours: String?, val description: String)
+
+/** Help by category: bundled OpenStreetMap places plus verified contacts. Works fully offline. */
 class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
     var attribution by mutableStateOf("")
         private set
     var fetched by mutableStateOf("")
         private set
+    var category by mutableStateOf(HelpCategory.POLICE)
+        private set
+    /** Places of the current category, nearest first when location is known. */
     var places by mutableStateOf<List<PlaceWithDistance>>(emptyList())
+        private set
+    var contacts by mutableStateOf<List<ContactUi>>(emptyList())
         private set
     var myLocation by mutableStateOf<Coordinates?>(null)
         private set
@@ -30,22 +38,33 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
     var selected by mutableStateOf<HelpPlace?>(null)
         private set
 
-    fun select(place: HelpPlace?) { selected = place }
-
-    private var raw: List<HelpPlace> = emptyList()
+    private var allPlaces: List<HelpPlace> = emptyList()
+    private var allContacts: List<HelpContact> = emptyList()
 
     init {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                HelpData.parse(app.assets.open("help_locations.json").bufferedReader().use { it.readText() })
+            val (data, contactData) = withContext(Dispatchers.IO) {
+                HelpData.parse(asset("help_locations.json")) to HelpData.parseContacts(asset("help_contacts.json"))
             }
             attribution = data.attribution
             fetched = data.fetched
-            raw = data.places
-            resort()
+            allPlaces = data.places
+            allContacts = contactData.contacts
+            refresh()
             refreshLocation()
         }
     }
+
+    private fun asset(name: String) = app.assets.open(name).bufferedReader().use { it.readText() }
+
+    fun open(c: HelpCategory) {
+        category = c
+        selected = null
+        refresh()
+        if (c.showsPlaces) refreshLocation()
+    }
+
+    fun select(place: HelpPlace?) { selected = place }
 
     fun hasLocationPermission(): Boolean = LocationHelper.hasPermission(app)
 
@@ -56,16 +75,27 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             LocationHelper.current(app)?.let { myLocation = it }
             locating = false
-            resort()
+            refresh()
         }
     }
 
-    private fun resort() {
-        places = sortPlaces(raw, myLocation?.lat, myLocation?.lon)
+    private fun refresh() {
+        val c = category
+        places = if (c.showsPlaces) sortPlaces(allPlaces.filter { it.type.category == c }, myLocation?.lat, myLocation?.lon)
+        else emptyList()
+        val german = Locale.getDefault().language == "de"
+        contacts = allContacts.filter { c in it.categories }.map {
+            ContactUi(
+                it.id, it.name, it.phone, it.url,
+                if (german) it.hoursDe else it.hoursEn,
+                if (german) it.descriptionDe else it.descriptionEn,
+            )
+        }
     }
 
-    fun dialIntent(place: HelpPlace): Intent? =
-        place.phone?.let { Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(it))) }
+    fun dialIntent(phone: String): Intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(phone)))
+
+    fun webIntent(url: String): Intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
 
     /** Opens the phone's maps app at the place, from where the user can start navigation. */
     fun mapsIntent(place: HelpPlace): Intent {

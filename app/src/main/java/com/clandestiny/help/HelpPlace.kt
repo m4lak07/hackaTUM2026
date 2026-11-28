@@ -1,5 +1,6 @@
 package com.clandestiny.help
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.math.asin
@@ -8,7 +9,38 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-enum class PlaceType { HOSPITAL, CLINIC, MEDICAL_CENTRE, POLICE }
+enum class PlaceType { HOSPITAL, CLINIC, MEDICAL_CENTRE, DOCTOR, POLICE }
+
+/** What the user picks on the help start screen. */
+enum class HelpCategory(val showsPlaces: Boolean) {
+    POLICE(showsPlaces = true),
+    MEDICAL(showsPlaces = true),
+    /** Shelter addresses are kept secret for safety: phone contacts only, never places. */
+    SHELTERS(showsPlaces = false),
+    SUPPORT(showsPlaces = false),
+}
+
+val PlaceType.category: HelpCategory
+    get() = if (this == PlaceType.POLICE) HelpCategory.POLICE else HelpCategory.MEDICAL
+
+/** A verified phone or web contact. Must cite the page it was read from and when. */
+@Serializable
+data class HelpContact(
+    val id: String,
+    val categories: List<HelpCategory>,
+    val name: String,
+    val phone: String? = null,
+    val url: String? = null,
+    @SerialName("hours_en") val hoursEn: String? = null,
+    @SerialName("hours_de") val hoursDe: String? = null,
+    @SerialName("description_en") val descriptionEn: String,
+    @SerialName("description_de") val descriptionDe: String,
+    val source: String,
+    val checked: String,
+)
+
+@Serializable
+data class HelpContacts(val contacts: List<HelpContact>)
 
 /** One place from OpenStreetMap. Null means OpenStreetMap has no value; nothing is filled in. */
 @Serializable
@@ -36,6 +68,7 @@ data class HelpDataset(
 object HelpData {
     private val json = Json { ignoreUnknownKeys = true }
     fun parse(text: String): HelpDataset = json.decodeFromString(HelpDataset.serializer(), text)
+    fun parseContacts(text: String): HelpContacts = json.decodeFromString(HelpContacts.serializer(), text)
 }
 
 /** Great-circle distance in metres. */

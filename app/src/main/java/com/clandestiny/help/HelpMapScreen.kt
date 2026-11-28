@@ -15,6 +15,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
@@ -25,6 +26,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.clandestiny.R
 import com.clandestiny.core.Coordinates
 import com.clandestiny.ui.AppScaffold
+import com.clandestiny.ui.BigBackButton
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -32,9 +34,13 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
 
+/** Only the nearest places get a pin, so the map stays readable. */
+const val MAP_MAX_PINS = 50
+
 /** OpenStreetMap view of the help places. Needs internet for tiles; the list does not. */
 @Composable
 fun HelpMapScreen(
+    screenTitle: String,
     places: List<PlaceWithDistance>,
     myLocation: Coordinates?,
     fetched: String,
@@ -54,7 +60,7 @@ fun HelpMapScreen(
         MapView(context).apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
-            controller.setZoom(14.0)
+            controller.setZoom(16.0)
         }
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -71,8 +77,12 @@ fun HelpMapScreen(
     }
     val youAreHere = stringResource(R.string.map_you_are_here)
 
-    AppScaffold(stringResource(R.string.help_show_map), onQuickExit, onBack) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+    AppScaffold(screenTitle, onQuickExit) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            BigBackButton(stringResource(R.string.help_back_to_list), onBack)
+        }
+        Box(Modifier.fillMaxSize().clipToBounds()) {
             AndroidView(
                 factory = { mapView },
                 modifier = Modifier.fillMaxSize(),
@@ -80,7 +90,7 @@ fun HelpMapScreen(
                     map.overlays.clear()
                     // Required attribution for OpenStreetMap data.
                     map.overlays.add(CopyrightOverlay(map.context).apply { setAlignBottom(false); setAlignRight(true) })
-                    places.forEach { item ->
+                    places.take(MAP_MAX_PINS).forEach { item ->
                         map.overlays.add(Marker(map).apply {
                             position = GeoPoint(item.place.lat, item.place.lon)
                             title = item.place.name
@@ -109,7 +119,7 @@ fun HelpMapScreen(
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (selected == null) {
-                            Text(stringResource(R.string.map_hint), style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(R.string.map_hint, MAP_MAX_PINS), style = MaterialTheme.typography.bodySmall)
                             Text(
                                 stringResource(R.string.help_fetched, fetched) + " · " + stringResource(R.string.help_not_verified),
                                 style = MaterialTheme.typography.bodySmall,
@@ -126,6 +136,7 @@ fun HelpMapScreen(
                     }
                 }
             }
+        }
         }
     }
 }

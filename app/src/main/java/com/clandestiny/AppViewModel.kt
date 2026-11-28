@@ -18,7 +18,7 @@ import kotlinx.coroutines.withContext
 
 enum class Screen {
     FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL, JOURNAL_NEW,
-    EMERGENCY, CONTACT, HELP, HELP_MAP, REGISTER_INFO,
+    EMERGENCY, CONTACT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
 }
 
 /** Navigation, the calculator disguise and the PIN. Feature state lives in each feature's own ViewModel. */

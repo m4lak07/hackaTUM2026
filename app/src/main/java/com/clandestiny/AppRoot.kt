@@ -18,7 +18,9 @@ import com.clandestiny.emergency.ContactChannel
 import com.clandestiny.emergency.ContactEditScreen
 import com.clandestiny.emergency.EmergencyScreen
 import com.clandestiny.emergency.EmergencyViewModel
-import com.clandestiny.help.HelpListScreen
+import com.clandestiny.help.HelpCategoriesScreen
+import com.clandestiny.help.HelpCategoryScreen
+import com.clandestiny.help.categoryTitle
 import com.clandestiny.help.HelpMapScreen
 import com.clandestiny.help.HelpViewModel
 import com.clandestiny.help.RegisterInfoScreen
@@ -174,25 +176,39 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
     
         Screen.HELP -> {
             val help: HelpViewModel = viewModel()
+            BackHandler(onBack = home)
+            HelpCategoriesScreen(
+                onCategory = { help.open(it); vm.go(Screen.HELP_CATEGORY) },
+                onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
+                onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.HELP_CATEGORY -> {
+            val help: HelpViewModel = viewModel()
             val launch = rememberIntentLauncher(vm::markHandoff)
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
                 help.refreshLocation()
             }
-            BackHandler(onBack = home)
-            HelpListScreen(
+            val toCategories = { vm.go(Screen.HELP) }
+            BackHandler(onBack = toCategories)
+            HelpCategoryScreen(
+                category = help.category,
+                contacts = help.contacts,
                 places = help.places,
                 attribution = help.attribution,
                 fetched = help.fetched,
                 hasLocation = help.myLocation != null,
                 locating = help.locating,
+                onAllCategories = toCategories,
+                onCallNumber = { launch(help.dialIntent(it)) },
+                onOpenWebsite = { launch(help.webIntent(it)) },
                 onUseLocation = {
                     if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
                 },
                 onOpenPlace = { launch(help.mapsIntent(it)) },
-                onCall = { place -> help.dialIntent(place)?.let(launch) },
                 onShowMap = { help.select(null); vm.go(Screen.HELP_MAP) },
-                onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
-                onBack = home,
                 onQuickExit = onQuickExit,
             )
         }
@@ -200,16 +216,17 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         Screen.HELP_MAP -> {
             val help: HelpViewModel = viewModel()
             val launch = rememberIntentLauncher(vm::markHandoff)
-            val toHelp = { vm.go(Screen.HELP) }
-            BackHandler(onBack = toHelp)
+            val toList = { vm.go(Screen.HELP_CATEGORY) }
+            BackHandler(onBack = toList)
             HelpMapScreen(
+                screenTitle = categoryTitle(help.category),
                 places = help.places,
                 myLocation = help.myLocation,
                 fetched = help.fetched,
                 selected = help.selected,
                 onSelect = help::select,
                 onNavigate = { launch(help.mapsIntent(it)) },
-                onBack = toHelp,
+                onBack = toList,
                 onQuickExit = onQuickExit,
             )
         }

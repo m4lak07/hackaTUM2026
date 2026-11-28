@@ -82,6 +82,22 @@
     <string name="place_clinic">Clinic</string>
     <string name="place_medical_centre">Medical centre</string>
     <string name="place_police">Police</string>
+    <string name="place_doctor">Doctor</string>
+
+    <string name="cat_police">Police</string>
+    <string name="cat_police_sub">Emergency number and the nearest police stations</string>
+    <string name="cat_medical">Doctors &amp; hospitals</string>
+    <string name="cat_medical_sub">Hospitals, clinics and doctors near you</string>
+    <string name="cat_shelters">Women\'s shelters</string>
+    <string name="cat_shelters_sub">Frauenhäuser: a safe place to stay. Reached by phone</string>
+    <string name="cat_support">Counselling &amp; support</string>
+    <string name="cat_support_sub">Someone to talk to: hotlines and advice centres</string>
+    <string name="help_all_categories">All categories</string>
+    <string name="help_back_to_list">Back to list</string>
+    <string name="help_nearby">Near you</string>
+    <string name="help_open_website">Open website</string>
+    <string name="help_browser_note">Websites open in your browser and may show up in its history.</string>
+    <string name="shelters_secret_note">For your safety, women\'s shelter addresses are kept secret. Call the Hilfetelefon or use the shelter search to find a free place. They tell you where to go.</string>
 
     <string name="register_title">Register your public organisation</string>
     <string name="register_who_title">Who can register</string>
@@ -92,7 +108,7 @@
     <string name="register_status_body">Applications can\'t be sent from the app yet. This screen explains the process so organisations know what to expect.</string>
 
     <string name="map_you_are_here">You are here</string>
-    <string name="map_hint">Tap a pin to see the place. The map needs internet; the list works offline.</string>
+    <string name="map_hint">Showing the %1$d nearest places. Tap a pin to see details. The map needs internet; the list works offline.</string>
     <string name="map_navigate">Navigate in maps app</string>
 
     <string name="ok">OK</string>

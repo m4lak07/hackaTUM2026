@@ -34,4 +34,17 @@ class HelpPlaceTest {
         assertTrue(data.places.all { it.lat in 48.0..48.3 && it.lon in 11.3..11.8 })
         assertTrue(PlaceType.entries.all { t -> data.places.any { it.type == t } })
     }
+
+    @Test fun everyContactCitesASourceAndCheckDate() {
+        val contacts = HelpData.parseContacts(File("src/main/assets/help_contacts.json").readText()).contacts
+        assertTrue(contacts.isNotEmpty())
+        contacts.forEach {
+            assertTrue(it.id, it.source.startsWith("https://"))
+            assertTrue(it.id, Regex("""\d{4}-\d{2}-\d{2}""").matches(it.checked))
+            assertTrue(it.id, it.phone != null || it.url != null)
+        }
+        // Shelters are phone/web contacts only, never places with addresses.
+        assertFalse(HelpCategory.SHELTERS.showsPlaces)
+        assertTrue(contacts.any { HelpCategory.SHELTERS in it.categories })
+    }
 }
