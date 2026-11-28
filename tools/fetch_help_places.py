@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Fetch police/hospital/clinic/doctor locations from OpenStreetMap for each supported place.
+"""Fetch police, hospital and clinic/medical-centre locations from OpenStreetMap for each place.
 
 Writes app/src/main/assets/help_locations_<CODE>.json per place, for offline use in the app.
 Only values present in OpenStreetMap are copied; missing values stay empty (never invented).
 Places without a name are skipped because they can't be shown meaningfully.
+Doctors' practices are not fetched. Dental and veterinary places are excluded (by tags, plus the
+obvious name words in DENTAL_VET_NAMES). Duplicates are not merged.
+"name" keeps the local script; "nameEn" is OpenStreetMap's name:en when it differs.
 Women's shelters are deliberately NOT fetched: their addresses are kept secret for safety.
 
 Uses a 15 km radius around each place's anchor city centre rather than an administrative
@@ -16,7 +19,9 @@ Data: (c) OpenStreetMap contributors, ODbL 1.0. Run from the repo root:
 """
 import datetime
 import json
+import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -42,8 +47,6 @@ def query_for(lat, lon):
   nwr["amenity"="clinic"](around:{RADIUS_M},{lat},{lon});
   nwr["healthcare"="clinic"](around:{RADIUS_M},{lat},{lon});
   nwr["healthcare"="centre"](around:{RADIUS_M},{lat},{lon});
-  nwr["amenity"="doctors"](around:{RADIUS_M},{lat},{lon});
-  nwr["healthcare"="doctor"](around:{RADIUS_M},{lat},{lon});
   nwr["amenity"="police"](around:{RADIUS_M},{lat},{lon});
 );
 out center tags;
@@ -55,13 +58,27 @@ def place_type(tags):
         return "POLICE"
     if tags.get("amenity") == "hospital" or tags.get("healthcare") == "hospital":
         return "HOSPITAL"
-    if tags.get("amenity") == "clinic" or tags.get("healthcare") == "clinic":
-        return "CLINIC"
-    if tags.get("healthcare") == "centre":
-        return "MEDICAL_CENTRE"
-    if tags.get("amenity") == "doctors" or tags.get("healthcare") == "doctor":
-        return "DOCTOR"
+    if tags.get("amenity") == "clinic" or tags.get("healthcare") in ("clinic", "centre"):
+        return "CLINIC"  # clinics include medical centres
     return None
+
+
+DENTAL_VET_TAGS = re.compile(r"dent|orthodont|oral_surgery|maxillofacial|veterin", re.I)
+DENTAL_VET_NAMES = re.compile(
+    r"dental|dentist|zahn|tandarts|tandheelk|치과|veterin|tierarzt|tierklinik|dierenarts|dierenkliniek"
+    r"|animal hospital|animal clinic|pet hospital|pet clinic|동물병원",
+    re.I,
+)
+
+
+def is_dental_or_vet(tags):
+    if tags.get("amenity") in ("dentist", "veterinary") or tags.get("healthcare") in ("dentist", "veterinary"):
+        return True
+    for key in ("healthcare:speciality", "speciality", "medical_specialty"):
+        if DENTAL_VET_TAGS.search(tags.get(key, "")):
+            return True
+    names = " ".join(v for k, v in tags.items() if k == "name" or k.startswith("name:"))
+    return bool(DENTAL_VET_NAMES.search(names))
 
 
 def address(tags):
@@ -79,7 +96,7 @@ def fetch_place(code, area, lat, lon):
     with urllib.request.urlopen(req, timeout=240) as resp:
         data = json.load(resp)
 
-    places, skipped = [], 0
+    places, skipped, dental_vet = [], 0, 0
     for el in data["elements"]:
         tags = el.get("tags", {})
         kind = place_type(tags)
@@ -89,15 +106,20 @@ def fetch_place(code, area, lat, lon):
         if not kind or not name or plat is None or plon is None:
             skipped += 1
             continue
+        if is_dental_or_vet(tags):
+            dental_vet += 1
+            continue
+        name_en = tags.get("name:en")
         places.append({
-            "id": f"osm:{el['type']}/{el['id']}",
             "name": name,
+            "nameEn": name_en if name_en and name_en != name else None,
             "type": kind,
             "lat": round(plat, 6),
             "lon": round(plon, 6),
             "address": address(tags),
             "phone": tags.get("phone") or tags.get("contact:phone"),
             "openingHours": tags.get("opening_hours"),
+            "sourceId": f"{el['type']}/{el['id']}",
         })
     places.sort(key=lambda p: (p["type"], p["name"]))
 
@@ -117,12 +139,22 @@ def fetch_place(code, area, lat, lon):
     counts = {}
     for p in places:
         counts[p["type"]] = counts.get(p["type"], 0) + 1
-    print(f"{code}: wrote {len(places)} places to {out_path} ({counts}); skipped {skipped} without name/type/coords")
+    print(f"{code}: wrote {len(places)} places to {out_path} ({counts}); skipped {skipped} without name/type/coords, {dental_vet} dental/vet")
 
 
 def main():
-    for code, (area, lat, lon) in PLACES.items():
-        fetch_place(code, area, lat, lon)
+    for i, (code, (area, lat, lon)) in enumerate(PLACES.items()):
+        if i:
+            time.sleep(10)  # be polite to the public Overpass server
+        for attempt in range(5):
+            try:
+                fetch_place(code, area, lat, lon)
+                break
+            except Exception as e:  # Overpass often answers 429/502/504 under load
+                print(f"  {code}: overpass error ({e}), retrying", file=sys.stderr)
+                time.sleep(20 * (attempt + 1))
+        else:
+            raise SystemExit(f"{code}: Overpass failed 5 times")
 
 
 if __name__ == "__main__":

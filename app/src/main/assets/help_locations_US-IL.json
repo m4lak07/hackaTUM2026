@@ -7,3674 +7,3315 @@
  "verified": false,
  "places": [
   {
-   "id": "osm:node/8618592638",
    "name": "ACCESS Ashland Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.799752,
    "lon": -87.664456,
    "address": "South Ashland Avenue 5159, 60609 Chicago",
    "phone": "+1-773-434-9216",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618592638"
   },
   {
-   "id": "osm:way/209711092",
    "name": "ACCESS Cabrini Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.831337,
    "lon": -87.676629,
    "address": "South Archer Avenue 3450, 60608 Chicago",
    "phone": "+1-773-523-1000",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209711092"
   },
   {
-   "id": "osm:node/8618637811",
    "name": "ACCESS Centro Médico",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.844482,
    "lon": -87.717408,
    "address": "West 26th Street 3700, 60623 Chicago",
    "phone": "+1-773-542-5203",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618637811"
   },
   {
-   "id": "osm:node/8618731187",
    "name": "ACCESS Centro Médico San Rafael",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.844626,
    "lon": -87.705303,
    "address": "West 26th Street 3204, 60623 Chicago",
    "phone": "+1-773-927-3100",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618731187"
   },
   {
-   "id": "osm:node/8618637810",
    "name": "ACCESS Hawthorne Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.837397,
    "lon": -87.74434,
    "address": "South Cicero Avenue 3040, 60804 Cicero",
    "phone": "+1-708-780-9777",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618637810"
   },
   {
-   "id": "osm:node/8618585171",
    "name": "ACCESS Kedzie Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.806679,
    "lon": -87.705504,
    "address": "West 47th Place 3229, 60632 Chicago",
    "phone": "+1-773-254-6044",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618585171"
   },
   {
-   "id": "osm:way/163776188",
    "name": "ACCESS Paul and Mimi Francis Westside Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.859117,
    "lon": -87.71974,
    "address": "West 16th Street 3752, 60623 Chicago",
    "phone": "+1-773-762-2435",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163776188"
   },
   {
-   "id": "osm:node/8618731186",
    "name": "ACCESS Servicios Médicos La Villita",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.843936,
    "lon": -87.707806,
    "address": "West 26th Street 3303, 60623 Chicago",
    "phone": "+1-773-277-6589",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618731186"
   },
   {
-   "id": "osm:node/14086441529",
+   "name": "ACCESS Warren Family Health Center",
+   "nameEn": null,
+   "type": "CLINIC",
+   "lat": 41.881918,
+   "lon": -87.686805,
+   "address": null,
+   "phone": null,
+   "openingHours": null,
+   "sourceId": "node/6239193064"
+  },
+  {
    "name": "AFC Urgent Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.85078,
    "lon": -87.742827,
    "address": "West Cermak Road 4769, 60804 Cicero",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14086441529"
   },
   {
-   "id": "osm:node/8722036990",
    "name": "AMITA Health Digestive Institute Chicago",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.934113,
    "lon": -87.638408,
    "address": "West Surf Street 331, 60657 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8722036990"
   },
   {
-   "id": "osm:way/395667699",
    "name": "Access Center For Discovery And Learning",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.800155,
    "lon": -87.664352,
    "address": "South Ashland Avenue 5139, 60609 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/395667699"
   },
   {
-   "id": "osm:node/13282428791",
    "name": "Action Behavior Centers - ABA Therapy for Autism",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.953447,
    "lon": -87.688823,
    "address": "North Western Avenue 3944, 60618 Chicago",
    "phone": "+1-872-713-0117",
-   "openingHours": "Mo-Fr 08:00-17:00"
+   "openingHours": "Mo-Fr 08:00-17:00",
+   "sourceId": "node/13282428791"
   },
   {
-   "id": "osm:node/13284382305",
    "name": "Action Behavior Centers - ABA Therapy for Autism",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.883863,
    "lon": -87.659855,
    "address": "West Randolph Street 1325, 60607 Chicago",
    "phone": "+1 331-207-1773",
-   "openingHours": "Mo-Fr 08:00-17:00"
+   "openingHours": "Mo-Fr 08:00-17:00",
+   "sourceId": "node/13284382305"
   },
   {
-   "id": "osm:node/13517580101",
    "name": "Advocate Illinois Masonic Diagnostic Imaging",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.936752,
    "lon": -87.64943,
    "address": "North Halsted Street 3000, 60657",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13517580101"
   },
   {
-   "id": "osm:node/12305974699",
    "name": "Advocate Illinois Masonic Emergency Services",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.936733,
    "lon": -87.651993,
    "address": "West Wellington Avenue 836",
    "phone": "+1-773-296-7078",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12305974699"
   },
   {
-   "id": "osm:node/5697631372",
    "name": "Advocate Medical Group",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.978481,
    "lon": -87.660175,
    "address": "North Broadway 5304, 60640 Chicago",
    "phone": "+1 773 784 2822",
-   "openingHours": "Mo,Tu,Th 08:30-18:00; We,Fr 08:30-17:00; Sa 08:00-13:00; Su 09:00-13:00"
+   "openingHours": "Mo,Tu,Th 08:30-18:00; We,Fr 08:30-17:00; Sa 08:00-13:00; Su 09:00-13:00",
+   "sourceId": "node/5697631372"
   },
   {
-   "id": "osm:node/8619162077",
    "name": "Advocate Medical Group",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.926987,
    "lon": -87.706778,
    "address": "North Kedzie Avenue 2511, 60647 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8619162077"
   },
   {
-   "id": "osm:way/210326194",
    "name": "Advocate Medical Group",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.938715,
    "lon": -87.650231,
    "address": "North Clark Street 3134, 60657 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210326194"
   },
   {
-   "id": "osm:way/644535509",
    "name": "Advocate Medical Group Immediate Care Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.847131,
    "lon": -87.615413,
    "address": "South Doctor Martin Luther King Junior Drive 2535, 60616 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/644535509"
   },
   {
-   "id": "osm:node/13510735901",
    "name": "Advocate Medical Group Outpatient Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.921176,
    "lon": -87.664357,
    "address": "West Webster Avenue 1435, 60614 Chicago",
    "phone": "+1-773-356-7700",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13510735901"
   },
   {
-   "id": "osm:way/209463966",
    "name": "Advocate Medical Group Primary Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.954825,
    "lon": -87.687974,
    "address": "North Western Avenue 4025, 60618 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209463966"
   },
   {
-   "id": "osm:node/13574784335",
    "name": "Ageless Men's Health",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.912607,
    "lon": -87.651624,
    "address": "North Clybourn Avenue 1729, Chicago",
    "phone": "+1-312-374-3947",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13574784335"
   },
   {
-   "id": "osm:way/207137669",
    "name": "Alivio Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.854163,
    "lon": -87.650978,
    "address": "West 21st Street 966, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/207137669"
   },
   {
-   "id": "osm:way/209405599",
    "name": "Angelo Medical Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.910551,
    "lon": -87.688278,
    "address": "West North Avenue 2424",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209405599"
   },
   {
-   "id": "osm:node/13025788765",
    "name": "Ankle N Foot Centers",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.87847,
    "lon": -87.642284,
    "address": "South Jefferson Street 225",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13025788765"
   },
   {
-   "id": "osm:way/210086582",
    "name": "Auburn-Gresham VA Outpatient Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.753353,
    "lon": -87.643783,
    "address": "South Halsted Street 7731, 60620 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210086582"
   },
   {
-   "id": "osm:node/14349857092",
    "name": "Aunt Martha’s Health & Wellness - Humboldt Park Community Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.902804,
    "lon": -87.6936,
    "address": "West Division Street 2641, 60622 Chicago",
    "phone": "+1-877-692-8686",
-   "openingHours": "We 08:30-17:00; Th 08:30-18:00"
+   "openingHours": "We 08:30-17:00; Th 08:30-18:00",
+   "sourceId": "node/14349857092"
   },
   {
-   "id": "osm:way/162335324",
    "name": "Austin Health Center of Cook County",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.895318,
    "lon": -87.746189,
    "address": "West Chicago Avenue 4800, 60651 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162335324"
   },
   {
-   "id": "osm:way/844363500",
    "name": "Belmont Cragin Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.923619,
    "lon": -87.763687,
    "address": "West Fullerton Avenue 5501, 60639 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/844363500"
   },
   {
-   "id": "osm:way/210120748",
    "name": "Beloved Community Family Wellness Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.769958,
    "lon": -87.644157,
    "address": "South Halsted Street 6821, 60621 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210120748"
   },
   {
-   "id": "osm:way/626499126",
    "name": "Berwyn Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.830719,
    "lon": -87.793227,
    "address": "Oak Park Avenue 3340, 60402 Berwyn",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/626499126"
   },
   {
-   "id": "osm:way/759641596",
    "name": "Berwyn Public Health Department",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.843049,
    "lon": -87.788474,
    "address": "West 26th Street 6600, 60402 Berwyn",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/759641596"
   },
   {
-   "id": "osm:node/11500993869",
    "name": "Birth Center of Chicago",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.951341,
    "lon": -87.676956,
    "address": "North Lincoln Avenue 3832, 60613 Chicago",
    "phone": null,
-   "openingHours": "Mo-Th 09:00-17:00"
+   "openingHours": "Mo-Th 09:00-17:00",
+   "sourceId": "node/11500993869"
   },
   {
-   "id": "osm:way/1093682602",
    "name": "Broadway Youth Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.954174,
    "lon": -87.655494,
    "address": "West Irving Park Road 1023, 60613 Chicago",
    "phone": null,
-   "openingHours": "Mo-Fr 09:00-19:00"
+   "openingHours": "Mo-Fr 09:00-19:00",
+   "sourceId": "way/1093682602"
   },
   {
-   "id": "osm:way/209455867",
    "name": "California-Fullerton Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.925089,
    "lon": -87.697928,
    "address": "West Fullerton Avenue 2810",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209455867"
   },
   {
-   "id": "osm:node/11242070861",
    "name": "Caring Hands Inc",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.95887,
    "lon": -87.653503,
    "address": "North Broadway 4220, 60613 Chicago",
    "phone": "+1 773-871-6443",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11242070861"
   },
   {
-   "id": "osm:way/163896930",
    "name": "Centro Medico",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.924345,
    "lon": -87.718421,
    "address": "West Fullerton Avenue 3633, 60647 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163896930"
   },
   {
-   "id": "osm:relation/17555700",
    "name": "Cermak Health Services",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.841899,
    "lon": -87.695746,
    "address": "South California Avenue 2800, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "relation/17555700"
   },
   {
-   "id": "osm:node/14152336541",
    "name": "Chicago ENT",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.903476,
    "lon": -87.683169,
    "address": "West Division Street 2222, 60622 Chicago",
    "phone": "+1-773-296-5500",
-   "openingHours": "Mo,We 07:30-14:00"
+   "openingHours": "Mo,We 07:30-14:00",
+   "sourceId": "node/14152336541"
   },
   {
-   "id": "osm:node/14152336540",
    "name": "Chicago GI",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.903476,
    "lon": -87.683169,
    "address": "West Division Street 2222, 60622 Chicago",
    "phone": "+1-773-342-6800",
-   "openingHours": "Mo,We-Fr 09:00-17:00; Tu 10:00-18:00"
+   "openingHours": "Mo,We-Fr 09:00-17:00; Tu 10:00-18:00",
+   "sourceId": "node/14152336540"
   },
   {
-   "id": "osm:node/14290955101",
    "name": "Chicago IV Solutions",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.895327,
    "lon": -87.629948,
    "address": "North Dearborn Street 712, 60654 Chicago",
    "phone": "+18449486337",
-   "openingHours": "Mo-Fr 09:00-16:00"
+   "openingHours": "Mo-Fr 09:00-16:00",
+   "sourceId": "node/14290955101"
   },
   {
-   "id": "osm:node/8562856974",
    "name": "Chicago Lakeside VA Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.893154,
    "lon": -87.622102,
    "address": "East Ontario Street 211, 60611 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8562856974"
   },
   {
-   "id": "osm:node/14148813614",
    "name": "Chicago Retina",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.903048,
    "lon": -87.666497,
    "address": "North Milwaukee Avenue 1182, 60642 Chicago",
    "phone": "+1-773-394-6990",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14148813614"
   },
   {
-   "id": "osm:node/11961960015",
    "name": "Chicago VA Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.86696,
    "lon": -87.695668,
    "address": "South California Avenue 1141, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11961960015"
   },
   {
-   "id": "osm:way/210381677",
    "name": "Chicago Women's Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.963373,
    "lon": -87.655764,
    "address": "West Sunnyside Avenue 1025, 60640 Chicago",
    "phone": "+1-773-935-6126",
-   "openingHours": "Mo-Fr 09:00-16:00 \"by appointment; some evening and saturday appointments available\""
+   "openingHours": "Mo-Fr 09:00-16:00 \"by appointment; some evening and saturday appointments available\"",
+   "sourceId": "way/210381677"
   },
   {
-   "id": "osm:node/10945608470",
    "name": "Chicagoland Foot and Ankle",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.952904,
    "lon": -87.776043,
    "address": "West Irving Park Road 5943, 60634 Chicago",
    "phone": "+1-773-282-6111",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10945608470"
   },
   {
-   "id": "osm:node/14424602203",
    "name": "Cicero Family Service",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.850803,
    "lon": -87.758789,
    "address": "West Cermak Road 5341, 60804 Cicero",
    "phone": "+1-708-656-6430",
-   "openingHours": "Mo-Th 09:00-17:00; Fr 09:00-13:00"
+   "openingHours": "Mo-Th 09:00-17:00; Fr 09:00-13:00",
+   "sourceId": "node/14424602203"
   },
   {
-   "id": "osm:node/13733566670",
    "name": "Cicero Health Department",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.849766,
    "lon": -87.747151,
    "address": "South 49th Avenue 2250, 60804 Cicero",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13733566670"
   },
   {
-   "id": "osm:node/11249178593",
    "name": "Compass Health Centers",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.950245,
    "lon": -87.692158,
    "address": "West Bradley Place 2500, 60618 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11249178593"
   },
   {
-   "id": "osm:way/210269815",
    "name": "Concentra Urgent Care Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.885924,
    "lon": -87.658014,
    "address": "West Lake Street 1230, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210269815"
   },
   {
-   "id": "osm:node/9695680555",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.865291,
    "lon": -87.667107,
    "address": "West 13th Street 1600, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9695680555"
   },
   {
-   "id": "osm:node/10155717463",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.848126,
    "lon": -87.723676,
    "address": "West 24th Street 3934, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10155717463"
   },
   {
-   "id": "osm:node/10313004439",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.765229,
    "lon": -87.72345,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10313004439"
   },
   {
-   "id": "osm:node/11819694560",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.926181,
    "lon": -87.680361,
    "address": "North Elston Avenue 2484, 60647 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11819694560"
   },
   {
-   "id": "osm:node/12062109894",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.761556,
    "lon": -87.605181,
    "address": "South Cottage Grove Avenue 7319, 60619 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12062109894"
   },
   {
-   "id": "osm:node/12062109900",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.817315,
    "lon": -87.60651,
    "address": "South Cottage Grove Avenue 4259, 60653 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12062109900"
   },
   {
-   "id": "osm:node/12821335002",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.802651,
    "lon": -87.626736,
    "address": "South State Street 5060, 60615 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12821335002"
   },
   {
-   "id": "osm:way/162460651",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.960028,
    "lon": -87.727491,
    "address": "North Elston Avenue 4337-4343, 60641 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162460651"
   },
   {
-   "id": "osm:way/210165249",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.816474,
    "lon": -87.643856,
    "address": "West 43rd Street 710, 60609 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210165249"
   },
   {
-   "id": "osm:way/357551103",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.93311,
    "lon": -87.712808,
    "address": "North Kimball Avenue 2838, 60618 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/357551103"
   },
   {
-   "id": "osm:way/929386619",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.888996,
    "lon": -87.711594,
    "address": "North Homan Avenue 414, 60624 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/929386619"
   },
   {
-   "id": "osm:way/1010376044",
    "name": "DaVita Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.807281,
    "lon": -87.693848,
    "address": "South California Avenue 4737, 60632 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1010376044"
   },
   {
-   "id": "osm:node/13143196003",
    "name": "Donohoe Pediatrics",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.952961,
    "lon": -87.678877,
    "address": "North Damen Avenue 3916, 60618 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13143196003"
   },
   {
-   "id": "osm:node/14334999625",
    "name": "Dr. Janneth M Jaramillo, M.D.",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.90313,
    "lon": -87.692517,
    "address": "West Division Street 2610, 60622 Chicago",
    "phone": "+1-773-227-3232",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14334999625"
   },
   {
-   "id": "osm:way/163767153",
    "name": "Dr. Jorge Prieto Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.847147,
    "lon": -87.724984,
    "address": "South Pulaski Road 2424, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163767153"
   },
   {
-   "id": "osm:node/13766048806",
    "name": "Emergancy Entrance",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.872758,
    "lon": -87.675369,
    "address": "West Harrison Street 1901, 60612 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13766048806"
   },
   {
-   "id": "osm:node/13766075842",
    "name": "Emergancy Entrance",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.874951,
    "lon": -87.668075,
    "address": "West Harrison Street 1620, 60612 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13766075842"
   },
   {
-   "id": "osm:node/13771767143",
    "name": "Emergancy Room",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.869664,
    "lon": -87.669819,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13771767143"
   },
   {
-   "id": "osm:way/747424616",
    "name": "Emergency Room",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.870758,
    "lon": -87.67681,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/747424616"
   },
   {
-   "id": "osm:node/13480025981",
    "name": "Endeavor Health - Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.977529,
    "lon": -87.660423,
    "address": "North Broadway 5238, 60640 Chicago",
    "phone": "+1 224 364 2273",
-   "openingHours": "Mo-Fr 09:00-18:45; Sa-Su 08:00-16:45"
+   "openingHours": "Mo-Fr 09:00-18:45; Sa-Su 08:00-16:45",
+   "sourceId": "node/13480025981"
   },
   {
-   "id": "osm:node/14306769606",
    "name": "Endeavor Health Medical Group",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.938541,
    "lon": -87.669031,
    "address": "North Ashland Avenue 3122, 60657 Chicago",
    "phone": "+12243642273",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14306769606"
   },
   {
-   "id": "osm:node/7149517609",
    "name": "Endeavor Health Orthopaedic & Spine Center - Chicago in Bucktown",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.92559,
    "lon": -87.677436,
    "address": "West Fullerton Avenue 1942, 60647 Chicago",
    "phone": "+1-847-866-7846",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/7149517609"
   },
   {
-   "id": "osm:way/210521756",
    "name": "Englewood Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.779465,
    "lon": -87.641437,
    "address": "West 63rd Street 641, 60621 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210521756"
   },
   {
-   "id": "osm:way/210118341",
    "name": "Englewood Health Center of Cook County",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.768451,
    "lon": -87.653362,
    "address": "West 69th Street 1135, 60621 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210118341"
   },
   {
-   "id": "osm:way/209389822",
    "name": "Erie Division Street Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.90336,
    "lon": -87.687736,
    "address": "West Division Street 2418, 60622 Chicago",
    "phone": "+1-312-666-3494",
-   "openingHours": "Mo,Tu,Th,Fr 08:30-17:30; We 10:00-19:00"
+   "openingHours": "Mo,Tu,Th,Fr 08:30-17:30; We 10:00-19:00",
+   "sourceId": "way/209389822"
   },
   {
-   "id": "osm:node/8618545488",
    "name": "Esperanza Brighton Park",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.808061,
    "lon": -87.694525,
    "address": "South California Avenue 4700, 60632 Chicago",
    "phone": "+1-773-584-6200",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618545488"
   },
   {
-   "id": "osm:node/8618731185",
    "name": "Esperanza Little Village",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.843586,
    "lon": -87.702208,
    "address": "West 26th Street 3059, 60623 Chicago",
    "phone": "+1-773-932-2111",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618731185"
   },
   {
-   "id": "osm:node/9085193682",
    "name": "Esperanza Marquette",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.773799,
    "lon": -87.697202,
    "address": "South Richmond Street 6550, 60629 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9085193682"
   },
   {
-   "id": "osm:node/8618664497",
    "name": "FFHC-Ashland",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.8066,
    "lon": -87.665216,
    "address": "South Ashland Avenue 4802, 60609 Chicago",
    "phone": "+1-773-376-9400",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618664497"
   },
   {
-   "id": "osm:node/14104244501",
    "name": "Family Doc Urgent Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.763809,
    "lon": -87.585592,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14104244501"
   },
   {
-   "id": "osm:node/1657357226",
    "name": "Family Planning Associates",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.882991,
    "lon": -87.644827,
    "address": "West Washington Street 659",
    "phone": "+1-312-707-8988",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/1657357226"
   },
   {
-   "id": "osm:node/13563220064",
    "name": "Family Urgent Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.911859,
    "lon": -87.648121,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13563220064"
   },
   {
-   "id": "osm:node/8092938128",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.796959,
    "lon": -87.629372,
    "address": "South Wentworth Avenue 5401, 60609 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8092938128"
   },
   {
-   "id": "osm:node/10910655338",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.871857,
    "lon": -87.64203,
    "address": "West Polk Street 557, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10910655338"
   },
   {
-   "id": "osm:node/11356974836",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.914406,
    "lon": -87.663826,
    "address": "West Willow Street 1444, 60642 Chicago",
    "phone": "+1-773-772-4079",
-   "openingHours": "Mo-Sa 05:00-15:30"
+   "openingHours": "Mo-Sa 05:00-15:30",
+   "sourceId": "node/11356974836"
   },
   {
-   "id": "osm:node/13735166747",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.890864,
    "lon": -87.775321,
    "address": "North Austin Boulevard 518, 60302 Oak Park",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13735166747"
   },
   {
-   "id": "osm:way/162463905",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.968275,
    "lon": -87.746109,
    "address": "North Kilpatrick Avenue 4800",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162463905"
   },
   {
-   "id": "osm:way/163781563",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.875674,
    "lon": -87.711392,
    "address": "West Van Buren Street 3410, 60624 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163781563"
   },
   {
-   "id": "osm:way/210171585",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.830358,
    "lon": -87.647114,
    "address": "West 35th Street 825, 60609 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210171585"
   },
   {
-   "id": "osm:way/210270141",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.878605,
    "lon": -87.654228,
    "address": "South Aberdeen Street 215, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210270141"
   },
   {
-   "id": "osm:way/211310578",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.75196,
    "lon": -87.56537,
    "address": "East 79th Street 2420, 60649 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/211310578"
   },
   {
-   "id": "osm:way/612129876",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.890362,
    "lon": -87.672355,
    "address": "West Hubbard Street 1806, 60622 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/612129876"
   },
   {
-   "id": "osm:way/630032482",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.879444,
    "lon": -87.793561,
    "address": "Madison Street 733, 60302 Oak Park",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/630032482"
   },
   {
-   "id": "osm:way/887084576",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.901658,
    "lon": -87.714411,
    "address": "West Grand Avenue 3520, 60651 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/887084576"
   },
   {
-   "id": "osm:way/1005733699",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.842751,
    "lon": -87.803023,
    "address": "South Harlem Avenue 2601, 60402 Berwyn",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1005733699"
   },
   {
-   "id": "osm:way/1008896109",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.809841,
    "lon": -87.661705,
    "address": "South Bishop Street 4616, 60609 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1008896109"
   },
   {
-   "id": "osm:way/1091326840",
    "name": "Fresenius Kidney Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.779919,
    "lon": -87.649234,
    "address": "West 63rd Street 946, 60621 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1091326840"
   },
   {
-   "id": "osm:way/210905038",
    "name": "Friend Health Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.780671,
    "lon": -87.606553,
    "address": "South Cottage Grove Avenue 6250, 60637 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210905038"
   },
   {
-   "id": "osm:way/144004032",
    "name": "Friend Health Cottage Grove Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.795698,
    "lon": -87.605429,
    "address": "East 55th Street 800, 60615 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/144004032"
   },
   {
-   "id": "osm:node/3659153793",
    "name": "Fullerton-Kimball Medical Surgical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.924843,
    "lon": -87.71272,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3659153793"
   },
   {
-   "id": "osm:node/3641096468",
    "name": "Garcia Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.924809,
    "lon": -87.7161,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3641096468"
   },
   {
-   "id": "osm:node/14148435063",
    "name": "Geode Health",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.896281,
    "lon": -87.66506,
    "address": "West Chicago Avenue 1500, 60642 Chicago",
    "phone": "+1-773-570-4220",
-   "openingHours": "Mo 08:30-17:00; Tu-Fr 09:00-17:00; Sa-Su off"
+   "openingHours": "Mo 08:30-17:00; Tu-Fr 09:00-17:00; Sa-Su off",
+   "sourceId": "node/14148435063"
   },
   {
-   "id": "osm:way/162165880",
    "name": "Greater Lawn Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.793429,
    "lon": -87.727714,
    "address": "West 55th Street 4150, 60629 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162165880"
   },
   {
-   "id": "osm:node/13574784338",
    "name": "Hair Butterflies",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.912999,
    "lon": -87.652025,
    "address": "North Clybourn Avenue 1745, Chicago",
    "phone": "+1-312-374-3240",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13574784338"
   },
   {
-   "id": "osm:node/5526429924",
    "name": "Heartland Alliance Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.793819,
    "lon": -87.644945,
    "address": "South Halsted Street 5501",
    "phone": "+1-773-275-2586",
-   "openingHours": "Mo-Fr 08:30-17:00"
+   "openingHours": "Mo-Fr 08:30-17:00",
+   "sourceId": "node/5526429924"
   },
   {
-   "id": "osm:node/8459008275",
    "name": "Homan Square Community Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.869264,
    "lon": -87.713779,
    "address": "West Arthington Street 3517, 60624 Chicago",
    "phone": "+1-872-588-3510",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8459008275"
   },
   {
-   "id": "osm:node/6960829677",
    "name": "Howard Brown Health",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.794931,
    "lon": -87.588053,
    "address": "East 55th Street 1525, 60637 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": "Mo 09:00-17:00, Tu 10:00-20:00, We 09:00-17:00, Th 09:00-20:00, Fr 09:00-17:00, Sa 14:00-18:00"
+   "openingHours": "Mo 09:00-17:00, Tu 10:00-20:00, We 09:00-17:00, Th 09:00-20:00, Fr 09:00-17:00, Sa 14:00-18:00",
+   "sourceId": "node/6960829677"
   },
   {
-   "id": "osm:way/1344741004",
    "name": "Howard Brown Health - Halsted",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.945827,
    "lon": -87.649151,
    "address": "North Halsted Street 3501, 60657 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": "Mo,We,Th 09:00-19:00; Tu 10:00-19:00; Fr,Sa 09:00-17:00"
+   "openingHours": "Mo,We,Th 09:00-19:00; Tu 10:00-19:00; Fr,Sa 09:00-17:00",
+   "sourceId": "way/1344741004"
   },
   {
-   "id": "osm:node/6960857329",
-   "name": "Howard Brown Health 63rd Street",
-   "type": "CLINIC",
-   "lat": 41.779483,
-   "lon": -87.641282,
-   "address": "West 63rd Street 641, 60621 Chicago",
-   "phone": "+1-773-388-1600",
-   "openingHours": "Mo 09:00-17:00, Tu 10:00-17:00, We-Th 09:00-19:00, Fr 09:00-05:00"
-  },
-  {
-   "id": "osm:node/8895684276",
    "name": "Howard Brown Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.795026,
    "lon": -87.587864,
    "address": "East 55th Street 1525, 60637 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8895684276"
   },
   {
-   "id": "osm:way/209953259",
    "name": "Howard Brown Health Clark",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.999987,
    "lon": -87.671664,
    "address": "North Clark Street 6500, 60626 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": "Mo 09:00-18:00, Tu 10:00-19:00, We-Th 09:00-19:00, Fr 09:00-17:00, Sa 09:00-15:00"
+   "openingHours": "Mo 09:00-18:00, Tu 10:00-19:00, We-Th 09:00-19:00, Fr 09:00-17:00, Sa 09:00-15:00",
+   "sourceId": "way/209953259"
   },
   {
-   "id": "osm:way/210330532",
    "name": "Howard Brown Health Sheridan",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.955205,
    "lon": -87.654158,
    "address": "North Sheridan Road 4025, 60613 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": "Mo-Th 09:00-19:00, Fr 09:00-17:00, Sa 09:00-15:00"
+   "openingHours": "Mo-Th 09:00-19:00, Fr 09:00-17:00, Sa 09:00-15:00",
+   "sourceId": "way/210330532"
   },
   {
-   "id": "osm:relation/19385672",
    "name": "Howard Brown Health at La Casa Norte",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.909713,
    "lon": -87.715622,
    "address": "West North Avenue 3533, 60647 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": "Mo 09:00-17:00, Tu 10:00-17:00, We 09:00-17:00, Th 11:00-19:00, Fr 09:00-17:00"
+   "openingHours": "Mo 09:00-17:00, Tu 10:00-17:00, We 09:00-17:00, Th 11:00-19:00, Fr 09:00-17:00",
+   "sourceId": "relation/19385672"
   },
   {
-   "id": "osm:way/210165273",
    "name": "Howard Brown Health at Thresholds South",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.809131,
    "lon": -87.644597,
    "address": "West 47th Street 734, 60609 Chicago",
    "phone": "+1-773-388-1600",
-   "openingHours": "Mo 09:00-16:30, Tu 10:00-18:30, We-Fr 09:00-16:30"
+   "openingHours": "Mo 09:00-16:30, Tu 10:00-18:30, We-Fr 09:00-16:30",
+   "sourceId": "way/210165273"
   },
   {
-   "id": "osm:way/317373443",
    "name": "Humboldt Park Health Wellness Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.902584,
    "lon": -87.701001,
    "address": "West Division Street 2933, 60622 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/317373443"
   },
   {
-   "id": "osm:node/2983073533",
    "name": "Illinois Bone & Joint Institute",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.934678,
    "lon": -87.69736,
    "address": "North California Avenue 2923, 60618 Chicago",
    "phone": "+1-773-777-9900",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/2983073533"
   },
   {
-   "id": "osm:way/1018415926",
    "name": "Immediate Care of Oak Park",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.879869,
    "lon": -87.800111,
    "address": "Madison Street 1000, 60302 Oak Park",
    "phone": "+1-708-660-1800",
-   "openingHours": "Mo-Fr 09:00-21:00; Sa 10:00-19:00; Su 10:00-18:00"
+   "openingHours": "Mo-Fr 09:00-21:00; Sa 10:00-19:00; Su 10:00-18:00",
+   "sourceId": "way/1018415926"
   },
   {
-   "id": "osm:node/2393461563",
    "name": "Immediate MD",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.952571,
    "lon": -87.688107,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/2393461563"
   },
   {
-   "id": "osm:node/6328368698",
    "name": "John Sengstacke Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.8024,
    "lon": -87.613778,
    "address": "East 51st Street 500, 60615 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/6328368698"
   },
   {
-   "id": "osm:node/11500993569",
    "name": "Kaminska Dermatology",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.950664,
    "lon": -87.676495,
    "address": "North Lincoln Avenue 3808, 60613 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11500993569"
   },
   {
-   "id": "osm:node/3649643209",
    "name": "Kimball Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.932781,
    "lon": -87.713207,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3649643209"
   },
   {
-   "id": "osm:node/12066246232",
    "name": "Kindbody",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.90837,
    "lon": -87.674065,
    "address": "North Milwaukee Avenue 1455, 60622 Chicago",
    "phone": "+1 773-435-9036",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12066246232"
   },
   {
-   "id": "osm:node/8618262967",
    "name": "LCHC Eye Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.851889,
    "lon": -87.721689,
    "address": "West Ogden Avenue 3851, 60623 Chicago",
    "phone": "+1-872-588-3000",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618262967"
   },
   {
-   "id": "osm:node/8618774108",
    "name": "LCHC at Garfield Park FamilyPlex",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.887254,
    "lon": -87.707071,
    "address": "West Carroll Avenue 3219, 60624 Chicago",
    "phone": "+1-872-588-3000",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618774108"
   },
   {
-   "id": "osm:node/8618262969",
    "name": "LCHC at the Gallery",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.852714,
    "lon": -87.720858,
    "address": "West Ogden Avenue 3824, 60623 Chicago",
    "phone": "+1-872-588-3000",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618262969"
   },
   {
-   "id": "osm:way/210326820",
    "name": "Lakeview Healing Oasis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.932946,
    "lon": -87.647459,
    "address": "West Diversey Parkway 722, 60614 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210326820"
   },
   {
-   "id": "osm:node/13574784320",
    "name": "LasikPlus",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.910547,
    "lon": -87.652923,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13574784320"
   },
   {
-   "id": "osm:node/8901229764",
    "name": "Lawndale Christian Health Center Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.852087,
    "lon": -87.722738,
    "address": "West Ogden Avenue 3910, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8901229764"
   },
   {
-   "id": "osm:way/163769535",
    "name": "Lawndale Christian Health Center Main Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.852544,
    "lon": -87.721764,
    "address": "West Ogden Avenue 3860, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163769535"
   },
   {
-   "id": "osm:node/11227956828",
    "name": "Learning Through Play Center for Child Development",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.947373,
    "lon": -87.646752,
    "address": "West Addison Street 633, 60657 Chicago",
    "phone": "+1 312-458-9865",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11227956828"
   },
   {
-   "id": "osm:node/6368873632",
    "name": "Lincoln Sqaure Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.968444,
    "lon": -87.69211,
    "address": "West Lawrence Avenue 2515, 60625 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/6368873632"
   },
   {
-   "id": "osm:way/163893017",
    "name": "Logan Square Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.93014,
    "lon": -87.708769,
    "address": "North Milwaukee Avenue 2655, 60647 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163893017"
   },
   {
-   "id": "osm:node/3882069861",
    "name": "Logan Square Medical & Aesthetic Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.924485,
    "lon": -87.713357,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3882069861"
   },
   {
-   "id": "osm:node/12154414349",
    "name": "Louise Landau Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.895856,
    "lon": -87.708343,
    "address": "North Kedzie Avenue 800, 60651 Chicago",
    "phone": null,
-   "openingHours": "Mo-Fr 08:00-17:00"
+   "openingHours": "Mo-Fr 08:00-17:00",
+   "sourceId": "node/12154414349"
   },
   {
-   "id": "osm:node/4203604289",
    "name": "Loyola Center for Health at North Riverside",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.853445,
    "lon": -87.805021,
    "address": "South Harlem Avenue 1950, 60546 North Riverside",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/4203604289"
   },
   {
-   "id": "osm:node/10600062704",
    "name": "Lurie Children's Pediatrics in Uptown",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.970687,
    "lon": -87.658932,
    "address": "North Broadway 4867, 60640 Chicago",
    "phone": "+1-312-227-2610",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10600062704"
   },
   {
-   "id": "osm:node/14424850163",
    "name": "ML Medical",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.850781,
    "lon": -87.763505,
    "address": "West Cermak Road 5535, 60804 Cicero",
    "phone": "+1-708-652-5423",
-   "openingHours": "Mo,Tu,Th 10:00-18:00; We,Fr,Sa 09:00-14:00"
+   "openingHours": "Mo,Tu,Th 10:00-18:00; We,Fr,Sa 09:00-14:00",
+   "sourceId": "node/14424850163"
   },
   {
-   "id": "osm:node/10907150721",
    "name": "Mercy Care Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.826457,
    "lon": -87.607979,
    "address": "South Cottage Grove Avenue 3753, 60653 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10907150721"
   },
   {
-   "id": "osm:node/12644109939",
    "name": "Metro Infusion Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.879796,
    "lon": -87.647467,
    "address": "South Halsted Street 120, 60661 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12644109939"
   },
   {
-   "id": "osm:node/5197241829",
    "name": "Michigan Avenue Immediate/Primary Care (MAICOH)",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.885557,
    "lon": -87.624911,
    "address": "North Michigan Avenue 180, 60601 Chicago",
    "phone": "+1-312-994-3000",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/5197241829"
   },
   {
-   "id": "osm:node/1655451070",
    "name": "Midwest Express Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.800042,
    "lon": -87.59524,
    "address": "East 53rd Street 1236, 60615 Chicago",
    "phone": null,
-   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-18:00"
+   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-18:00",
+   "sourceId": "node/1655451070"
   },
   {
-   "id": "osm:node/11543561712",
    "name": "Midwest Express Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.879112,
    "lon": -87.647092,
    "address": "West Adams Street 779, 60661 Chicago",
    "phone": "+1-312-382-8308",
-   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-18:00"
+   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-18:00",
+   "sourceId": "node/11543561712"
   },
   {
-   "id": "osm:node/12434598713",
    "name": "Midwest Express Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.908871,
    "lon": -87.677634,
    "address": null,
    "phone": null,
-   "openingHours": "Mo-Fr 08:00-20:00; Sa,Su 08:00-18:00"
+   "openingHours": "Mo-Fr 08:00-20:00; Sa,Su 08:00-18:00",
+   "sourceId": "node/12434598713"
   },
   {
-   "id": "osm:node/13571659702",
    "name": "Midwest Express Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.89642,
    "lon": -87.635071,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13571659702"
   },
   {
-   "id": "osm:node/14200462601",
    "name": "Midwest Express Clinic Urgent Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.852368,
    "lon": -87.688821,
    "address": "West Cermak Road 2504, 60608",
    "phone": "+1-773-466-5904",
-   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-18:00"
+   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-18:00",
+   "sourceId": "node/14200462601"
   },
   {
-   "id": "osm:node/6960857330",
    "name": "Mile Square Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.779475,
    "lon": -87.641609,
    "address": "West 63rd Street 641, 60621 Chicago",
    "phone": "+1-312-996-2000",
-   "openingHours": "Mo-Fr 09:00-17:00"
+   "openingHours": "Mo-Fr 09:00-17:00",
+   "sourceId": "node/6960857330"
   },
   {
-   "id": "osm:way/319925280",
    "name": "Mile Square Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.866377,
    "lon": -87.672037,
    "address": "South Wood Street 1220, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/319925280"
   },
   {
-   "id": "osm:node/7152419172",
    "name": "Mini Thương Xá",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.972956,
    "lon": -87.657584,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/7152419172"
   },
   {
-   "id": "osm:node/11015056856",
    "name": "Morton East Adolescent Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.845597,
    "lon": -87.773331,
    "address": "South Austin Boulevard 2423, 60804 Cicero",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11015056856"
   },
   {
-   "id": "osm:way/210534634",
    "name": "Near South Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.830189,
    "lon": -87.622818,
    "address": "South Michigan Avenue 3525, 60653 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210534634"
   },
   {
-   "id": "osm:node/3641096469",
    "name": "Neuro-Orthopedic Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.924785,
    "lon": -87.716441,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3641096469"
   },
   {
-   "id": "osm:way/400049825",
    "name": "North Kostner Health Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.908398,
    "lon": -87.736716,
    "address": "North Kostner Avenue 1520, 60651 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/400049825"
   },
   {
-   "id": "osm:relation/2173272",
    "name": "North River Mental Health",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.985159,
    "lon": -87.727482,
    "address": "North Pulaski Road 5801, 60646 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "relation/2173272"
   },
   {
-   "id": "osm:node/7986883825",
    "name": "North Riverside Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.855372,
    "lon": -87.805266,
    "address": "South Harlem Avenue 1800, 60546 North Riverside",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/7986883825"
   },
   {
-   "id": "osm:node/8991698194",
    "name": "NorthShore Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.972074,
    "lon": -87.668062,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8991698194"
   },
   {
-   "id": "osm:way/1205327626",
    "name": "Northwestern Medicine Bronzeville Outpatient Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.806941,
    "lon": -87.606916,
    "address": "South Cottage Grove Avenue 4822, 60615 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1205327626"
   },
   {
-   "id": "osm:way/366251192",
    "name": "Northwestern Medicine Bucktown",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.913667,
    "lon": -87.682947,
    "address": "North Milwaukee Avenue 1776, 60647 Chicago",
    "phone": "+1-312-926-3627",
-   "openingHours": "Mo-Fr 08:00-16:30"
+   "openingHours": "Mo-Fr 08:00-16:30",
+   "sourceId": "way/366251192"
   },
   {
-   "id": "osm:node/11773459846",
    "name": "Northwestern Medicine Imediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.893756,
    "lon": -87.620104,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11773459846"
   },
   {
-   "id": "osm:node/12479605980",
    "name": "Northwestern Medicine Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.885386,
    "lon": -87.654254,
    "address": "North Aberdeen Street 171, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12479605980"
   },
   {
-   "id": "osm:node/9545226884",
    "name": "Northwestern Medicine Immediate Care South Loop",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.868111,
    "lon": -87.632034,
    "address": "South Delano Court 1135, 60605 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9545226884"
   },
   {
-   "id": "osm:way/1027568316",
    "name": "Northwestern Medicine Outpatient Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.953164,
    "lon": -87.740114,
    "address": "West Irving Park Road, 60641 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1027568316"
   },
   {
-   "id": "osm:node/7606452959",
    "name": "Northwestern Medicine Primary and Specialty Care Lakeview",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.939643,
    "lon": -87.662328,
    "address": "West Belmont Avenue 1333, 60657 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/7606452959"
   },
   {
-   "id": "osm:node/14424814349",
    "name": "Oak Street Health",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.851418,
    "lon": -87.761998,
    "address": "West Cermak Road 5524, 60804 Cicero",
    "phone": "+1-708-905-8850",
-   "openingHours": "Mo-Fr 08:00-17:00"
+   "openingHours": "Mo-Fr 08:00-17:00",
+   "sourceId": "node/14424814349"
   },
   {
-   "id": "osm:way/1301886503",
    "name": "Oak Street Health",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.895018,
    "lon": -87.776047,
    "address": "Chicago Avenue 18, 60302 Oak Park",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1301886503"
   },
   {
-   "id": "osm:way/162437789",
    "name": "Oak Street Health - Hermosa Primary Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.931391,
    "lon": -87.737913,
    "address": "West Diversey Avenue 4417, 60639 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162437789"
   },
   {
-   "id": "osm:node/14354988930",
    "name": "Omni Healthcare",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.90311,
    "lon": -87.695305,
    "address": "West Division Street 2720, 60622 Chicago",
    "phone": "+1- 773-772-7858",
-   "openingHours": "Mo-Sa 09:00-17:00"
+   "openingHours": "Mo-Sa 09:00-17:00",
+   "sourceId": "node/14354988930"
   },
   {
-   "id": "osm:node/9337922080",
    "name": "One Lawndale Community Care & Surgery Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.862678,
    "lon": -87.693,
    "address": "West Ogden Avenue 2652, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9337922080"
   },
   {
-   "id": "osm:node/11242673815",
    "name": "One Medical",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.917065,
    "lon": -87.648299,
    "address": "North Halsted Street 1931, 60614 Chicago",
    "phone": "+1 8886636331",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11242673815"
   },
   {
-   "id": "osm:node/13006617293",
    "name": "One Medical",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.880778,
    "lon": -87.635026,
    "address": "West Monroe Street 230, 60606 Chicago",
    "phone": "+1 888-663-6331",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13006617293"
   },
   {
-   "id": "osm:way/210321576",
    "name": "Outpatient Center in Lincoln Park",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.928341,
    "lon": -87.641561,
    "address": "North Clark Street 2515, 60614 Chicago",
    "phone": "+1 800 543 7362",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210321576"
   },
   {
-   "id": "osm:node/12346745040",
    "name": "Outpatient Recovery Services",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.793606,
    "lon": -87.704955,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12346745040"
   },
   {
-   "id": "osm:way/238316792",
    "name": "PCC Austin Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.886978,
    "lon": -87.761505,
    "address": "West Lake Street 5425, 60644 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/238316792"
   },
   {
-   "id": "osm:node/8618760271",
    "name": "PCC Clinic at The Boulevard",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.890622,
    "lon": -87.7131,
    "address": "West Franklin Boulevard 3456, 60624 Chicago",
    "phone": "+1-708-533-6013",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618760271"
   },
   {
-   "id": "osm:node/10110187399",
    "name": "PCC Community Wellness Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.935805,
    "lon": -87.784845,
    "address": "North Mobile Avenue 3030, 60634 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10110187399"
   },
   {
-   "id": "osm:node/14277888785",
    "name": "PCC West Town Family Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.903172,
    "lon": -87.688432,
    "address": "West Division Street 2434, 60622 Chicago",
    "phone": "+1-773-584-4178",
-   "openingHours": "Mo-Fr 09:00-17:00"
+   "openingHours": "Mo-Fr 09:00-17:00",
+   "sourceId": "node/14277888785"
   },
   {
-   "id": "osm:node/11728569288",
    "name": "Passport Health Chicago - West Loop Travel Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.885127,
    "lon": -87.654225,
    "address": "North Aberdeen Street 171, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11728569288"
   },
   {
-   "id": "osm:node/14355432462",
    "name": "Passport Health Chicago Magnificent Mile Travel Vaccine Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.900489,
    "lon": -87.624704,
    "address": "North Michigan Avenue 980, 60611 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14355432462"
   },
   {
-   "id": "osm:node/11728281236",
    "name": "Passport Health Downtown Chicago Travel Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.88289,
    "lon": -87.631358,
    "address": "West Washington Street 111, 60602 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11728281236"
   },
   {
-   "id": "osm:node/11728606905",
    "name": "Passport Health Lakeview Travel Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.93666,
    "lon": -87.649492,
    "address": "North Halsted Street 3000, 60657 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11728606905"
   },
   {
-   "id": "osm:node/12106793174",
    "name": "Passport Health Oak Park Travel Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.888892,
    "lon": -87.801014,
    "address": "Lake Street 1010, 60301 Oak Park",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12106793174"
   },
   {
-   "id": "osm:node/12434618972",
    "name": "Physician's Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.919447,
    "lon": -87.660844,
    "address": "North Clybourn Avenue 2077, 60614 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12434618972"
   },
   {
-   "id": "osm:node/9025563407",
    "name": "Physicians Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.87109,
    "lon": -87.627319,
    "address": "South State Street 825, 60605 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9025563407"
   },
   {
-   "id": "osm:node/12085223298",
    "name": "Physicians Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.879415,
    "lon": -87.642842,
    "address": "West Adams Street 600, 60661 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12085223298"
   },
   {
-   "id": "osm:node/13501901701",
    "name": "Physicians Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.912067,
    "lon": -87.680643,
    "address": "North Milwaukee Avenue 1702, 60647 Chicago",
    "phone": "+1 773-770-4056",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13501901701"
   },
   {
-   "id": "osm:way/210395704",
    "name": "Physicians Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.99347,
    "lon": -87.660688,
    "address": "North Broadway 6128-6136",
    "phone": null,
-   "openingHours": "Mo-Su 08:00-20:00"
+   "openingHours": "Mo-Su 08:00-20:00",
+   "sourceId": "way/210395704"
   },
   {
-   "id": "osm:way/1251342625",
    "name": "Physicians Immediate Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.908747,
    "lon": -87.796757,
    "address": "West North Avenue 6831, 60302 Oak Park",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1251342625"
   },
   {
-   "id": "osm:node/14148816401",
    "name": "Pillars Community Health - Carl Bartolucci Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.83565,
    "lon": -87.785247,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14148816401"
   },
   {
-   "id": "osm:node/14124017358",
    "name": "Pilsen Wellness Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.843248,
    "lon": -87.783683,
    "address": "Ridgeland Avenue 2600, 60402 Berwyn",
    "phone": "+1-708-317-5926",
-   "openingHours": "Mo-Fr 09:00-20:00; Sa 09:00-17:00"
+   "openingHours": "Mo-Fr 09:00-20:00; Sa 09:00-17:00",
+   "sourceId": "node/14124017358"
   },
   {
-   "id": "osm:node/11987933975",
    "name": "Planned Parenthood",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.986269,
    "lon": -87.659667,
    "address": "North Broadway 5725, 60660 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11987933975"
   },
   {
-   "id": "osm:way/210679337",
    "name": "Planned Parenthood",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.904057,
    "lon": -87.633308,
    "address": "North LaSalle Drive 1200, 60610 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210679337"
   },
   {
-   "id": "osm:node/13207138401",
    "name": "Planned Parenthood - Loop Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.882636,
    "lon": -87.626634,
    "address": "North Wabash Avenue 16, 60602 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13207138401"
   },
   {
-   "id": "osm:node/10579985758",
    "name": "Preferred Imaging",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.914639,
    "lon": -87.65446,
    "address": "North Clybourn Avenue 1845, 60614 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10579985758"
   },
   {
-   "id": "osm:node/12871498131",
    "name": "Premier Allergy, Asthma & Sinus Care",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.91934,
    "lon": -87.66072,
    "address": "North Clybourn Avenue 2073, 60614 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12871498131"
   },
   {
-   "id": "osm:node/14104255538",
    "name": "Premier Med Spa",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.919295,
    "lon": -87.660553,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14104255538"
   },
   {
-   "id": "osm:node/3649622504",
    "name": "Prius Medical Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.917389,
    "lon": -87.718784,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3649622504"
   },
   {
-   "id": "osm:node/12070100872",
    "name": "RUSH",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.881553,
    "lon": -87.648764,
    "address": "West Madison Street 839, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12070100872"
   },
   {
-   "id": "osm:node/10769253424",
    "name": "RUSH South Loop",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.863635,
    "lon": -87.62384,
    "address": "South Michigan Avenue 1411, 60605 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10769253424"
   },
   {
-   "id": "osm:node/13574784344",
    "name": "Raden Wellness",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.915865,
    "lon": -87.656198,
    "address": null,
    "phone": "+1-773-598-6995",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13574784344"
   },
   {
-   "id": "osm:way/1471133818",
    "name": "Rush North & Harlem",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.910296,
    "lon": -87.805389,
    "address": "North Harlem Avenue 1625, 60707 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1471133818"
   },
   {
-   "id": "osm:way/209810628",
    "name": "Ruth M. Rothstein CORE Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.874496,
    "lon": -87.677187,
    "address": "West Harrison Street 2002, 60612 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209810628"
   },
   {
-   "id": "osm:way/210542859",
    "name": "Saint Agnes Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.858246,
    "lon": -87.62515,
    "address": "East 18th Street 60, 60616 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210542859"
   },
   {
-   "id": "osm:node/14148435069",
    "name": "Shifa Dialysis",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.896286,
    "lon": -87.666541,
    "address": "West Chicago Avenue 1540, 60642 Chicago",
    "phone": "+1-773-232-2400",
-   "openingHours": "Mo-Fr 10:00-18:00"
+   "openingHours": "Mo-Fr 10:00-18:00",
+   "sourceId": "node/14148435069"
   },
   {
-   "id": "osm:node/9962776687",
    "name": "Specialized Forensic Unit PC",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.899597,
    "lon": -87.686682,
    "address": "North Western Avenue 1005, 60622 Chicago",
    "phone": "+1-800-488-9790",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9962776687"
   },
   {
-   "id": "osm:node/11015056857",
    "name": "Specialty Care Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.872783,
    "lon": -87.673731,
    "address": "West Harrison Street 1901, 60612 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11015056857"
   },
   {
-   "id": "osm:way/648608463",
    "name": "Stickey Township North Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.819177,
    "lon": -87.791484,
    "address": "40th Street 6721, 60402 Stickney",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/648608463"
   },
   {
-   "id": "osm:way/509302088",
    "name": "Stroger Hospital Professional Building",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.871755,
    "lon": -87.675503,
    "address": "West Polk Street 1950, 60612 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/509302088"
   },
   {
-   "id": "osm:node/11242025633",
    "name": "Sunnyside Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.957829,
    "lon": -87.653056,
    "address": "North Broadway 4140, 60613 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11242025633"
   },
   {
-   "id": "osm:node/9219709803",
    "name": "The Clark",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.979397,
    "lon": -87.668448,
    "address": "North Clark Street 5346, 60640 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/9219709803"
   },
   {
-   "id": "osm:node/14345714753",
    "name": "The DOC of West Loop",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.884575,
    "lon": -87.6562,
    "address": "West Randolph Street 1144, 60607 Chicago",
    "phone": null,
-   "openingHours": "Mo-Th 08:00-13:00,14:00-18:00; Fr closed; Sa 07:00-13:00; Su closed"
+   "openingHours": "Mo-Th 08:00-13:00,14:00-18:00; Fr closed; Sa 07:00-13:00; Su closed",
+   "sourceId": "node/14345714753"
   },
   {
-   "id": "osm:node/7080259406",
    "name": "The Encompassing Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.873553,
    "lon": -87.70184,
    "address": "West Harrison Street 3019, 60612 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/7080259406"
   },
   {
-   "id": "osm:node/14148527449",
    "name": "Thrive Wellness + Aesthetics",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.896322,
    "lon": -87.666355,
    "address": "West Chicago Avenue 1536, 60642 Chicago",
    "phone": "+1-464-444-5111",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/14148527449"
   },
   {
-   "id": "osm:node/12832194108",
    "name": "UChicago Medicine Kenwood",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.809938,
    "lon": -87.604793,
    "address": "South Drexel Boulevard 4646, 60653 Chicago",
    "phone": "+1-773-702-6840",
-   "openingHours": "Mo-Fr 08:00-17:00"
+   "openingHours": "Mo-Fr 08:00-17:00",
+   "sourceId": "node/12832194108"
   },
   {
-   "id": "osm:node/11221475490",
    "name": "UI Health 55th & Pulaski Health Collaborative",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.792542,
    "lon": -87.72282,
    "address": "South Pulaski Road 5525, 60632 Chicago",
    "phone": "+1-312-492-0060",
-   "openingHours": "Mo-Fr 08:00-17:00"
+   "openingHours": "Mo-Fr 08:00-17:00",
+   "sourceId": "node/11221475490"
   },
   {
-   "id": "osm:way/209810273",
    "name": "Union Health Service",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.872003,
    "lon": -87.667857,
    "address": "West Polk Street 1634, 60612 Chicago",
    "phone": "+1 312 423 4200",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209810273"
   },
   {
-   "id": "osm:way/211318724",
    "name": "University of Chicago Outpatient Senior Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.766003,
    "lon": -87.565884,
    "address": "South Exchange Avenue 7101",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/211318724"
   },
   {
-   "id": "osm:node/8618664496",
    "name": "University of Illinois - Mile Square Health Center at Back of The Yards",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.809415,
    "lon": -87.661784,
    "address": "South Bishop Street 4630, 60609 Chicago",
    "phone": "+1-312-355-5645",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618664496"
   },
   {
-   "id": "osm:node/8618775106",
    "name": "University of Illinois Mile Square Health Center - Humboldt Park",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.902958,
    "lon": -87.708343,
    "address": "West Division Street 3240, 60651 Chicago",
    "phone": "+1-312-413-7425",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/8618775106"
   },
   {
-   "id": "osm:node/4744248311",
    "name": "Uptown Neighborhood Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.965315,
    "lon": -87.65203,
    "address": "West Wilson Avenue 845, 60640 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/4744248311"
   },
   {
-   "id": "osm:node/11224124187",
    "name": "Vesper",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.95325,
    "lon": -87.649844,
    "address": "North Broadway 3916, 60613 Chicago",
    "phone": "+1-773-360-8501",
-   "openingHours": "Mo-Fr 09:00-19:00; Sa 10:00-15:00; Su off"
+   "openingHours": "Mo-Fr 09:00-19:00; Sa 10:00-15:00; Su off",
+   "sourceId": "node/11224124187"
   },
   {
-   "id": "osm:node/6961223313",
    "name": "Vivent Health + TPAN",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.982829,
    "lon": -87.659802,
    "address": "North Broadway 5537, 60640 Chicago",
    "phone": "+1-773-989-9400",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/6961223313"
   },
   {
-   "id": "osm:node/6328368774",
    "name": "Washington Park Children's Free Health Clinic",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.796922,
    "lon": -87.619585,
    "address": "South Prairie Avenue 5350, 60615 Chicago",
    "phone": null,
-   "openingHours": "Tu 17:30-19:00"
+   "openingHours": "Tu 17:30-19:00",
+   "sourceId": "node/6328368774"
   },
   {
-   "id": "osm:node/1585425015",
    "name": "Weissbluth Pediatrics",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.92502,
    "lon": -87.687425,
    "address": "North Western Avenue 2401, 60647 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/1585425015"
   },
   {
-   "id": "osm:node/11159570638",
    "name": "Westside Community Triage & Wellness Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.880467,
    "lon": -87.729607,
    "address": "West Madison Street 4133",
    "phone": "+1 773-745-2620",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/11159570638"
   },
   {
-   "id": "osm:node/14152336539",
    "name": "Wicker Park Eye Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.903476,
    "lon": -87.683169,
    "address": "West Division Street 2222, 60622 Chicago",
    "phone": "+1-773-804-8310",
-   "openingHours": "Mo-Fr 07:30-16:00; Sa[3] 07:30-13:30"
+   "openingHours": "Mo-Fr 07:30-16:00; Sa[3] 07:30-13:30",
+   "sourceId": "node/14152336539"
   },
   {
-   "id": "osm:node/354274765",
    "name": "Wicker Park Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.901699,
    "lon": -87.684222,
    "address": "North Oakley Boulevard 1127, 60622 Chicago",
    "phone": "+1-312-770-2040",
-   "openingHours": "Mo 07:30-17:00; Tu 07:30-20:00; We 07:30-17:00; Th 07:30-20:00; Fr 07:30-17:00; Sa-Su off"
+   "openingHours": "Mo 07:30-17:00; Tu 07:30-20:00; We 07:30-17:00; Th 07:30-20:00; Fr 07:30-17:00; Sa-Su off",
+   "sourceId": "node/354274765"
   },
   {
-   "id": "osm:way/210307343",
    "name": "Winfield Moody Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.905231,
    "lon": -87.642235,
    "address": "North Clybourn Avenue 1276, 60610 Chicago",
    "phone": "+1-312-337-1073",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210307343"
   },
   {
-   "id": "osm:way/211213063",
    "name": "Woodlawn Health Center",
+   "nameEn": null,
    "type": "CLINIC",
    "lat": 41.779687,
    "lon": -87.595858,
    "address": "South Woodlawn Avenue 6337, 60637 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/211213063"
   },
   {
-   "id": "osm:node/463772325",
-   "name": "AMITA Sage Medical Group",
-   "type": "DOCTOR",
-   "lat": 41.925702,
-   "lon": -87.658009,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11347689030",
-   "name": "Adult Emergency Room",
-   "type": "DOCTOR",
-   "lat": 41.791529,
-   "lon": -87.605552,
-   "address": null,
-   "phone": "+1 773 702 6250",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/14127336279",
-   "name": "All Family Foot and Ankle Center",
-   "type": "DOCTOR",
-   "lat": 41.851756,
-   "lon": -87.774035,
-   "address": "South Austin Boulevard 2124, 60804 Cicero",
-   "phone": "+1-708-863-5376",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/9090046494",
-   "name": "Apollo Family Medical Center",
-   "type": "DOCTOR",
-   "lat": 41.85418,
-   "lon": -87.685483,
-   "address": "South Western Avenue 2017, 60608 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/2274191241",
-   "name": "Athletico Physical Therapy",
-   "type": "DOCTOR",
-   "lat": 41.955015,
-   "lon": -87.749918,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11352719094",
-   "name": "Autism Assessment, Research, Treatment & Services Center",
-   "type": "DOCTOR",
-   "lat": 41.877178,
-   "lon": -87.668717,
-   "address": "West Jackson Boulevard 1645, 60612 Chicago",
-   "phone": "+1 312 942 0819",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12650186297",
-   "name": "Bruno and Sallie Pasquinelli Outpatient Surgery Center",
-   "type": "DOCTOR",
-   "lat": 41.868789,
-   "lon": -87.671034,
-   "address": "South Wood Street 1009",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/327700191",
-   "name": "Bryan C Schultz Dermatology",
-   "type": "DOCTOR",
-   "lat": 41.894472,
-   "lon": -87.803034,
-   "address": "Oak Park",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12481098297",
-   "name": "Chapter Aesthetic Studio",
-   "type": "DOCTOR",
-   "lat": 41.886959,
-   "lon": -87.648164,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/4089091926",
-   "name": "Chicago Allergy Center",
-   "type": "DOCTOR",
-   "lat": 41.953778,
-   "lon": -87.751711,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/10092630294",
-   "name": "Chicago Family Asthma & Allergy",
-   "type": "DOCTOR",
-   "lat": 41.929226,
-   "lon": -87.642429,
-   "address": "North Clark Street 2551, 60614 Chicago",
-   "phone": "+1 773 388 2322",
-   "openingHours": "Mo-We 08:00-18:00; Th 09:00-18:00; Fr 09:00-17:00; PH off"
-  },
-  {
-   "id": "osm:node/9354635437",
-   "name": "Chicago Pediatric Clinic",
-   "type": "DOCTOR",
-   "lat": 41.954369,
-   "lon": -87.677035,
-   "address": "West Irving Park Road 1916, 60613 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/13298529484",
-   "name": "Chicago Skin Clinic",
-   "type": "DOCTOR",
-   "lat": 41.938762,
-   "lon": -87.763287,
-   "address": "West Belmont Avenue 5440, 60641 Chicago",
-   "phone": null,
-   "openingHours": "Mo,We 10:00-14:00; Tu,Th 11:00-18:00; Fr 12:00-18:00"
-  },
-  {
-   "id": "osm:node/14136026806",
-   "name": "Cicero Pediatrics",
-   "type": "DOCTOR",
-   "lat": 41.850666,
-   "lon": -87.757051,
-   "address": "West Cermak Road 5307, 60804 Cicero",
-   "phone": "+1-708-477-6700",
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/153291620",
-   "name": "Concord Medical Center",
-   "type": "DOCTOR",
-   "lat": 41.891417,
-   "lon": -87.629363,
-   "address": "West Grand Avenue 33, 60654 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/1780030542",
-   "name": "Crystal Optical",
-   "type": "DOCTOR",
-   "lat": 41.92471,
-   "lon": -87.721423,
-   "address": "West Fullerton Avenue 3748, 60647 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12918253895",
-   "name": "Dr J. Tymouch, MD Pain Management",
-   "type": "DOCTOR",
-   "lat": 41.895579,
-   "lon": -87.690012,
-   "address": null,
-   "phone": "+17736977946",
-   "openingHours": "\"by appointment\""
-  },
-  {
-   "id": "osm:node/9980789867",
-   "name": "Dr. Barbara Klempel M.D.",
-   "type": "DOCTOR",
-   "lat": 41.899571,
-   "lon": -87.687167,
-   "address": null,
-   "phone": null,
-   "openingHours": "Mo,Th 12:00-16:00; Tu,Sa 10:00-13:00"
-  },
-  {
-   "id": "osm:node/4089091914",
-   "name": "Dr. Kenneth Brocker",
-   "type": "DOCTOR",
-   "lat": 41.953119,
-   "lon": -87.751946,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/4089091916",
-   "name": "Dr. Spencer & Dr. Blount-Odum",
-   "type": "DOCTOR",
-   "lat": 41.952962,
-   "lon": -87.75207,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/4089091923",
-   "name": "Dr. Wanda Sygieda",
-   "type": "DOCTOR",
-   "lat": 41.953567,
-   "lon": -87.751836,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/10061554419",
-   "name": "Family Doctor",
-   "type": "DOCTOR",
-   "lat": 41.976817,
-   "lon": -87.729085,
-   "address": "North Pulaski Road 5240, 60630 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/4089091924",
-   "name": "Grand Vein Specialists Ever Clinic",
-   "type": "DOCTOR",
-   "lat": 41.95366,
-   "lon": -87.75175,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/14425367335",
-   "name": "Hernan S Reyes, MD",
-   "type": "DOCTOR",
-   "lat": 41.851235,
-   "lon": -87.764553,
-   "address": "West Cermak Road 5610, 60804 Cicero",
-   "phone": "+1-708-656-9247",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/13688794118",
-   "name": "Illinois Skin Center",
-   "type": "DOCTOR",
-   "lat": 41.92201,
-   "lon": -87.648839,
-   "address": "North Halsted Street 2202, 60614-3625 Chicago",
-   "phone": "+1-312-600-5826",
-   "openingHours": "Mo,Tu,We,Fr 15:00-19:00; Sa 12:00-15:00"
-  },
-  {
-   "id": "osm:node/12046139949",
-   "name": "Innovative Primary Care",
-   "type": "DOCTOR",
-   "lat": 41.924603,
-   "lon": -87.697254,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12150189309",
-   "name": "Innovative Primary Care",
-   "type": "DOCTOR",
-   "lat": 41.904547,
-   "lon": -87.667791,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/839664088",
-   "name": "Joan and Paul Rubschlager Building",
-   "type": "DOCTOR",
-   "lat": 41.874556,
-   "lon": -87.665568,
-   "address": "West Harrison Street 1520, 60607 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/162462680",
-   "name": "Kidz Health",
-   "type": "DOCTOR",
-   "lat": 41.965822,
-   "lon": -87.736445,
-   "address": "North Elston Avenue 4655, 60630 Chicago",
-   "phone": "+1 773 685 3288",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12030684321",
-   "name": "Kraff Eye Institute",
-   "type": "DOCTOR",
-   "lat": 41.882932,
-   "lon": -87.626816,
-   "address": "East Washington Street 25, 60602 Chicago",
-   "phone": "+1 312-444-1111",
-   "openingHours": "Mo-Fr 08:00-16:30"
-  },
-  {
-   "id": "osm:way/209940082",
-   "name": "Lakeshore Cancer Treatment Center",
-   "type": "DOCTOR",
-   "lat": 41.972973,
-   "lon": -87.669843,
-   "address": "North Ashland Avenue 5020, 60640 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/7152419163",
-   "name": "Lau Medical",
-   "type": "DOCTOR",
-   "lat": 41.973389,
-   "lon": -87.657957,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/6285554047",
-   "name": "Linda Marino PhD",
-   "type": "DOCTOR",
-   "lat": 41.880093,
-   "lon": -87.625077,
-   "address": "South Michigan Avenue 122, 60603 Chicago",
-   "phone": "+1 312-588-5022",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/14424850147",
-   "name": "Luis F. Santiago, M.D.",
-   "type": "DOCTOR",
-   "lat": 41.850777,
-   "lon": -87.763366,
-   "address": "West Cermak Road 5533, 60804 Cicero",
-   "phone": "+1-708-780-7612",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12032063951",
-   "name": "MP Pediatrics",
-   "type": "DOCTOR",
-   "lat": 41.850889,
-   "lon": -87.805509,
-   "address": "Cermak Road 7222, 60546 North Riverside",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11892966042",
-   "name": "Medrina",
-   "type": "DOCTOR",
-   "lat": 41.889628,
-   "lon": -87.622992,
-   "address": "North Michigan Avenue 401, 60611 Chicago",
-   "phone": "+1 312-635-0973",
-   "openingHours": "Mo - Su 09:00-17:00"
-  },
-  {
-   "id": "osm:node/13427327310",
-   "name": "Midwest Orthopaedics at Rush",
-   "type": "DOCTOR",
-   "lat": 41.910415,
-   "lon": -87.805385,
-   "address": "North Harlem Avenue 1625, 60707 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/1320460914",
-   "name": "Milan Laser Hair Removal",
-   "type": "DOCTOR",
-   "lat": 41.930755,
-   "lon": -87.684155,
-   "address": "North Elston Avenue 2659, 60647 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/9354635424",
-   "name": "MinuteClinic",
-   "type": "DOCTOR",
-   "lat": 41.955504,
-   "lon": -87.679206,
-   "address": "North Lincoln Avenue 4051, 60618 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/4089091925",
-   "name": "Munoz Medical Center",
-   "type": "DOCTOR",
-   "lat": 41.953729,
-   "lon": -87.75174,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/13160214102",
-   "name": "Nava Segall MD Pediatrics",
-   "type": "DOCTOR",
-   "lat": 41.956472,
-   "lon": -87.680556,
-   "address": "North Lincoln Avenue 4116, 60618 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/3345084478",
-   "name": "Oak Park Pediatrics",
-   "type": "DOCTOR",
-   "lat": 41.89408,
-   "lon": -87.803141,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/14277924802",
-   "name": "Olga L. Saveedra M.D. Family Medicine",
-   "type": "DOCTOR",
-   "lat": 41.903169,
-   "lon": -87.68924,
-   "address": "West Division Street 2456, 60622 Chicago",
-   "phone": "+1-773-772-9607",
-   "openingHours": "Mo-Fr 09:00-17:00; We off"
-  },
-  {
-   "id": "osm:node/11347689031",
-   "name": "Pediatric Emergency Room",
-   "type": "DOCTOR",
-   "lat": 41.790322,
-   "lon": -87.603961,
-   "address": null,
-   "phone": "+1 773 702 6249",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/2795506845",
-   "name": "Physicians Immediate Care",
-   "type": "DOCTOR",
-   "lat": 41.911059,
-   "lon": -87.6326,
-   "address": "West North Avenue 121, 60610 Chicago",
-   "phone": "+1 312 643 5606",
-   "openingHours": "Mo-Fr 08:00-20:00; Sa-Su 08:00-16:00"
-  },
-  {
-   "id": "osm:node/5421218461",
-   "name": "Pilsen Community Health Center Lower West",
-   "type": "DOCTOR",
-   "lat": 41.858182,
-   "lon": -87.665775,
-   "address": "South Ashland Avenue 1713, 60608 Chicago",
-   "phone": "+1 866 600 2273",
-   "openingHours": "Mo-Fr 08:30-17:00"
-  },
-  {
-   "id": "osm:node/14368701381",
-   "name": "Pinnacle Dermatology",
-   "type": "DOCTOR",
-   "lat": 41.920916,
-   "lon": -87.677882,
-   "address": "North Damen Avenue 2148, 60647 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/4186821635",
-   "name": "Presence Medical Group",
-   "type": "DOCTOR",
-   "lat": 41.968743,
-   "lon": -87.761283,
-   "address": "North Milwaukee Avenue 4833, 60630 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/5136885323",
-   "name": "Presence Medical Group",
-   "type": "DOCTOR",
-   "lat": 41.917537,
-   "lon": -87.708083,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11352719095",
-   "name": "RUSH Adult and Pediatric Primary Care",
-   "type": "DOCTOR",
-   "lat": 41.877361,
-   "lon": -87.668299,
-   "address": "West Jackson Boulevard 1645, 60612 Chicago",
-   "phone": "+1 312 942 3034",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11352719096",
-   "name": "RUSH Behavioral Medicine",
-   "type": "DOCTOR",
-   "lat": 41.877349,
-   "lon": -87.668722,
-   "address": "West Jackson Boulevard 1645, 60612 Chicago",
-   "phone": "+1 312 942 5932",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11352719097",
-   "name": "RUSH Behavioral Medicine",
-   "type": "DOCTOR",
-   "lat": 41.877268,
-   "lon": -87.668721,
-   "address": "West Jackson Boulevard 1645, 60612 Chicago",
-   "phone": "+1 312-563-6637",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/11352719093",
-   "name": "RUSH Pediatric Primary Care",
-   "type": "DOCTOR",
-   "lat": 41.877186,
-   "lon": -87.668204,
-   "address": "West Jackson Boulevard 1645, 60612 Chicago",
-   "phone": "+1 312 942 3034",
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/156885632",
-   "name": "Resurrection Health Care Medical Office Building",
-   "type": "DOCTOR",
-   "lat": 41.990671,
-   "lon": -87.706379,
-   "address": "West Peterson Avenue 3048-3056, 60659 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/12918255538",
-   "name": "SPS Family Care S.C.",
-   "type": "DOCTOR",
-   "lat": 41.89574,
-   "lon": -87.680059,
-   "address": null,
-   "phone": "+17734896100",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/14148435070",
-   "name": "Shifa Nephrology Associates",
-   "type": "DOCTOR",
-   "lat": 41.896286,
-   "lon": -87.66668,
-   "address": "West Chicago Avenue 1544, 60642 Chicago",
-   "phone": "+1-773-232-2300",
-   "openingHours": "Mo-Fr 10:00-18:00"
-  },
-  {
-   "id": "osm:node/11010208539",
-   "name": "Shifrin Plastic Surgery",
-   "type": "DOCTOR",
-   "lat": 41.85002,
-   "lon": -87.623149,
-   "address": "South Michigan Avenue 2335, 60616 Chicago",
-   "phone": "+1-312-502-6200",
-   "openingHours": "Mo-Fr 09:00-17:00"
-  },
-  {
-   "id": "osm:node/12075245095",
-   "name": "South Loop Physicians Group Internal Medicine",
-   "type": "DOCTOR",
-   "lat": 41.845409,
-   "lon": -87.624167,
-   "address": "South Michigan Avenue 2600, 60616 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/10061549389",
-   "name": "Swedish Medical Group - Mayfair",
-   "type": "DOCTOR",
-   "lat": 41.967539,
-   "lon": -87.7389,
-   "address": "North Elston Avenue 4753, 60630 Chicago",
-   "phone": "+17732057200",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/13300292610",
-   "name": "The Vein Care Center | Oak Park",
-   "type": "DOCTOR",
-   "lat": 41.877904,
-   "lon": -87.803308,
-   "address": "South Maple Avenue 610, 60304 Oak Park",
-   "phone": "+1 312-563-4120",
-   "openingHours": "Tu 09:00-17:00, We 09:00-18:00, Fr 09:00-17:00"
-  },
-  {
-   "id": "osm:node/12918263030",
-   "name": "Thorek Family Practice",
-   "type": "DOCTOR",
-   "lat": 41.895581,
-   "lon": -87.689998,
-   "address": null,
-   "phone": "+13125831066",
-   "openingHours": "We 09:00-18:00; Fr 08:00-16:00"
-  },
-  {
-   "id": "osm:node/3575337293",
-   "name": "Town & Country Pediatrics",
-   "type": "DOCTOR",
-   "lat": 41.908161,
-   "lon": -87.64848,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/6961001608",
-   "name": "Walgreens Healthcare Clinic",
-   "type": "DOCTOR",
-   "lat": 41.9553,
-   "lon": -87.654298,
-   "address": "North Sheridan Road 4025, 60613 Chicago",
-   "phone": "+1-773-528-8314",
-   "openingHours": null
-  },
-  {
-   "id": "osm:node/13430992575",
-   "name": "Weissbluth Pediatrican",
-   "type": "DOCTOR",
-   "lat": 41.862097,
-   "lon": -87.623818,
-   "address": "South Michigan Avenue 1471, 60605 Chicago",
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:relation/18239404",
    "name": "Advocate Illinois Masonic Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.93721,
    "lon": -87.651596,
    "address": "West Wellington Avenue 836, 60657 Chicago",
    "phone": "+1 773 975 1600",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/18239404"
   },
   {
-   "id": "osm:way/47055764",
    "name": "Ann & Robert H. Lurie Children's Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.89626,
    "lon": -87.622027,
    "address": "East Chicago Avenue 225, 60611 Chicago",
    "phone": "+1 312 227 4000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/47055764"
   },
   {
-   "id": "osm:way/231185703",
    "name": "Chicago Lakeshore Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.97033,
    "lon": -87.650692,
    "address": "North Marine Drive 4840, 60640 Chicago",
    "phone": "+1 773 878 9700",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/231185703"
   },
   {
-   "id": "osm:way/428373899",
    "name": "Community First Medical Center",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.945675,
    "lon": -87.767974,
    "address": "West Addison Street 5645, 60634 Chicago",
    "phone": "+1 773 282 7000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/428373899"
   },
   {
-   "id": "osm:way/551092377",
    "name": "Garfield Park Behavioral Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.89062,
    "lon": -87.720429,
    "address": "North Ridgeway Avenue 520, 60624 Chicago",
    "phone": "+1 773 265 3700",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/551092377"
   },
   {
-   "id": "osm:way/384156599",
    "name": "Hartgrove Behavioral Health System",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.866341,
    "lon": -87.767466,
    "address": "West Roosevelt Road 5730, 60644 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/384156599"
   },
   {
-   "id": "osm:way/228663039",
    "name": "Holy Cross Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.76912,
    "lon": -87.69222,
    "address": "West 68th Street 2701, 60629 Chicago",
    "phone": "+1 773 884 9000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/228663039"
   },
   {
-   "id": "osm:relation/18907604",
    "name": "Humboldt Park Health",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.90133,
    "lon": -87.699919,
    "address": "North Francisco Avenue 1044, 60622 Chicago",
    "phone": "+1 877 624 9333",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/18907604"
   },
   {
-   "id": "osm:way/210570610",
    "name": "Insight Hospital & Medical Center",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.846578,
    "lon": -87.62251,
    "address": "South Michigan Avenue 2525, 60616 Chicago",
    "phone": "+1-312-567-2000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/210570610"
   },
   {
-   "id": "osm:way/222831338",
    "name": "Jackson Park Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.75695,
    "lon": -87.584807,
    "address": "South Stony Island Avenue 7531, 60649 Chicago",
    "phone": "+1 773 947 7500",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/222831338"
   },
   {
-   "id": "osm:way/537392585",
-   "name": "Jesse Brown VA Medical Center",
-   "type": "HOSPITAL",
-   "lat": 41.870282,
-   "lon": -87.677794,
-   "address": "South Damen Avenue 820, 60612 Chicago",
-   "phone": "+1 312 569 8387",
-   "openingHours": "24/7"
-  },
-  {
-   "id": "osm:relation/20590371",
    "name": "John H. Stroger, Jr. Hospital of Cook County",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.873288,
    "lon": -87.673876,
    "address": "West Ogden Avenue 1969, 60612 Chicago",
    "phone": "+1 312 864 6000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/20590371"
   },
   {
-   "id": "osm:way/209479030",
    "name": "Kindred Hospital Chicago (North Campus)",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.961547,
    "lon": -87.692971,
    "address": "West Montrose Avenue 2544, 60618 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209479030"
   },
   {
-   "id": "osm:way/1446950437",
    "name": "La Rabida Children's Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.777331,
    "lon": -87.571289,
    "address": "South Promontory Drive 6501, 60649 Chicago",
    "phone": "+1 773 363 6700",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1446950437"
   },
   {
-   "id": "osm:way/162513176",
    "name": "Loretto Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.872126,
    "lon": -87.76353,
    "address": "South Central Avenue 645, 60644 Chicago",
    "phone": "+1 773 626 4300",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/162513176"
   },
   {
-   "id": "osm:way/211323371",
    "name": "Louis A. Weiss Memorial Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.967146,
    "lon": -87.649993,
    "address": "North Marine Drive 4646, 60640 Chicago",
    "phone": "+1 773 878 8700",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/211323371"
   },
   {
-   "id": "osm:way/406072957",
    "name": "MacNeal Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.832102,
    "lon": -87.792182,
    "address": "South Euclid Avenue 3231, 60402 Berwyn",
    "phone": "+1 708 783 9100",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/406072957"
   },
   {
-   "id": "osm:way/242228765",
    "name": "Mount Sinai Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.861811,
    "lon": -87.694199,
    "address": "South Fairfield Avenue 1500, 60608 Chicago",
    "phone": "+1 773 542 2000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/242228765"
   },
   {
-   "id": "osm:relation/17607255",
    "name": "Northwestern Memorial Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.895082,
    "lon": -87.621915,
    "address": "East Huron Street 251, 60611 Chicago",
    "phone": "+1 312 926 2000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/17607255"
   },
   {
-   "id": "osm:way/244945457",
    "name": "Provident Hospital of Cook County",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.803064,
    "lon": -87.613765,
    "address": "East 51st Street 500, 60615 Chicago",
    "phone": "+1 312 572 2000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/244945457"
   },
   {
-   "id": "osm:way/208808881",
    "name": "RML Specialty Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.87562,
    "lon": -87.71194,
    "address": "West Van Buren Street 3435, 60624 Chicago",
    "phone": "+1 773 826 6300",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/208808881"
   },
   {
-   "id": "osm:way/406075701",
    "name": "Rush Oak Park Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.878485,
    "lon": -87.803083,
    "address": "South Maple Avenue 520, 60304 Oak Park",
    "phone": "+1 708 383 9300",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/406075701"
   },
   {
-   "id": "osm:relation/20590975",
    "name": "Rush University Medical Center",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.873419,
    "lon": -87.666709,
    "address": "West Congress Parkway 1653, 60612 Chicago",
    "phone": "+1 888 352 7874",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/20590975"
   },
   {
-   "id": "osm:way/551141105",
    "name": "Saint Anthony Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.855046,
    "lon": -87.697384,
    "address": "West 19th Street 2875, 60623 Chicago",
    "phone": "+1 773 484 1000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/551141105"
   },
   {
-   "id": "osm:relation/21467109",
    "name": "Saint Bernard Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.778601,
    "lon": -87.633386,
    "address": "West 64th Street 326, 60621 Chicago",
    "phone": "+1 773 962 3900",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/21467109"
   },
   {
-   "id": "osm:way/692254839",
    "name": "Saint Elizabeth Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.907462,
    "lon": -87.685334,
    "address": "North Claremont Avenue 1431, 60622 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/692254839"
   },
   {
-   "id": "osm:way/211090327",
    "name": "Saint Joseph Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.934508,
    "lon": -87.637806,
    "address": "North Lake Shore Drive 2900, 60657 Chicago",
    "phone": "+1 773 665 3000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/211090327"
   },
   {
-   "id": "osm:way/31125521",
    "name": "Saint Mary of Nazareth Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.903085,
    "lon": -87.683373,
    "address": "West Division Street 2233, 60622 Chicago",
    "phone": "+1 312 770 2000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/31125521"
   },
   {
-   "id": "osm:way/551141093",
    "name": "Schwab Rehabilitation Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.86206,
    "lon": -87.695137,
    "address": "South California Avenue 1401, 60608 Chicago",
    "phone": "+1 773 522 2010",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/551141093"
   },
   {
-   "id": "osm:way/217925219",
    "name": "Shriners Hospitals for Children",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.919728,
    "lon": -87.793349,
    "address": "North Oak Park Avenue 2211, 60707 Chicago",
    "phone": "+1 773 622 5400",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/217925219"
   },
   {
-   "id": "osm:way/209730046",
    "name": "Swedish Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.975367,
    "lon": -87.699412,
    "address": "North California Avenue 5140, 60625 Chicago",
    "phone": "+1 773 878 8200",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/209730046"
   },
   {
-   "id": "osm:relation/14685787",
    "name": "Thorek Memorial Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.954558,
    "lon": -87.652293,
    "address": "West Irving Park Road 850, 60613 Chicago",
    "phone": "+1 773 525 6780",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/14685787"
   },
   {
-   "id": "osm:way/134578632",
    "name": "Thorek Memorial Hospital Andersonville",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.973141,
    "lon": -87.671051,
    "address": "North Paulina Street 5025, 60640 Chicago",
    "phone": "+1 773 271 9040",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/134578632"
   },
   {
-   "id": "osm:way/229438623",
    "name": "University of Chicago Medicine Campus",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.79019,
    "lon": -87.603693,
    "address": "South Maryland Avenue 5481;5841, 60637 Chicago",
    "phone": "+1 773 702 1000",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/229438623"
   },
   {
-   "id": "osm:relation/20600200",
    "name": "University of Illinois at Chicago Hospital",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.869699,
    "lon": -87.670453,
    "address": "West Taylor Street 1740, 60612 Chicago",
    "phone": "+1-866-600-2273",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "relation/20600200"
   },
   {
-   "id": "osm:way/551062630",
    "name": "West Suburban Medical Center",
+   "nameEn": null,
    "type": "HOSPITAL",
    "lat": 41.891619,
    "lon": -87.776271,
    "address": "Erie Court 3, 60302 Oak Park",
    "phone": "+1 708 383 6200",
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/551062630"
   },
   {
-   "id": "osm:node/6239193064",
-   "name": "ACCESS Warren Family Health Center",
-   "type": "MEDICAL_CENTRE",
-   "lat": 41.881918,
-   "lon": -87.686805,
-   "address": null,
-   "phone": null,
-   "openingHours": null
-  },
-  {
-   "id": "osm:way/443259144",
    "name": "Amtrak Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.878744,
    "lon": -87.638974,
    "address": "South Canal Street 225, 60606 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/443259144"
   },
   {
-   "id": "osm:way/424472233",
    "name": "Berwyn Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.83645,
    "lon": -87.785346,
    "address": "31st Street 6401, 60402 Berwyn",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/424472233"
   },
   {
-   "id": "osm:way/210969054",
    "name": "Chicago Marine Safety Station",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.887647,
    "lon": -87.610205,
    "address": "North Breakwater Access 250, 60601 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210969054"
   },
   {
-   "id": "osm:way/163764677",
    "name": "Chicago Police Department 10th District Station",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.856418,
    "lon": -87.708397,
    "address": "West Ogden Avenue 3315, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163764677"
   },
   {
-   "id": "osm:way/163777978",
    "name": "Chicago Police Department 11th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.873263,
    "lon": -87.705368,
    "address": "West Harrison Street 3151, 60612 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/163777978"
   },
   {
-   "id": "osm:way/203172561",
    "name": "Chicago Police Department 12th District Station",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.862907,
    "lon": -87.657284,
    "address": "South Blue Island Avenue 1412, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/203172561"
   },
   {
-   "id": "osm:way/209410027",
    "name": "Chicago Police Department 14th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.921262,
    "lon": -87.697814,
    "address": "North California Avenue 2150, 60647 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209410027"
   },
   {
-   "id": "osm:way/162519902",
    "name": "Chicago Police Department 15th District Station",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.879872,
    "lon": -87.76883,
    "address": "West Madison Street 5757, 60644 Chicago",
    "phone": "+1-312-743-1440",
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162519902"
   },
   {
-   "id": "osm:way/162470404",
    "name": "Chicago Police Department 17th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.966127,
    "lon": -87.728295,
    "address": "North Pulaski Road 4650, 60630 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/162470404"
   },
   {
-   "id": "osm:way/107248003",
    "name": "Chicago Police Department 18th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.903129,
    "lon": -87.643558,
    "address": "North Larrabee Street 1160, 60610 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/107248003"
   },
   {
-   "id": "osm:way/238492218",
    "name": "Chicago Police Department 19th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.947538,
    "lon": -87.651226,
    "address": "West Addison Street 850, 60613 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/238492218"
   },
   {
-   "id": "osm:way/210542860",
    "name": "Chicago Police Department 1st District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.858498,
    "lon": -87.628024,
    "address": "South State Street 1718, 60616 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/210542860"
   },
   {
-   "id": "osm:way/209489854",
    "name": "Chicago Police Department 20th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.98007,
    "lon": -87.693063,
    "address": "North Lincoln Avenue 5400, 60625 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209489854"
   },
   {
-   "id": "osm:way/209955734",
    "name": "Chicago Police Department 24th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.999587,
    "lon": -87.671814,
    "address": "North Clark Street 6464, 60626 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/209955734"
   },
   {
-   "id": "osm:way/162557205",
    "name": "Chicago Police Department 25th District Station",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.917994,
    "lon": -87.765097,
    "address": "West Grand Avenue 5555, 60639 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/162557205"
   },
   {
-   "id": "osm:way/210525606",
    "name": "Chicago Police Department 2nd District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.801175,
    "lon": -87.630092,
    "address": "South Wentworth Avenue 5101, 60609 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/210525606"
   },
   {
-   "id": "osm:way/210880349",
    "name": "Chicago Police Department 3rd District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.766893,
    "lon": -87.606308,
    "address": "South Cottage Grove Avenue 7040, 60637 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/210880349"
   },
   {
-   "id": "osm:way/210087016",
    "name": "Chicago Police Department 6th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.75195,
    "lon": -87.644438,
    "address": "South Halsted Street 7812, 60620 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/210087016"
   },
   {
-   "id": "osm:way/210133314",
    "name": "Chicago Police Department 7th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.779776,
    "lon": -87.660117,
    "address": "West 63rd Street 1428, 60636 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/210133314"
   },
   {
-   "id": "osm:way/210150068",
    "name": "Chicago Police Department 8th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.779171,
    "lon": -87.708724,
    "address": "West 63rd Street 3420, 60629 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210150068"
   },
   {
-   "id": "osm:way/203207231",
    "name": "Chicago Police Department 9th District",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.836955,
    "lon": -87.646604,
    "address": "South Halsted Street 3120, 60608 Chicago",
    "phone": null,
-   "openingHours": "24/7"
+   "openingHours": "24/7",
+   "sourceId": "way/203207231"
   },
   {
-   "id": "osm:way/209453595",
    "name": "Chicago Police Department Area North Detective Bureau",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.939969,
    "lon": -87.689407,
    "address": "West Belmont Avenue 2452, 60618 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209453595"
   },
   {
-   "id": "osm:way/311111541",
    "name": "Chicago Police Department Mounted Unit Horse Stables",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.766547,
    "lon": -87.564835,
    "address": "South South Shore Drive 7059, 60649 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/311111541"
   },
   {
-   "id": "osm:node/12001509253",
    "name": "Chicago Police Department Outpost",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.788936,
    "lon": -87.741946,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/12001509253"
   },
   {
-   "id": "osm:way/424471710",
    "name": "Cicero Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.850743,
    "lon": -87.747305,
    "address": "West Cermak Road 4901, 60804 Cicero",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/424471710"
   },
   {
-   "id": "osm:way/209851485",
    "name": "Cook County Sheriff's Central Warrants Division",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.898821,
    "lon": -87.672032,
    "address": "North Wood Street 937, 60622 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/209851485"
   },
   {
-   "id": "osm:node/10233568510",
    "name": "Cook County Sheriff's Police Substation",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.895073,
    "lon": -87.757447,
    "address": "West Chicago Avenue 5246, 60651 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10233568510"
   },
   {
-   "id": "osm:way/210542636",
    "name": "Cook County Sheriff's Police Substation",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.867203,
    "lon": -87.627149,
    "address": "East Roosevelt Road 3, 60605 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210542636"
   },
   {
-   "id": "osm:relation/6532739",
    "name": "Cook County Sherrif's Office",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.838179,
    "lon": -87.696201,
    "address": "South California Avenue 3026, 60623 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "relation/6532739"
   },
   {
-   "id": "osm:way/163773534",
    "name": "Homan Square",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.868454,
    "lon": -87.709397,
    "address": "South Spaulding Avenue 1014-1024, 60624 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/163773534"
   },
   {
-   "id": "osm:node/13019363309",
    "name": "Illinois Conservation Police",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.887513,
    "lon": -87.610211,
    "address": "North Breakwater Access 250, 60601 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13019363309"
   },
   {
-   "id": "osm:way/1466838045",
    "name": "Loyola Campus Police",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.994403,
    "lon": -87.658992,
    "address": "West Granville Avenue 1113, 60660 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1466838045"
   },
   {
-   "id": "osm:node/13834739286",
    "name": "Metra Police",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.887081,
    "lon": -87.803515,
    "address": null,
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/13834739286"
   },
   {
-   "id": "osm:node/7210820784",
    "name": "Metra Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.875456,
    "lon": -87.632387,
    "address": "South LaSalle Street 414, 60605 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/7210820784"
   },
   {
-   "id": "osm:node/3549337313",
    "name": "Oak Park Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.879313,
    "lon": -87.778896,
    "address": "Madison Street 123, 60302 Oak Park",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/3549337313"
   },
   {
-   "id": "osm:way/1280357029",
    "name": "Stickey Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.821134,
    "lon": -87.786998,
    "address": "Pershing Road 6553, 60402 Stickney",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/1280357029"
   },
   {
-   "id": "osm:node/10873822336",
    "name": "U.S. Postal Inspection Service",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.873752,
    "lon": -87.637364,
    "address": "West Harrison Street 433, 60607 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/10873822336"
   },
   {
-   "id": "osm:way/210259450",
    "name": "UIC Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.864499,
    "lon": -87.650666,
    "address": "West Maxwell Street 943, 60608 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "way/210259450"
   },
   {
-   "id": "osm:node/5243129567",
    "name": "University of Chicago Police Department",
+   "nameEn": null,
    "type": "POLICE",
    "lat": 41.784262,
    "lon": -87.60472,
    "address": "East 61st Street 850, 60637 Chicago",
    "phone": null,
-   "openingHours": null
+   "openingHours": null,
+   "sourceId": "node/5243129567"
   }
  ]
 }

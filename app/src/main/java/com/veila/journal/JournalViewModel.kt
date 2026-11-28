@@ -1,6 +1,10 @@
 package com.veila.journal
 
 import android.app.Application
+import android.net.Uri
+import android.content.Intent
+import android.content.Context
+import android.content.ClipData
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +14,7 @@ import com.veila.BuildConfig
 import com.veila.core.AesGcmCrypto
 import com.veila.core.KeystoreKeys
 import com.veila.core.LocationHelper
+import com.veila.core.SharedFiles
 import com.veila.region.Region
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -314,5 +319,71 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     private companion object {
         const val LABEL_OVERVIEW = "Overview"
         const val LABEL_CLOSEUP = "Close-up"
+    }
+    // --- Share journal: an explicit, separate action. Never part of the emergency message. ---
+    /** "Include my whole journal". Unchecked every time the share screen opens. */
+    var shareIncludeAll by mutableStateOf(false)
+        private set
+    /** The final "are you sure" dialog is showing. */
+    var shareConfirming by mutableStateOf(false)
+        private set
+    var sharePreparing by mutableStateOf(false)
+        private set
+
+    fun startShare() {
+        shareIncludeAll = false
+        shareConfirming = false
+        sharePreparing = false
+    }
+
+    fun chooseShareIncludeAll(on: Boolean) { shareIncludeAll = on }
+
+    fun askShareConfirmation() { if (shareIncludeAll) shareConfirming = true }
+
+    fun cancelShare() { shareConfirming = false }
+
+    /**
+     * After confirmation: writes all entries to a temporary unencrypted text file and opens an
+     * email app with it attached, addressed to [email]. The file is readable by the email app
+     * only through FileProvider, and deleted on the next app start.
+     */
+    fun shareJournal(email: String, subject: String, body: String, launch: (Intent) -> Unit) {
+        if (!shareIncludeAll || sharePreparing) return
+        shareConfirming = false
+        sharePreparing = true
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val uri = withContext(Dispatchers.IO) {
+                val text = formatJournalExport(store.all(), now)
+                SharedFiles.writeText(app, "journal-${java.time.LocalDate.now()}.txt", text)
+            }
+            sharePreparing = false
+            launch(journalEmailIntent(app, email, subject, body, uri))
+        }
+    }
+}
+
+/**
+ * Email with the export attached, aimed at the phone's email app. Many email apps accept an
+ * attachment only through ACTION_SEND, so the email app is looked up via a mailto: link and the
+ * send intent goes straight to it; with several email apps the user picks one.
+ */
+fun journalEmailIntent(context: Context, email: String, subject: String, body: String, uri: Uri): Intent {
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
+        putExtra(Intent.EXTRA_SUBJECT, subject)
+        putExtra(Intent.EXTRA_TEXT, body)
+        putExtra(Intent.EXTRA_STREAM, uri)
+        clipData = ClipData.newRawUri("", uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    val emailApps = context.packageManager
+        .queryIntentActivities(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), 0)
+        .map { it.activityInfo.packageName }
+        .distinct()
+    return when (emailApps.size) {
+        1 -> send.setPackage(emailApps.single())
+        else -> Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 }

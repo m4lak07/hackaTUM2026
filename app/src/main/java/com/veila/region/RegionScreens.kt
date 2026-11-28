@@ -20,17 +20,11 @@ import com.veila.R
 import com.veila.ui.AppScaffold
 import com.veila.ui.BigChoiceButton
 
-/**
- * Manual place picker. No GPS, no location permission by default - [onUseLocation] is an
- * explicit opt-in that only *suggests* [suggested]; the person still has to tap a region
- * themselves to choose it.
- */
+/** Manual place picker. The place is only ever chosen by tapping it; location is never used. */
 @Composable
 fun RegionPickerScreen(
     regions: List<Region>,
     selected: Region?,
-    suggested: Region?,
-    onUseLocation: () -> Unit,
     onChoose: (Region) -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -41,15 +35,8 @@ fun RegionPickerScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.place_choose_body))
-            OutlinedButton(onClick = onUseLocation, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.place_use_location))
-            }
             regions.forEach { region ->
-                val subtitle = when {
-                    region == selected -> stringResource(R.string.place_selected)
-                    region == suggested -> stringResource(R.string.place_suggested_near_you)
-                    else -> ""
-                }
+                val subtitle = if (region == selected) stringResource(R.string.place_selected) else ""
                 BigChoiceButton(title = region.displayName, subtitle = subtitle, onClick = { onChoose(region) })
             }
         }

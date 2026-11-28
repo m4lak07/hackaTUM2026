@@ -19,6 +19,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,10 +41,11 @@ import com.veila.ui.theme.AppText
 fun EmergencyScreen(
     helpNumbers: List<RegionNumber>,
     contact: EmergencyContact,
+    message: String,
     preparing: Boolean,
     onDial: (String) -> Unit,
     onSms: () -> Unit,
-    onEmail: () -> Unit,
+    onEditMessage: () -> Unit,
     onEditContact: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -49,6 +55,9 @@ fun EmergencyScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (helpNumbers.isEmpty()) {
+                Text(stringResource(R.string.emergency_no_numbers), style = MaterialTheme.typography.bodyLarge)
+            }
             helpNumbers.forEach { n ->
                 BigButton(stringResource(R.string.emergency_call, n.label, n.number)) { onDial(n.number) }
                 n.note?.let {
@@ -57,16 +66,21 @@ fun EmergencyScreen(
             }
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Text(stringResource(R.string.emergency_contact), style = MaterialTheme.typography.titleMedium)
-            if (contact.isSet) {
-                val who = contact.name.ifBlank { contact.phone.ifBlank { contact.email } }
-                if (contact.phone.isNotBlank()) {
-                    Button(onClick = onSms, enabled = !preparing, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                        Text(stringResource(R.string.emergency_sms, who))
-                    }
-                }
-                if (contact.email.isNotBlank()) {
-                    OutlinedButton(onClick = onEmail, enabled = !preparing, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.emergency_email, who))
+            if (contact.phone.isNotBlank()) {
+                val who = contact.name.ifBlank { contact.phone }
+                Button(
+                    onClick = onSms,
+                    enabled = !preparing,
+                    shape = AppShape.tile,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+                ) { Text(stringResource(R.string.emergency_send_message, who), style = AppText.homeTile) }
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text(message, style = MaterialTheme.typography.bodyLarge)
+                        if (contact.includeLocation) {
+                            Text(stringResource(R.string.emergency_message_with_location), style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
                 if (preparing) Text(stringResource(R.string.emergency_preparing))
@@ -75,6 +89,9 @@ fun EmergencyScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                TextButton(onClick = onEditMessage) { Text(stringResource(R.string.emergency_change_message)) }
+            } else if (contact.isSet) {
+                Text(stringResource(R.string.emergency_needs_phone))
             }
             OutlinedButton(onClick = onEditContact, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(if (contact.isSet) R.string.emergency_edit_contact else R.string.emergency_set_contact))
@@ -98,9 +115,7 @@ private fun BigButton(label: String, onClick: () -> Unit) {
 @Composable
 fun ContactEditScreen(
     draft: EmergencyContact,
-    defaultMessage: String,
     onChange: (EmergencyContact) -> Unit,
-    onToggleLocation: (Boolean) -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -118,15 +133,6 @@ fun ContactEditScreen(
             OutlinedTextField(draft.email, { onChange(draft.copy(email = it)) }, Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.contact_email)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
-            OutlinedTextField(draft.message, { onChange(draft.copy(message = it)) }, Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.contact_message)) }, placeholder = { Text(defaultMessage) })
-            Row(
-                Modifier.fillMaxWidth().toggleable(draft.includeLocation, role = Role.Checkbox, onValueChange = onToggleLocation),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Checkbox(checked = draft.includeLocation, onCheckedChange = null)
-                Text(stringResource(R.string.contact_include_location), Modifier.padding(start = 8.dp))
-            }
             Button(onClick = onSave, enabled = draft.isSet, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.save))
             }

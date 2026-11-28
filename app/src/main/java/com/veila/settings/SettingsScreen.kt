@@ -13,6 +13,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -42,6 +49,14 @@ fun SettingsScreen(
     onSavePin: () -> Unit,
     onRemovePin: () -> Unit,
     onChangePlace: () -> Unit,
+    emergencyMessage: String,
+    messageIncludesLocation: Boolean,
+    messageSaved: Boolean,
+    onEmergencyMessage: (String) -> Unit,
+    onMessageLocation: (Boolean) -> Unit,
+    onSaveMessage: () -> Unit,
+    onResetMessage: () -> Unit,
+
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
@@ -90,6 +105,25 @@ fun SettingsScreen(
             OutlinedButton(onClick = onChangePlace, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.settings_change_place))
             }
+            HorizontalDivider()
+            Text(stringResource(R.string.settings_message_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_message_body), style = MaterialTheme.typography.bodySmall)
+            OutlinedTextField(
+                emergencyMessage, onEmergencyMessage, Modifier.fillMaxWidth().heightIn(min = 120.dp),
+                label = { Text(stringResource(R.string.settings_message_title)) },
+            )
+            Row(
+                Modifier.fillMaxWidth().toggleable(messageIncludesLocation, role = Role.Checkbox, onValueChange = onMessageLocation),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(checked = messageIncludesLocation, onCheckedChange = null)
+                Text(stringResource(R.string.contact_include_location), Modifier.padding(start = 8.dp))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onSaveMessage) { Text(stringResource(R.string.save)) }
+                OutlinedButton(onClick = onResetMessage) { Text(stringResource(R.string.settings_message_reset)) }
+            }
+            if (messageSaved) Text(stringResource(R.string.settings_message_saved), color = MaterialTheme.colorScheme.primary)
         }
     }
 }

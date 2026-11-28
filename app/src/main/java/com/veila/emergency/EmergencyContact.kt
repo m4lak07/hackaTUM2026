@@ -10,9 +10,10 @@ data class EmergencyContact(
     val name: String = "",
     val phone: String = "",
     val email: String = "",
-    /** Custom message; blank means the default text is used. */
+    /** Emergency message written in Settings; blank means the default text (in the phone's language). */
     val message: String = "",
-    val includeLocation: Boolean = true,
+    /** Add the current location to the emergency message, if the phone can find it quickly. */
+    val includeLocation: Boolean = false,
 ) {
     val isSet: Boolean get() = phone.isNotBlank() || email.isNotBlank()
 }

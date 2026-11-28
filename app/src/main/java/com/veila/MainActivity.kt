@@ -1,6 +1,7 @@
 package com.veila
 
 import android.os.Bundle
+import com.veila.core.SharedFiles
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,6 +14,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // A fresh start: remove any unencrypted export left from an earlier share.
+        if (savedInstanceState == null) SharedFiles.clear(this)
         // Keep app content out of screenshots and the recent-apps preview.
         // Left off in debug builds so the app can be screenshotted during development.
         if (!BuildConfig.DEBUG) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)

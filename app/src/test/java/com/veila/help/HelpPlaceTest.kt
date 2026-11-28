@@ -7,7 +7,8 @@ import org.junit.Test
 import java.io.File
 
 class HelpPlaceTest {
-    private fun place(id: String, lat: Double, lon: Double) = HelpPlace(id, "Place $id", PlaceType.POLICE, lat, lon)
+    private fun place(id: String, lat: Double, lon: Double) =
+        HelpPlace(name = "Place $id", type = PlaceType.POLICE, lat = lat, lon = lon, sourceId = id)
 
     @Test fun distanceMunichToAugsburgIsAbout57km() {
         assertEquals(56_000.0, distanceMeters(48.1374, 11.5755, 48.3705, 10.8978), 2_000.0)
@@ -30,8 +31,23 @@ class HelpPlaceTest {
         assertTrue(Regex("""\d{4}-\d{2}-\d{2}""").matches(data.fetched))
         assertFalse(data.verified)
         assertTrue(data.places.isNotEmpty())
-        assertTrue(data.places.all { it.name.isNotBlank() && it.id.startsWith("osm:") })
+        assertTrue(data.places.all { it.name.isNotBlank() && Regex("""(node|way|relation)/\d+""").matches(it.sourceId) })
         assertTrue(data.places.all { it.lat in 47.9..48.4 && it.lon in 11.2..11.9 })
+    }
+
+    private val dentalOrVet = Regex(
+        "dental|dentist|zahn|tandarts|tandheelk|치과|veterin|tierarzt|tierklinik|dierenarts|dierenkliniek" +
+            "|animal hospital|animal clinic|pet hospital|pet clinic|동물병원",
+        RegexOption.IGNORE_CASE,
+    )
+
+    @Test fun noDentalOrVetPlacesAndEnglishNamesOnlyWhenDifferent() {
+        listOf("DE", "NL", "IN", "KR", "US-IL").forEach { code ->
+            HelpData.parse(File("src/main/assets/help_locations_$code.json").readText()).places.forEach { p ->
+                assertFalse("$code ${p.name}", dentalOrVet.containsMatchIn(p.name + " " + (p.nameEn ?: "")))
+                assertTrue("$code ${p.name}", p.nameEn == null || (p.nameEn.isNotBlank() && p.nameEn != p.name))
+            }
+        }
     }
 
     @Test fun everyRegionHasABundledLocationsFile() {

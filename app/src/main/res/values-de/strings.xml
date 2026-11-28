@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German texts. Only the default emergency message and the words inside sent messages so far;
+     everything else falls back to English until the app is fully translated. -->
+<resources>
+    <string name="emergency_default_message">Ich brauche Hilfe. Bitte melde dich bei mir oder ruf die Polizei.</string>
+    <string name="emergency_location_label">Mein Standort:</string>
+    <string name="emergency_email_subject">Ich brauche Hilfe</string>
+</resources>

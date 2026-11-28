@@ -38,8 +38,6 @@ fun placeTypeLabel(type: PlaceType): String = stringResource(
     when (type) {
         PlaceType.HOSPITAL -> R.string.place_hospital
         PlaceType.CLINIC -> R.string.place_clinic
-        PlaceType.MEDICAL_CENTRE -> R.string.place_medical_centre
-        PlaceType.DOCTOR -> R.string.place_doctor
         PlaceType.POLICE -> R.string.place_police
     }
 )
@@ -202,6 +200,7 @@ private fun PlaceCard(item: PlaceWithDistance, onOpen: (HelpPlace) -> Unit, onCa
                 Text(p.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 item.meters?.let { Text(formatDistance(it), style = MaterialTheme.typography.labelLarge) }
             }
+            p.nameEn?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             Text(placeTypeLabel(p.type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             p.address?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             p.openingHours?.let { Text(openingHoursText(it), style = MaterialTheme.typography.bodySmall) }

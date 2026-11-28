@@ -18,6 +18,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -35,12 +36,23 @@ import java.util.Date
 
 /** Read-only list of entries. [entries] is null while loading. */
 @Composable
-fun JournalScreen(entries: List<JournalEntry>?, onNew: () -> Unit, onBack: () -> Unit, onQuickExit: () -> Unit) {
+fun JournalScreen(
+    entries: List<JournalEntry>?,
+    onNew: () -> Unit,
+    onShare: () -> Unit,
+    onBack: () -> Unit,
+    onQuickExit: () -> Unit,
+) {
     val fmt = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
     AppScaffold(stringResource(R.string.journal), onQuickExit, onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = onNew, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.journal_new)) }
             NoteText(stringResource(R.string.journal_note))
+            if (!entries.isNullOrEmpty()) {
+                OutlinedButton(onClick = onShare, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.share_title))
+                }
+            }
             if (entries != null && entries.isEmpty()) Text(stringResource(R.string.journal_empty))
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(entries.orEmpty()) { e -> EntryCard(e, fmt) }

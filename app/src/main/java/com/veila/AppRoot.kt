@@ -37,6 +37,7 @@ import com.veila.journal.LegalGateScreen
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
+import com.veila.journal.ShareJournalScreen
 import com.veila.journal.NewEntryScreen
 import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoRepository
@@ -47,7 +48,6 @@ import com.veila.region.RegionIntents
 import com.veila.region.RegionNumbers
 import com.veila.region.RegionPickerScreen
 import com.veila.region.RegionViewModel
-import com.veila.region.nearestRegion
 import com.veila.settings.SettingsScreen
 import com.veila.ui.rememberIntentLauncher
 import kotlinx.coroutines.launch
@@ -85,6 +85,11 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.SETTINGS -> {
             val region: RegionViewModel = viewModel()
+            val em: EmergencyViewModel = viewModel()
+            LaunchedEffect(Unit) { em.startEditMessage() }
+            val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+                em.chooseLocation(true)
+            }
             BackHandler(onBack = home)
             SettingsScreen(
                 hasPin = vm.hasPin,
@@ -95,6 +100,16 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onSavePin = vm::savePin,
                 onRemovePin = vm::removePin,
                 onChangePlace = { vm.goRegionPicker(Screen.SETTINGS) },
+                emergencyMessage = em.messageDraft,
+                messageIncludesLocation = em.locationDraft,
+                messageSaved = em.messageSaved,
+                onEmergencyMessage = em::editMessage,
+                onMessageLocation = { on ->
+                    if (on && !em.hasLocationPermission()) locationPermission.launch(LOCATION_PERMISSIONS)
+                    else em.chooseLocation(on)
+                },
+                onSaveMessage = em::saveMessage,
+                onResetMessage = em::resetMessage,
                 onBack = home,
                 onQuickExit = onQuickExit,
             )
@@ -108,6 +123,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 entries = journal.entries,
                 // A place is always chosen by now - it's required right after the first-run note.
                 onNew = { journal.startNewEntry(); vm.go(Screen.ENTRY_TYPE) },
+                onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
                 onBack = home,
                 onQuickExit = onQuickExit,
             )
@@ -115,23 +131,12 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.REGION_PICKER -> {
             val region: RegionViewModel = viewModel()
-            val context = LocalContext.current
-            val scope = rememberCoroutineScope()
-            var suggested by remember { mutableStateOf<Region?>(null) }
-            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
-                if (grants.values.any { it }) scope.launch { suggested = suggestRegion(context) }
-            }
             // No sensible "back" out of the mandatory first pick; quick exit still works.
             val back = { if (region.region != null) vm.go(vm.regionReturn) }
             BackHandler(onBack = back)
             RegionPickerScreen(
                 regions = Region.entries.toList(),
                 selected = region.region,
-                suggested = suggested,
-                onUseLocation = {
-                    if (LocationHelper.hasPermission(context)) scope.launch { suggested = suggestRegion(context) }
-                    else permission.launch(LOCATION_PERMISSIONS)
-                },
                 onChoose = { region.choose(it); vm.go(vm.regionReturn) },
                 onBack = back,
                 onQuickExit = onQuickExit,
@@ -308,6 +313,30 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             )
         }
 
+        Screen.JOURNAL_SHARE -> {
+            val journal: JournalViewModel = viewModel()
+            val em: EmergencyViewModel = viewModel()
+            // Marks the hand-off so opening the email app doesn't lock Veila behind the user.
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val subject = stringResource(R.string.share_email_subject)
+            val body = stringResource(R.string.share_email_body)
+            val toJournal = { journal.cancelShare(); vm.go(Screen.JOURNAL) }
+            BackHandler(onBack = toJournal)
+            ShareJournalScreen(
+                contactEmail = em.contact.email.ifBlank { null },
+                includeAll = journal.shareIncludeAll,
+                confirming = journal.shareConfirming,
+                preparing = journal.sharePreparing,
+                onIncludeAll = journal::chooseShareIncludeAll,
+                onShare = journal::askShareConfirmation,
+                onConfirm = { journal.shareJournal(em.contact.email, subject, body, launch) },
+                onCancelConfirm = journal::cancelShare,
+                onSetUpContact = { em.startEdit(); vm.goContact(Screen.JOURNAL_SHARE) },
+                onBack = toJournal,
+                onQuickExit = onQuickExit,
+            )
+        }
+
         Screen.EMERGENCY -> {
             val em: EmergencyViewModel = viewModel()
             val region: RegionViewModel = viewModel()
@@ -316,11 +345,12 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             EmergencyScreen(
                 helpNumbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
                 contact = em.contact,
+                message = em.messageText,
                 preparing = em.preparing,
+                onEditMessage = { vm.go(Screen.SETTINGS) },
                 onDial = { launch(em.dial(it)) },
                 onSms = { em.messageContact(ContactChannel.SMS, launch) },
-                onEmail = { em.messageContact(ContactChannel.EMAIL, launch) },
-                onEditContact = { em.startEdit(); vm.go(Screen.CONTACT) },
+                onEditContact = { em.startEdit(); vm.goContact(Screen.EMERGENCY) },
                 onBack = home,
                 onQuickExit = onQuickExit,
             )
@@ -328,19 +358,13 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.CONTACT -> {
             val em: EmergencyViewModel = viewModel()
-            val toEmergency = { vm.go(Screen.EMERGENCY) }
-            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
-            BackHandler(onBack = toEmergency)
+            val back = { vm.go(vm.contactReturn) }
+            BackHandler(onBack = back)
             ContactEditScreen(
                 draft = em.draft,
-                defaultMessage = em.defaultMessage,
                 onChange = em::editDraft,
-                onToggleLocation = { on ->
-                    em.editDraft(em.draft.copy(includeLocation = on))
-                    if (on && !em.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
-                },
-                onSave = { em.saveDraft(); toEmergency() },
-                onBack = toEmergency,
+                onSave = { em.saveDraft(); back() },
+                onBack = back,
                 onQuickExit = onQuickExit,
             )
         }
@@ -421,8 +445,3 @@ private fun EntryType.captureScreen(): Screen = when (this) {
 
 private fun loadLegalInfo(context: android.content.Context, region: Region?): LegalInfo =
     region?.let { LegalInfoRepository(context).load(it) } ?: LegalInfo()
-
-/** One-shot location fix, used only to suggest a region - never persisted, never overrides a
- *  manual choice (see [com.veila.region.resolveRegion]). */
-private suspend fun suggestRegion(context: android.content.Context): Region? =
-    LocationHelper.current(context)?.let { nearestRegion(it.lat, it.lon) }

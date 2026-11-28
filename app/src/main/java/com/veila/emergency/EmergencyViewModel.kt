@@ -32,13 +32,51 @@ class EmergencyViewModel(private val app: Application) : AndroidViewModel(app) {
     var preparing by mutableStateOf(false)
         private set
 
+    // --- Emergency message, written in Settings, stored encrypted with the contact. ---
+    /** Message text in the Settings editor. */
+    var messageDraft by mutableStateOf(contact.message.ifBlank { defaultMessage })
+        private set
+    /** "Add my location" as shown in the Settings editor. */
+    var locationDraft by mutableStateOf(contact.includeLocation)
+        private set
+    var messageSaved by mutableStateOf(false)
+        private set
+
     val defaultMessage: String get() = app.getString(R.string.emergency_default_message)
+    val messageText: String get() = contact.message.ifBlank { defaultMessage }
+
+    fun startEditMessage() {
+        messageDraft = messageText
+        locationDraft = contact.includeLocation
+        messageSaved = false
+    }
+
+    fun editMessage(text: String) { messageDraft = text; messageSaved = false }
+
+    /** Call with true only once location permission is granted. */
+    fun chooseLocation(on: Boolean) { locationDraft = on && hasLocationPermission(); messageSaved = false }
+
+    fun saveMessage() {
+        val text = messageDraft.trim()
+        // Saving the default wording, or nothing, keeps "use the default" so a language change still applies.
+        val stored = if (text.isEmpty() || text == defaultMessage) "" else text
+        contact = contact.copy(message = stored, includeLocation = locationDraft)
+        store.save(contact)
+        messageDraft = messageText
+        messageSaved = true
+    }
+
+    fun resetMessage() {
+        messageDraft = defaultMessage
+        messageSaved = false
+    }
 
     fun dial(number: String): Intent = EmergencyIntents.dial(number)
 
     /**
-     * Prepares the SMS or email to the contact and passes the intent to [launch].
-     * Waits at most a few seconds for location and sends without it if none arrives.
+     * Opens the SMS app with the emergency message, ready to send. Never sends by itself and never
+     * attaches the journal. If location is enabled, waits at most a few seconds for it and goes on
+     * without it otherwise.
      */
     fun messageContact(channel: ContactChannel, launch: (Intent) -> Unit) {
         if (preparing) return
@@ -47,7 +85,7 @@ class EmergencyViewModel(private val app: Application) : AndroidViewModel(app) {
             val c = contact
             val loc = if (c.includeLocation) LocationHelper.current(app, timeoutMs = LOCATION_TIMEOUT_MS) else null
             val body = buildEmergencyMessage(
-                c.message.ifBlank { defaultMessage },
+                messageText,
                 loc,
                 app.getString(R.string.emergency_location_label),
             )
@@ -72,6 +110,6 @@ class EmergencyViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     private companion object {
-        const val LOCATION_TIMEOUT_MS = 4_000L
+        const val LOCATION_TIMEOUT_MS = 3_000L
     }
 }

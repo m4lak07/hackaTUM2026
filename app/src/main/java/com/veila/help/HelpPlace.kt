@@ -8,7 +8,8 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-enum class PlaceType { HOSPITAL, CLINIC, MEDICAL_CENTRE, DOCTOR, POLICE }
+/** Clinics include medical centres. No doctors' practices; dental and veterinary places are excluded at fetch time. */
+enum class PlaceType { HOSPITAL, CLINIC, POLICE }
 
 /** What the user picks on the help start screen. */
 enum class HelpCategory(val showsPlaces: Boolean) {
@@ -25,8 +26,10 @@ val PlaceType.category: HelpCategory
 /** One place from OpenStreetMap. Null means OpenStreetMap has no value; nothing is filled in. */
 @Serializable
 data class HelpPlace(
-    val id: String,
+    /** Name as written locally (may be Korean, Devanagari, ...). */
     val name: String,
+    /** OpenStreetMap's English name, only when it differs from [name]. */
+    val nameEn: String? = null,
     val type: PlaceType,
     val lat: Double,
     val lon: Double,
@@ -34,7 +37,11 @@ data class HelpPlace(
     val phone: String? = null,
     /** Raw OpenStreetMap opening_hours value, e.g. "Mo-Fr 08:00-16:00" or "24/7". */
     val openingHours: String? = null,
-)
+    /** OpenStreetMap element, e.g. "node/123". */
+    val sourceId: String,
+) {
+    val id: String get() = sourceId
+}
 
 @Serializable
 data class HelpDataset(

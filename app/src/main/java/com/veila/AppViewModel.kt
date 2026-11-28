@@ -21,7 +21,7 @@ enum class Screen {
     FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL,
     REGION_PICKER, LEGAL_INFO, ENTRY_TYPE, ENTRY_LEGAL_GATE,
     ENTRY_NOTE, ENTRY_IMPORT, ENTRY_PHOTO, ENTRY_AUDIO, ENTRY_MEDICAL,
-    EMERGENCY, CONTACT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
+    EMERGENCY, CONTACT, JOURNAL_SHARE, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
 }
 
 /** Navigation, the calculator disguise and the PIN. Feature state lives in each feature's own ViewModel. */
@@ -49,6 +49,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Where "Change place" / the first-time place gate returns to once a place is chosen. */
     var regionReturn by mutableStateOf(Screen.ENTRY_TYPE)
         private set
+
+    /** Where the trusted-contact form returns to (Emergency or Share journal). */
+    var contactReturn by mutableStateOf(Screen.EMERGENCY)
+        private set
+
+    fun goContact(returnTo: Screen) {
+        contactReturn = returnTo
+        go(Screen.CONTACT)
+    }
 
     fun goRegionPicker(returnTo: Screen) {
         regionReturn = returnTo

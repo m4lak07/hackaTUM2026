@@ -93,7 +93,7 @@ fun HelpMapScreen(
                     places.take(MAP_MAX_PINS).forEach { item ->
                         map.overlays.add(Marker(map).apply {
                             position = GeoPoint(item.place.lat, item.place.lon)
-                            title = item.place.name
+                            title = item.place.nameEn?.let { "${item.place.name} · $it" } ?: item.place.name
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                             setOnMarkerClickListener { _, _ -> onSelect(item.place); true }
                         })
@@ -126,6 +126,7 @@ fun HelpMapScreen(
                             )
                         } else {
                             Text(selected.name, style = MaterialTheme.typography.titleMedium)
+                            selected.nameEn?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                             Text(placeTypeLabel(selected.type), color = MaterialTheme.colorScheme.primary)
                             selected.address?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                             selected.openingHours?.let { Text(openingHoursText(it), style = MaterialTheme.typography.bodySmall) }

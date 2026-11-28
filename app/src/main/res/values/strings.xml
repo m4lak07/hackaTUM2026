@@ -53,7 +53,7 @@
     <string name="emergency_sms">Text %1$s</string>
     <string name="emergency_email">Email %1$s</string>
     <string name="emergency_preparing">Preparing message…</string>
-    <string name="emergency_contact_note">Opens your messaging app with the message ready. You press send.</string>
+    <string name="emergency_contact_note">Opens your SMS app with the message ready. Nothing is sent until you press send.</string>
     <string name="emergency_set_contact">Set up a trusted contact</string>
     <string name="emergency_edit_contact">Edit trusted contact</string>
     <string name="emergency_default_message">I need help. Please contact me or call the police.</string>
@@ -63,7 +63,7 @@
     <string name="contact_phone">Phone number (for SMS)</string>
     <string name="contact_email">Email (optional)</string>
     <string name="contact_message">Message</string>
-    <string name="contact_include_location">Add my location if available</string>
+    <string name="contact_include_location">Add my location (if the phone can find it)</string>
 
     <string name="help">Help near me</string>
     <string name="help_show_map">Show map</string>
@@ -77,15 +77,13 @@
     <string name="help_not_verified">Not verified by Veila. Check before you go.</string>
     <string name="help_call">Call %1$s</string>
     <string name="place_hospital">Hospital</string>
-    <string name="place_clinic">Clinic</string>
-    <string name="place_medical_centre">Medical centre</string>
+    <string name="place_clinic">Clinic or medical centre</string>
     <string name="place_police">Police</string>
-    <string name="place_doctor">Doctor</string>
 
     <string name="cat_police">Police</string>
     <string name="cat_police_sub">Emergency number and the nearest police stations</string>
-    <string name="cat_medical">Doctors &amp; hospitals</string>
-    <string name="cat_medical_sub">Hospitals, clinics and doctors near you</string>
+    <string name="cat_medical">Hospitals &amp; clinics</string>
+    <string name="cat_medical_sub">Hospitals, clinics and medical centres near you</string>
     <string name="cat_shelters">Women\'s shelters</string>
     <string name="cat_shelters_sub">A safe place to stay. Reached by phone</string>
     <string name="cat_support">Counselling &amp; support</string>
@@ -131,8 +129,6 @@
     <string name="legal_caveats">Things to know</string>
     <string name="legal_info_link">See legal information</string>
 
-    <string name="place_use_location">Use my location to suggest a place</string>
-    <string name="place_suggested_near_you">Suggested near you</string>
 
     <string name="safety_notice">If you are in danger, call the emergency number first. Calls can show in your phone\'s history. This is legal information, not legal advice.</string>
     <string name="share_warning">Sharing a recording can be a separate offence. Consider getting advice first.</string>
@@ -187,4 +183,28 @@
     <string name="timeline_type_medical">Medical exam</string>
     <string name="timeline_simulated">simulated</string>
 
+    <string name="emergency_send_message">Send emergency message to %1$s</string>
+    <string name="emergency_message_with_location">+ my location, if the phone can find it within a few seconds</string>
+    <string name="emergency_change_message">Change message in Settings</string>
+    <string name="emergency_needs_phone">Add a phone number to your trusted contact to send an emergency text.</string>
+    <string name="settings_message_title">Emergency message</string>
+    <string name="settings_message_body">Sent to your trusted contact by SMS when you tap the emergency button. You always press send yourself. The journal is never attached.</string>
+    <string name="settings_message_reset">Reset to default</string>
+    <string name="settings_message_saved">Saved.</string>
+    <string name="emergency_no_numbers">No verified emergency numbers for this place yet. If you are in danger, call your local emergency number.</string>
+    <string name="share_title">Share journal</string>
+    <string name="share_warning_title">Before you share</string>
+    <string name="share_warning_body">The shared file is NOT encrypted. It stays in the sent email and on the recipient\'s phone, and others may see it there. Once sent, it can\'t be taken back.</string>
+    <string name="share_what_body">This creates one text file with every entry, its date and any saved location, and opens your email app with it attached. Photos and recordings are not included. You press send yourself.</string>
+    <string name="share_to">To: %1$s</string>
+    <string name="share_include_all">Include my whole journal</string>
+    <string name="share_button">Create file and open email</string>
+    <string name="share_preparing">Creating file…</string>
+    <string name="share_needs_email">Add an email address to your trusted contact to share the journal.</string>
+    <string name="share_add_email">Add email to trusted contact</string>
+    <string name="share_confirm_title">Share your journal unencrypted?</string>
+    <string name="share_confirm_body">Anyone who can read this email, on your side or the recipient\'s, can read your whole journal.</string>
+    <string name="share_confirm_yes">Share</string>
+    <string name="share_email_subject">Journal</string>
+    <string name="share_email_body">My journal is attached.</string>
 </resources>
