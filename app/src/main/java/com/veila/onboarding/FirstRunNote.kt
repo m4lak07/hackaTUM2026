@@ -29,14 +29,15 @@ fun FirstRunNote(onDone: () -> Unit) {
             Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // The app's name is set in the primary brand font; the rest of the title in the app font.
+            // The app's name is set in the primary brand font and colour; the rest of the title in the app font.
             val title = stringResource(R.string.first_run_title)
             val name = stringResource(R.string.app_name)
+            val brand = MaterialTheme.colorScheme.primary
             Text(
                 buildAnnotatedString {
                     append(title)
                     val at = title.indexOf(name)
-                    if (at >= 0) addStyle(SpanStyle(fontFamily = BrandFont), at, at + name.length)
+                    if (at >= 0) addStyle(SpanStyle(fontFamily = BrandFont, color = brand), at, at + name.length)
                 },
                 style = MaterialTheme.typography.headlineMedium,
             )

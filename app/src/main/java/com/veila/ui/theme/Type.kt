@@ -8,8 +8,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.veila.R
 
-/** App-wide font: Kigelia, the secondary brand font (ui/fonts/Kigelia_secondary). */
-val AppFont = FontFamily(Font(R.font.kigelia_regular))
+/** App-wide font: the phone's standard font. */
+val AppFont = FontFamily.Default
 
 /** Primary brand font (Mulegh). Only for the name "Veila" on the welcome page. Demo licence. */
 val BrandFont = FontFamily(Font(R.font.mulegh_regular))
