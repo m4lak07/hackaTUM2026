@@ -153,7 +153,7 @@ private fun ContactCard(c: ContactUi, onCall: (String) -> Unit) {
                 Button(
                     onClick = { onCall(phone) },
                     shape = AppShape.tile,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 ) { Text(stringResource(R.string.help_call, phone), style = AppText.homeTile) }
             }
