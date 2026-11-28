@@ -1,7 +1,7 @@
 package com.veila.region
 
 /** A jurisdiction whose rules the entry screens show. The UI calls this "place". */
-enum class Region { GERMANY, SPAIN, US_CALIFORNIA, US_FLORIDA }
+enum class Region { GERMANY, SPAIN, US_CALIFORNIA, US_FLORIDA, NETHERLANDS, FRANCE }
 
 enum class CardTopic { AUDIO, PHOTOS, MEDICAL }
 
@@ -178,7 +178,90 @@ object RegionGuides {
         help = usHelp,
     )
 
-    val all: List<RegionGuide> = listOf(germany, spain, california, florida)
+    private val netherlands = RegionGuide(
+        id = Region.NETHERLANDS,
+        name = "Netherlands",
+        cards = listOf(
+            LegalCard(
+                topic = CardTopic.AUDIO, risk = Risk.LIMITED,
+                status = "Allowed in certain cases",
+                text = "If you take part in the conversation, you may usually record it even " +
+                    "without the other person's permission. Recording a conversation you are " +
+                    "not part of without permission can be a crime, with up to 6 months in " +
+                    "prison. A court may still decide whether to allow it as evidence.",
+                sources = listOf(
+                    "https://lexlint.io/l/nl-wetboek-van-strafrecht-artt-139a-139c",
+                    "https://recordinglaw.com/netherlands-recording-laws/",
+                ),
+                lastChecked = CHECKED,
+            ),
+            LegalCard(
+                topic = CardTopic.PHOTOS, risk = Risk.OK,
+                status = "Can help",
+                text = "Photos of injuries can support a report, especially kept with their " +
+                    "original file so the date stays attached. A doctor's injury statement may " +
+                    "carry more weight.",
+                sources = listOf("https://lawandmore.nl/mishandeling/"),
+                lastChecked = CHECKED,
+            ),
+            LegalCard(
+                topic = CardTopic.MEDICAL, risk = Risk.OK,
+                status = "As soon as you can",
+                text = "Centrum Seksueel Geweld can do a forensic exam and store the evidence " +
+                    "without you reporting to the police first; you can decide whether to " +
+                    "report later.",
+                sources = listOf("https://centrumseksueelgeweld.nl/en/faqs-about-sexual-violence/"),
+                lastChecked = CHECKED,
+            ),
+        ),
+        help = listOf(
+            HelpNumber("Emergency", "112"),
+            HelpNumber("Police (non-emergency)", "0900-8844"),
+            HelpNumber("Domestic violence (Veilig Thuis)", "0800-2000"),
+        ),
+    )
+
+    private val france = RegionGuide(
+        id = Region.FRANCE,
+        name = "France",
+        cards = listOf(
+            LegalCard(
+                topic = CardTopic.AUDIO, risk = Risk.RISKY,
+                status = "Can be a crime",
+                text = "Recording private or confidential words without the other person's " +
+                    "consent can be a crime, even if you took part in the conversation - up to " +
+                    "1 year in prison and a €45,000 fine (2 years between spouses or with " +
+                    "sexual content). Consent can be presumed if you recorded openly and no one " +
+                    "objected. Get advice first.",
+                sources = listOf("https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049312755"),
+                lastChecked = CHECKED,
+            ),
+            LegalCard(
+                topic = CardTopic.PHOTOS, risk = Risk.OK,
+                status = "Can help",
+                text = "Dated photos of injuries, kept with a doctor's certificate describing " +
+                    "them, carry more weight together than photos alone.",
+                sources = listOf("https://kohenavocats.com/certificat-medical-violences-conjugales-preuve-plainte-2026/"),
+                lastChecked = CHECKED,
+            ),
+            LegalCard(
+                topic = CardTopic.MEDICAL, risk = Risk.OK,
+                status = "As soon as you can",
+                text = "A hospital's forensic unit (unité médico-judiciaire) can examine you " +
+                    "and collect evidence without you filing a police report first.",
+                sources = listOf("https://www.aphp.fr/actualites/violences-sexuelles-respecter-la-temporalite-des-victimes-grace-au-recueil-de-preuves"),
+                lastChecked = CHECKED,
+            ),
+        ),
+        help = listOf(
+            HelpNumber("Police", "17"),
+            HelpNumber("Emergency", "112"),
+            HelpNumber("Violence against women", "3919"),
+            HelpNumber("Emergency by SMS", "114"),
+        ),
+    )
+
+    val all: List<RegionGuide> = listOf(germany, spain, california, florida, netherlands, france)
 
     fun of(id: Region?): RegionGuide? = all.firstOrNull { it.id == id }
 

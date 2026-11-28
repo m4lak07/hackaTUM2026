@@ -54,4 +54,19 @@ class RegionGuideTest {
         assertNull(regionOrNull(null))
         assertNull(regionOrNull("not-a-region"))
     }
+
+    @Test fun sixRegionsAreSupported() {
+        assertEquals(6, Region.entries.size)
+        assertEquals(6, RegionGuides.all.size)
+    }
+
+    @Test fun franceAndGermanyAreBothRiskyButDifferentWordingNetherlandsIsLimited() {
+        val germanyAudio = RegionGuides.card(Region.GERMANY, CardTopic.AUDIO)!!
+        val franceAudio = RegionGuides.card(Region.FRANCE, CardTopic.AUDIO)!!
+        val netherlandsAudio = RegionGuides.card(Region.NETHERLANDS, CardTopic.AUDIO)!!
+        assertEquals(Risk.RISKY, germanyAudio.risk)
+        assertEquals(Risk.RISKY, franceAudio.risk)
+        assertNotEquals(germanyAudio.text, franceAudio.text)
+        assertEquals(Risk.LIMITED, netherlandsAudio.risk)
+    }
 }
