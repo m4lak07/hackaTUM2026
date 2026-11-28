@@ -49,6 +49,8 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.osmdroid)
+    implementation(libs.bcpkix)
+    implementation(libs.bcprov)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
 }
