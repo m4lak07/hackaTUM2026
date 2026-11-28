@@ -23,6 +23,7 @@ import com.veila.home.VeilaLanding
 import com.veila.home.HomeTile
 import com.veila.journal.EntryType
 import com.veila.journal.EntryTypeScreen
+import com.veila.journal.AudioEntryScreen
 import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.PhotoEntryScreen
@@ -122,7 +123,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                         EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
                         EntryType.IMPORT -> { journal.startNewImport(); vm.go(Screen.ENTRY_IMPORT) }
                         EntryType.PHOTO -> { journal.startNewPhoto(); vm.go(Screen.ENTRY_PHOTO) }
-                        // Audio/Medical screens land in the following commits.
+                        EntryType.AUDIO -> { journal.startNewAudio(); vm.go(Screen.ENTRY_AUDIO) }
+                        // The medical screen lands in the next commit.
                         else -> {}
                     }
                 },
@@ -202,6 +204,30 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onCallNumber = { launch(RegionIntents.dial(it)) },
                 onOpenHelp = { vm.go(Screen.HELP) },
                 onSave = { journal.savePhoto(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onBack = toTypes,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.ENTRY_AUDIO -> {
+            val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val toTypes = { vm.go(Screen.ENTRY_TYPE) }
+            BackHandler(onBack = toTypes)
+            AudioEntryScreen(
+                recording = journal.audioRecording,
+                durationMs = journal.audioDurationMs,
+                saving = journal.saving,
+                canSave = journal.canSaveAudio,
+                regionGuide = region.guide,
+                offerWrittenNoteInstead = RegionGuides.offerWrittenAlternative(region.region),
+                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_AUDIO) },
+                onStart = journal::startAudioRecording,
+                onStop = journal::stopAudioRecording,
+                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onWriteInstead = { vm.go(Screen.ENTRY_NOTE) },
+                onSave = { journal.saveAudio(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )

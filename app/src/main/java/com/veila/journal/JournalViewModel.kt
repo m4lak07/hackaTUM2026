@@ -10,6 +10,7 @@ import com.veila.core.AesGcmCrypto
 import com.veila.core.KeystoreKeys
 import com.veila.core.LocationHelper
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -163,6 +164,54 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                 )
             }
             startNewPhoto()
+            onSaved()
+        }
+    }
+
+    var audioRecording by mutableStateOf(false)
+        private set
+    var audioDurationMs by mutableStateOf(0L)
+        private set
+
+    val canSaveAudio: Boolean get() = !saving && !audioRecording && audioDurationMs > 0
+
+    fun startNewAudio() {
+        audioRecording = false
+        audioDurationMs = 0L
+        saving = false
+    }
+
+    /** Never starts on its own - only a deliberate tap on "Start recording" calls this. */
+    fun startAudioRecording() {
+        if (audioRecording) return
+        audioRecording = true
+        audioDurationMs = 0L
+        viewModelScope.launch {
+            val start = System.currentTimeMillis()
+            while (audioRecording) {
+                delay(200)
+                audioDurationMs = System.currentTimeMillis() - start
+            }
+        }
+    }
+
+    fun stopAudioRecording() { audioRecording = false }
+
+    fun saveAudio(regionName: String?, onSaved: () -> Unit) {
+        if (!canSaveAudio) return
+        saving = true
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                store.add(
+                    JournalEntry(
+                        createdAt = System.currentTimeMillis(),
+                        type = EntryType.AUDIO,
+                        regionName = regionName,
+                        durationMs = audioDurationMs,
+                    )
+                )
+            }
+            startNewAudio()
             onSaved()
         }
     }
