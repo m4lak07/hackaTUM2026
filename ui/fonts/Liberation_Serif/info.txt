@@ -1,0 +1,5 @@
+Liberation Serif 2.1.5 (Regular, Bold) - used for the journal PDF export.
+Metric-compatible with Times New Roman.
+License: SIL Open Font License 1.1 (see LICENSE)
+Source: https://github.com/liberationfonts/liberation-fonts/releases (liberation-fonts-ttf-2.1.5.tar.gz)
+Checked: 2026-11-28
