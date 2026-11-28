@@ -125,7 +125,10 @@
     <string name="voice_online_yes">Use online</string>
     <string name="voice_download">Download language</string>
     <string name="voice_unavailable">Speech recognition isn\'t available on this phone. Please type your entry.</string>
-    <string name="voice_err_no_match">Didn\'t catch that. Try again.</string>
+    <string name="voice_err_no_match">Speech was heard but couldn\'t be turned into words. Speak a bit slower and closer to the phone.</string>
+    <string name="voice_err_mic_silent">Almost no sound reached the microphone (loudest level %1$s dB; speech is usually above 5 dB). Check that the microphone works and no other app is using it.</string>
+    <string name="voice_err_no_speech">The microphone picked up sound, but no speech.</string>
+    <string name="voice_err_with_code">%1$s (error %2$d: %3$s)</string>
     <string name="voice_err_language">This language isn\'t available for speech recognition on this phone.</string>
     <string name="voice_err_permission">Microphone permission is needed for dictation.</string>
     <string name="voice_err_network">The online speech service couldn\'t be reached.</string>

@@ -69,7 +69,7 @@ data class VoiceUi(
     val language: VoiceLanguage,
     val listening: Boolean,
     val finishing: Boolean,
-    val error: VoiceError?,
+    val error: VoiceFailure?,
     val unavailable: Boolean,
     val askOnlineConsent: Boolean,
     val languageMissing: Boolean,
@@ -183,23 +183,31 @@ private fun VoiceControls(
                 color = MaterialTheme.colorScheme.primary,
             )
         }
-        voice.error?.let {
+        voice.error?.let { f ->
             Text(
-                stringResource(
-                    when (it) {
-                        VoiceError.NO_MATCH -> R.string.voice_err_no_match
-                        VoiceError.LANGUAGE_UNAVAILABLE -> R.string.voice_err_language
-                        VoiceError.NO_PERMISSION -> R.string.voice_err_permission
-                        VoiceError.NETWORK -> R.string.voice_err_network
-                        VoiceError.BUSY, VoiceError.OTHER -> R.string.voice_err_other
-                    }
-                ),
+                voiceFailureMessage(f),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
             )
         }
         NoteText(stringResource(R.string.voice_note))
     }
+}
+
+/** The actual reason, including the recognizer's error code. */
+@Composable
+private fun voiceFailureMessage(f: VoiceFailure): String {
+    val reason = when {
+        f.error == VoiceError.NO_PERMISSION -> stringResource(R.string.voice_err_permission)
+        f.error == VoiceError.LANGUAGE_UNAVAILABLE -> stringResource(R.string.voice_err_language)
+        f.error == VoiceError.NETWORK -> stringResource(R.string.voice_err_network)
+        f.error == VoiceError.NO_MATCH && f.micSilent ->
+            stringResource(R.string.voice_err_mic_silent, String.format(java.util.Locale.US, "%.1f", f.maxRmsDb ?: -2f))
+        f.error == VoiceError.NO_MATCH && !f.speechDetected -> stringResource(R.string.voice_err_no_speech)
+        f.error == VoiceError.NO_MATCH -> stringResource(R.string.voice_err_no_match)
+        else -> stringResource(R.string.voice_err_other)
+    }
+    return stringResource(R.string.voice_err_with_code, reason, f.code, speechErrorName(f.code))
 }
 
 @Composable

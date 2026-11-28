@@ -49,7 +49,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     /** True after Stop while the last words are still being turned into text. */
     var finishing by mutableStateOf(false)
         private set
-    var voiceError by mutableStateOf<VoiceError?>(null)
+    var voiceError by mutableStateOf<VoiceFailure?>(null)
         private set
     /** On-device recognition is missing; ask the user before using an online service. */
     var askOnlineConsent by mutableStateOf(false)
@@ -71,6 +71,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     private var usingOnDevice = true
     private var silentRounds = 0
     private var heardSomething = false
+    private var lastFailure: VoiceFailure? = null
 
     fun selectVoiceLanguage(l: VoiceLanguage) {
         voiceLanguage = l
@@ -82,6 +83,18 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     fun startVoice() {
         voiceError = null
         voiceUnavailable = false
+        if (voice.onDeviceAvailable() && !onDeviceLanguageMissing) {
+            // Ask the phone whether the language pack is installed instead of waiting for a failure.
+            voice.checkOnDeviceLanguage(voiceLanguage) { installed ->
+                if (installed == false) onDeviceLanguageMissing = true
+                chooseRecognizer()
+            }
+        } else {
+            chooseRecognizer()
+        }
+    }
+
+    private fun chooseRecognizer() {
         when {
             voice.onDeviceAvailable() && !onDeviceLanguageMissing -> beginDictation(onDevice = true)
             !voice.onlineAvailable() -> voiceUnavailable = true
@@ -150,7 +163,8 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                 draft = dictationBase
                 continueOrEnd()
             },
-            onError = { e ->
+            onError = { failure ->
+                val e = failure.error
                 // Keep a phrase that was shown but never confirmed.
                 dictationBase = draft
                 when {
@@ -163,7 +177,8 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                     }
                     e == VoiceError.NO_MATCH -> {
                         silentRounds++
-                        if (!keepListening && !heardSomething) voiceError = e
+                        lastFailure = failure
+                        if (!keepListening && !heardSomething) voiceError = failure
                         continueOrEnd()
                     }
                     e == VoiceError.BUSY && keepListening -> viewModelScope.launch {
@@ -171,7 +186,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                         if (keepListening) listenOnce() else endDictation()
                     }
                     else -> {
-                        voiceError = e
+                        voiceError = failure
                         endDictation()
                     }
                 }
@@ -183,7 +198,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         if (keepListening && silentRounds < MAX_SILENT_ROUNDS) {
             listenOnce()
         } else {
-            if (keepListening && !heardSomething) voiceError = VoiceError.NO_MATCH
+            if (keepListening && !heardSomething) voiceError = lastFailure
             endDictation()
         }
     }
