@@ -107,7 +107,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
     
         Screen.EMERGENCY -> {
             val em: EmergencyViewModel = viewModel()
-            val launch = rememberIntentLauncher()
+            val launch = rememberIntentLauncher(vm::markHandoff)
             BackHandler(onBack = home)
             EmergencyScreen(
                 contact = em.contact,
@@ -142,7 +142,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
     
         Screen.HELP -> {
             val help: HelpViewModel = viewModel()
-            val launch = rememberIntentLauncher()
+            val launch = rememberIntentLauncher(vm::markHandoff)
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
                 help.refreshLocation()
             }
@@ -165,7 +165,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.HELP_MAP -> {
             val help: HelpViewModel = viewModel()
-            val launch = rememberIntentLauncher()
+            val launch = rememberIntentLauncher(vm::markHandoff)
             val toHelp = { vm.go(Screen.HELP) }
             BackHandler(onBack = toHelp)
             HelpMapScreen(

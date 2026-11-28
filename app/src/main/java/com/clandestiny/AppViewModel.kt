@@ -48,6 +48,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         go(Screen.HOME)
     }
 
+    /** Set when we opened the dialer, SMS, email or maps app, so leaving for it doesn't lock. */
+    private var handoffAt: Long? = null
+
+    fun markHandoff() { handoffAt = System.currentTimeMillis() }
+
+    /** App left the screen: lock unless the user went to an app we opened for them. */
+    fun onBackground() {
+        if (handoffAt == null) lock()
+    }
+
+    /** App is visible again. A hand-off that lasted too long locks anyway. */
+    fun onForeground() {
+        val since = handoffAt ?: return
+        handoffAt = null
+        if (System.currentTimeMillis() - since > HANDOFF_MAX_MS) lock()
+    }
+
     /** Back to a cleared calculator. Used for quick exit, back from the landing page and backgrounding. */
     fun lock() {
         if (!settings.firstRunNoteSeen) return
@@ -103,5 +120,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         settings.clearPin()
         hasPin = false
         pinForm = PinFormState(message = PinFormMessage.REMOVED)
+    }
+
+    private companion object {
+        /** After this long in another app, coming back shows the calculator. */
+        const val HANDOFF_MAX_MS = 5 * 60 * 1000L
     }
 }
