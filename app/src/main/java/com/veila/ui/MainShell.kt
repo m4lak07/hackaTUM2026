@@ -3,7 +3,14 @@ package com.veila.ui
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -69,11 +76,16 @@ private data class NavItem(
     val tab: ShellTab?, // null = the exit button
 )
 
-private val BarLineY = 1.dp
-private val CircleTop = 8.dp
-private val CircleSize = 54.dp
-private val Fillet = 10.dp
 private val StrokeWidth = 1.5.dp
+
+// Floating bottom bar: the selected icon sits in a bubble that pokes out of a dip in the bar.
+private val BarHeight = 64.dp
+private val BarCorner = 24.dp
+private val BubbleSize = 54.dp
+private val BubbleRise = 10.dp                       // how far the bubble pokes above the bar
+private val BubbleCenterY = BubbleSize / 2 - BubbleRise // from the bar's top edge
+private val DipHalfWidth = 58.dp
+private val DipDepth = BubbleCenterY + BubbleSize / 2 + 7.dp
 
 /**
  * Frame around every main screen: logo and settings on top, the section's screen in the
@@ -151,64 +163,58 @@ private fun ShellHeader(settingsSelected: Boolean, onSettings: () -> Unit) {
 @Composable
 private fun ShellNavBar(items: List<NavItem>, selectedIndex: Int?, onClick: (NavItem) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val pageColor = colors.surfaceContainerLow
-    // Remember the last real tab so the notch fades out in place when settings is open.
+    // Remember the last real tab so the bubble sinks back in place while settings is open.
     var lastIndex by remember { mutableIntStateOf(selectedIndex ?: 2) }
     if (selectedIndex != null) lastIndex = selectedIndex
     val slot by animateFloatAsState(
         lastIndex.toFloat(),
-        animationSpec = spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow),
-        label = "notchX",
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow),
+        label = "bubbleX",
     )
-    val notchAlpha by animateFloatAsState(if (selectedIndex != null) 1f else 0f, tween(220), label = "notchAlpha")
-    val lineColor by animateColorAsState(
-        if (items[lastIndex].tab == ShellTab.EMERGENCY) VeilaColors.Emergency else colors.primary, label = "lineColor",
+    val shown by animateFloatAsState(
+        if (selectedIndex != null) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
+        label = "bubbleShown",
     )
+    val bubbleColor by animateColorAsState(
+        if (items[lastIndex].tab == ShellTab.EMERGENCY) VeilaColors.Emergency else colors.primary,
+        label = "bubbleColor",
+    )
+    val barColor = colors.surface
 
-    BoxWithConstraints(
+    // The floating bar sits on the page colour, so the dip reads as a bite out of the bar.
+    Box(
         Modifier
             .fillMaxWidth()
-            .background(colors.surface)
-            .windowInsetsPadding(WindowInsets.navigationBars),
+            .background(colors.surfaceContainerLow)
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(start = 16.dp, end = 16.dp, top = BubbleRise + 6.dp, bottom = 12.dp),
     ) {
-        val slotWidth = maxWidth / items.size
-        Canvas(Modifier.matchParentSize()) {
-            val stroke = StrokeWidth.toPx()
-            val lineY = BarLineY.toPx()
-            val r = CircleSize.toPx() / 2
-            val f = Fillet.toPx()
-            val cy = CircleTop.toPx() + r
-            val cx = slotWidth.toPx() * (slot + 0.5f)
-            val left = cx - r - f
-            val right = cx + r + f
+        BoxWithConstraints(Modifier.fillMaxWidth().height(BarHeight)) {
+            val slotWidth = maxWidth / items.size
+            Canvas(Modifier.matchParentSize()) {
+                val cx = slotWidth.toPx() * (slot + 0.5f)
+                val w = DipHalfWidth.toPx()
+                val depth = DipDepth.toPx() * shown
+                val bar = Path().apply {
+                    addRoundRect(RoundRect(Rect(Offset.Zero, size), CornerRadius(BarCorner.toPx())))
+                }
+                // A smooth bowl: flat at the bar's edge, easing down to [depth] under the bubble.
+                val dip = Path().apply {
+                    moveTo(cx - w, -1f)
+                    cubicTo(cx - w * 0.62f, -1f, cx - w * 0.64f, depth, cx, depth)
+                    cubicTo(cx + w * 0.64f, depth, cx + w * 0.62f, -1f, cx + w, -1f)
+                    close()
+                }
+                drawPath(Path().apply { op(bar, dip, PathOperation.Difference) }, barColor)
 
-            // Straight line either side of the notch; under the notch while it fades.
-            drawLine(lineColor, Offset(0f, lineY), Offset(left, lineY), stroke)
-            drawLine(lineColor, Offset(right, lineY), Offset(size.width, lineY), stroke)
-            drawLine(lineColor.copy(alpha = 1f - notchAlpha), Offset(left, lineY), Offset(right, lineY), stroke)
-
-            // The U: fillet down from the line, down the left side, round the circle, back up.
-            fun Path.notch() {
-                arcTo(Rect(left - f, lineY, left + f, lineY + 2 * f), 270f, 90f, false)
-                lineTo(cx - r, cy)
-                arcTo(Rect(cx - r, cy - r, cx + r, cy + r), 180f, -180f, false)
-                lineTo(cx + r, lineY + f)
-                arcTo(Rect(right - f, lineY, right + f, lineY + 2 * f), 180f, 90f, false)
+                val r = BubbleSize.toPx() / 2 * shown
+                drawCircle(bubbleColor, r, Offset(cx, BubbleCenterY.toPx()))
             }
-            val u = Path().apply { moveTo(left, lineY); notch() }
-            val fill = Path().apply {
-                moveTo(left, 0f)
-                lineTo(left, lineY)
-                notch()
-                lineTo(right, 0f)
-                close()
-            }
-            drawPath(fill, pageColor.copy(alpha = notchAlpha))
-            drawPath(u, lineColor.copy(alpha = notchAlpha), style = Stroke(stroke))
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            items.forEachIndexed { i, item ->
-                NavButton(item, selected = i == selectedIndex, width = slotWidth, onClick = { onClick(item) })
+            Row(Modifier.fillMaxSize()) {
+                items.forEachIndexed { i, item ->
+                    NavButton(item, selected = i == selectedIndex, width = slotWidth, onClick = { onClick(item) })
+                }
             }
         }
     }
@@ -217,54 +223,36 @@ private fun ShellNavBar(items: List<NavItem>, selectedIndex: Int?, onClick: (Nav
 @Composable
 private fun NavButton(item: NavItem, selected: Boolean, width: Dp, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val isEmergency = item.tab == ShellTab.EMERGENCY
-    val isExit = item.tab == null
-    val accent = when {
-        isEmergency -> VeilaColors.Emergency
-        isExit -> colors.tertiary
-        else -> colors.primary
+    val idleTint = when (item.tab) {
+        ShellTab.EMERGENCY -> VeilaColors.Emergency
+        null -> colors.tertiary // exit to calculator
+        else -> colors.secondary
     }
-    // The emergency button is solid red so it is always easy to find; it hollows out when open.
-    val fill by animateColorAsState(
-        when {
-            selected -> Color.Transparent
-            isEmergency -> VeilaColors.Emergency
-            else -> Color.Transparent
-        },
-        label = "navFill",
+    val tint by animateColorAsState(if (selected) Color.White else idleTint, label = "navTint")
+    // The selected icon rises from the bar into the bubble.
+    val lift by animateDpAsState(
+        if (selected) BubbleCenterY - BarHeight / 2 else 0.dp,
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
+        label = "navLift",
     )
-    val tint by animateColorAsState(if (isEmergency && !selected) Color.White else accent, label = "navTint")
-    val borderAlpha by animateFloatAsState(if (selected) 0f else 1f, label = "navBorder")
-
-    Column(
-        Modifier.width(width).padding(top = CircleTop, bottom = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Box(
+        Modifier
+            .width(width)
+            .fillMaxHeight()
+            .selectable(
+                selected = selected,
+                role = if (item.tab == null) Role.Button else Role.Tab,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            Modifier
-                .size(CircleSize)
-                .clip(CircleShape)
-                .background(fill)
-                .border(StrokeWidth, accent.copy(alpha = borderAlpha), CircleShape)
-                .selectable(selected = selected, role = if (isExit) Role.Button else Role.Tab, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painterResource(item.icon),
-                contentDescription = item.label,
-                tint = tint,
-                modifier = Modifier.size(if (selected) 28.dp else 25.dp),
-            )
-        }
-        Text(
-            item.label,
-            color = if (selected) accent else colors.onSurfaceVariant,
-            fontSize = 11.sp,
-            lineHeight = 13.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp),
+        Icon(
+            painterResource(item.icon),
+            contentDescription = item.label,
+            tint = tint,
+            modifier = Modifier.offset(y = lift).size(if (selected) 26.dp else 24.dp),
         )
     }
 }
