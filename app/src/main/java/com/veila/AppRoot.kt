@@ -26,8 +26,6 @@ import com.veila.help.categoryTitle
 import com.veila.help.HelpMapScreen
 import com.veila.help.HelpViewModel
 import com.veila.help.RegisterInfoScreen
-import com.veila.home.VeilaLanding
-import com.veila.home.HomeTile
 import com.veila.journal.EntryType
 import com.veila.journal.EntryTypeScreen
 import com.veila.journal.AudioEntryScreen
@@ -58,16 +56,37 @@ import com.veila.region.RegionNumbers
 import com.veila.region.RegionPickerScreen
 import com.veila.region.RegionViewModel
 import com.veila.settings.SettingsScreen
+import com.veila.ui.MainShell
+import com.veila.ui.ShellTab
 import com.veila.ui.rememberIntentLauncher
 import kotlinx.coroutines.launch
 
 /**
- * Glue between state and screens: picks the screen for [AppViewModel.screen] and wires
- * ViewModel state and functions into it. Screens themselves hold no logic.
+ * Glue between state and screens. Main screens are framed by [MainShell] (logo, settings and
+ * the bottom bar); the calculator, first-run note and place picker stand alone.
  */
 @Composable
 fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
-    val home = { vm.go(Screen.HOME) }
+    val tab = vm.screen.shellTab(vm.contactReturn)
+    if (tab == null) {
+        AppScreens(vm, onQuickExit)
+    } else {
+        MainShell(
+            selected = tab,
+            onSelect = { vm.go(it.rootScreen()) },
+            onQuickExit = onQuickExit,
+        ) { AppScreens(vm, onQuickExit) }
+    }
+}
+
+/**
+ * Picks the screen for [AppViewModel.screen] and wires ViewModel state and functions into it.
+ * Screens themselves hold no logic.
+ */
+@Composable
+private fun AppScreens(vm: AppViewModel, onQuickExit: () -> Unit) {
+    // "Home" is the Evidence section, the middle of the bottom bar.
+    val home = { vm.go(Screen.JOURNAL) }
     val toLegalTab = { vm.go(Screen.LEGAL_TAB) }
     when (vm.screen) {
         Screen.FIRST_RUN -> FirstRunNote(onDone = vm::firstRunDone)
@@ -79,19 +98,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             onSwipeUp = if (vm.swipeEntryEnabled) vm::swipeEnter else null,
         )
 
-        Screen.HOME -> {
-            BackHandler(onBack = onQuickExit)
-            VeilaLanding(
-                tiles = listOf(
-                    HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
-                    HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },
-                    HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
-                    HomeTile(stringResource(R.string.legal_info)) { vm.go(Screen.LEGAL_TAB) },
-                    HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
-                ),
-                onQuickExit = onQuickExit,
-            )
-        }
+        // Older entry points still say HOME; it is the Evidence section now.
+        Screen.HOME -> LaunchedEffect(Unit) { vm.go(Screen.JOURNAL) }
 
         // The Law tab's own landing page: general info on top, personal advice from a real
         // lawyer on the bottom - see LegalTabScreen.
@@ -142,7 +150,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 },
                 onSaveMessage = em::saveMessage,
                 onResetMessage = em::resetMessage,
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -150,7 +158,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
-            BackHandler(onBack = home)
+            // The Evidence section is the start page: back from here leaves, like the old landing page.
+            BackHandler(onBack = onQuickExit)
             JournalScreen(
                 entries = journal.entries,
                 chainEntries = journal.visibleChainEntries(),
@@ -163,7 +172,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
                 onExport = { journal.startExport(); vm.go(Screen.JOURNAL_EXPORT) },
                 onDelete = { journal.deleteChainEntry(it) },
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -429,7 +438,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onDial = { launch(em.dial(it)) },
                 onSms = { em.messageContact(ContactChannel.SMS, launch) },
                 onEditContact = { em.startEdit(); vm.goContact(Screen.EMERGENCY) },
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -455,7 +464,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             HelpCategoriesScreen(
                 onCategory = { help.open(it); vm.go(Screen.HELP_CATEGORY) },
                 onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -588,3 +597,25 @@ private fun EntryType.captureScreen(): Screen = when (this) {
 
 private fun loadLegalInfo(context: android.content.Context, region: Region?): LegalInfo =
     region?.let { LegalInfoRepository(context).load(it) } ?: LegalInfo()
+
+/** Which shell section a screen belongs to; null for screens shown without the shell. */
+private fun Screen.shellTab(contactReturn: Screen): ShellTab? = when (this) {
+    Screen.FIRST_RUN, Screen.CALCULATOR, Screen.REGION_PICKER -> null
+    Screen.SETTINGS -> ShellTab.SETTINGS
+    Screen.LEGAL_TAB, Screen.LEGAL_INFO, Screen.LEGAL_ADVICE_UNAVAILABLE, Screen.LEGAL_ADVICE_INTRO,
+    Screen.LEGAL_ADVICE_SELECT, Screen.LEGAL_ADVICE_STATUS -> ShellTab.EXPERT
+    Screen.EMERGENCY -> ShellTab.EMERGENCY
+    Screen.CONTACT -> if (contactReturn == Screen.EMERGENCY) ShellTab.EMERGENCY else ShellTab.EVIDENCE
+    Screen.HELP, Screen.HELP_CATEGORY, Screen.HELP_MAP, Screen.REGISTER_INFO -> ShellTab.MAP
+    Screen.HOME, Screen.JOURNAL, Screen.ENTRY_TYPE, Screen.ENTRY_LEGAL_GATE, Screen.ENTRY_NOTE,
+    Screen.ENTRY_IMPORT, Screen.ENTRY_PHOTO, Screen.ENTRY_AUDIO, Screen.ENTRY_MEDICAL,
+    Screen.JOURNAL_SHARE, Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
+}
+
+private fun ShellTab.rootScreen(): Screen = when (this) {
+    ShellTab.EXPERT -> Screen.LEGAL_TAB
+    ShellTab.EMERGENCY -> Screen.EMERGENCY
+    ShellTab.EVIDENCE -> Screen.JOURNAL
+    ShellTab.MAP -> Screen.HELP
+    ShellTab.SETTINGS -> Screen.SETTINGS
+}

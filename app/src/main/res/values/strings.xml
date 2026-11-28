@@ -298,4 +298,11 @@
     <string name="legal_advice_sample_further_help">PLACEHOLDER: not generated. A real lawyer would point to further free help here.</string>
     <string name="legal_advice_sample_lawyer_name">[DEMO - no real lawyer assigned]</string>
     <string name="legal_advice_sample_bar_chamber">[DEMO - no bar chamber]</string>
+
+    <!-- Bottom bar of the main screen -->
+    <string name="nav_expert">Expert help</string>
+    <string name="nav_emergency">Emergency</string>
+    <string name="nav_evidence">Evidence</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_exit">Exit</string>
 </resources>

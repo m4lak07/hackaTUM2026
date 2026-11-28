@@ -56,7 +56,7 @@ fun JournalScreen(
     onShare: () -> Unit,
     onExport: () -> Unit,
     onDelete: (String) -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onQuickExit: () -> Unit,
 ) {
     val fmt = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }

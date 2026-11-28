@@ -67,7 +67,7 @@ private fun categorySubtitle(c: HelpCategory): String = stringResource(
 fun HelpCategoriesScreen(
     onCategory: (HelpCategory) -> Unit,
     onRegisterInfo: () -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onQuickExit: () -> Unit,
 ) {
     AppScaffold(stringResource(R.string.help), onQuickExit, onBack) { padding ->

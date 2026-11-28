@@ -78,7 +78,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Choosing a place is mandatory, right after the first-run note, before Home. */
     fun firstRunDone() {
         settings.firstRunNoteSeen = true
-        goRegionPicker(Screen.HOME)
+        goRegionPicker(Screen.JOURNAL)
     }
 
     /** Set when we opened the dialer, SMS, email or maps app, so leaving for it doesn't lock. */
@@ -130,7 +130,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun enter() {
         calculator.clear()
         display = calculator.display
-        go(Screen.HOME)
+        go(Screen.JOURNAL)
     }
 
     fun onNewPin(v: String) { pinForm = pinForm.copy(newPin = v, message = null) }

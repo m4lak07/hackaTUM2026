@@ -33,7 +33,7 @@ fun LegalInfoScreen(
     numbers: List<RegionNumber>,
     onOpenSource: (String) -> Unit,
     onCallNumber: (String) -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onQuickExit: () -> Unit,
 ) {
     AppScaffold(stringResource(R.string.legal_info), onQuickExit, onBack) { padding ->
