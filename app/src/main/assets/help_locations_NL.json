@@ -1,0 +1,3260 @@
+{
+ "source": "OpenStreetMap via Overpass API",
+ "attribution": "© OpenStreetMap contributors",
+ "licence": "ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+ "fetched": "2026-11-28",
+ "area": "Amsterdam (city)",
+ "verified": false,
+ "places": [
+  {
+   "id": "osm:node/11602097875",
+   "name": "Acibadem",
+   "type": "CLINIC",
+   "lat": 52.385687,
+   "lon": 4.841793,
+   "address": null,
+   "phone": "+31 20 238 8800;+31 20 486 6386",
+   "openingHours": "Mo-Sa 08:00-18:00"
+  },
+  {
+   "id": "osm:node/2848304062",
+   "name": "Aion Studio",
+   "type": "CLINIC",
+   "lat": 52.397492,
+   "lon": 4.941079,
+   "address": "Buikslotermeerplein 428, 1025WP Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9206273380",
+   "name": "Amsta Karaad",
+   "type": "CLINIC",
+   "lat": 52.359591,
+   "lon": 4.863244,
+   "address": "Overtoom 363A, 1054JN Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2817455646",
+   "name": "Amsterdam Cosmetic Clinic",
+   "type": "CLINIC",
+   "lat": 52.358193,
+   "lon": 4.889555,
+   "address": "Stadhouderskade 66-H, 1072AD Amsterdam",
+   "phone": "+31 20 2146250",
+   "openingHours": "\"By appointment\""
+  },
+  {
+   "id": "osm:node/9142386916",
+   "name": "Amsterdam Leukodystrophy Center",
+   "type": "CLINIC",
+   "lat": 52.292758,
+   "lon": 4.957833,
+   "address": "Meibergdreef 31, 1105AZ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2807116240",
+   "name": "Annatommie MC",
+   "type": "CLINIC",
+   "lat": 52.305343,
+   "lon": 4.867098,
+   "address": "Burgemeester Haspelslaan 131, 1181NC Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-We,Fr 07:00-18:00; Th 07:00-20:00"
+  },
+  {
+   "id": "osm:node/14405709917",
+   "name": "Arkin Jeugd & Gezin",
+   "type": "CLINIC",
+   "lat": 52.326875,
+   "lon": 4.949201,
+   "address": "Wisselwerking 46-48, 1112XR Diemen",
+   "phone": "+31 20 590 8710",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2816316686",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.356364,
+   "lon": 4.871476,
+   "address": "Willemsparkweg 142, 1071HR Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2819030127",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.328621,
+   "lon": 4.865916,
+   "address": "Nijenburg 152, 1081GG Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2862918011",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.307782,
+   "lon": 4.948742,
+   "address": "Hogehilweg 21, 1101CB Amsterdam",
+   "phone": null,
+   "openingHours": "Mo,Th 08:00-16:30"
+  },
+  {
+   "id": "osm:node/2862920125",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.30617,
+   "lon": 4.944436,
+   "address": "Hogehilweg 5, 1101CA Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2862979528",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.307849,
+   "lon": 4.937993,
+   "address": "Keienbergweg 8, 1101GB Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/13504971332",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.356458,
+   "lon": 4.997584,
+   "address": "Erich Salomonstraat 326, 1087GZ Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:30-16:30"
+  },
+  {
+   "id": "osm:node/13504972422",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.322171,
+   "lon": 4.973558,
+   "address": "Bijlmerdreef 1169-5, 1103TT Amsterdam",
+   "phone": null,
+   "openingHours": "Mo,Tu,Th,Fr 08:30-16:30"
+  },
+  {
+   "id": "osm:node/13504989237",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.307855,
+   "lon": 4.948677,
+   "address": "Hogehilweg 21, 1101CB Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-16:30"
+  },
+  {
+   "id": "osm:node/13504989238",
+   "name": "Bergman Clinics",
+   "type": "CLINIC",
+   "lat": 52.306571,
+   "lon": 4.946205,
+   "address": "Hogehilweg 5, 1101CA Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:30"
+  },
+  {
+   "id": "osm:node/2818009601",
+   "name": "Boerhaave Medisch Centrum",
+   "type": "CLINIC",
+   "lat": 52.344412,
+   "lon": 4.892923,
+   "address": "Dintelstraat 60, 1078VV Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 07:00-22:00"
+  },
+  {
+   "id": "osm:node/8847980537",
+   "name": "C-Enter Fysiotherapie en Crafta-therapie",
+   "type": "CLINIC",
+   "lat": 52.351999,
+   "lon": 4.971055,
+   "address": null,
+   "phone": "+31 20 697 3074",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/5056864649",
+   "name": "Cardiologie Centrum Amsterdam Zuid",
+   "type": "CLINIC",
+   "lat": 52.351611,
+   "lon": 4.896028,
+   "address": "Karel du Jardinstraat 61, 1073TB Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Th 08:00-21:00; Fr 08:00-18:00"
+  },
+  {
+   "id": "osm:node/2808328327",
+   "name": "Chinese Praktijk Beifang",
+   "type": "CLINIC",
+   "lat": 52.296726,
+   "lon": 4.854385,
+   "address": "Hueseplein 5, 1185HH Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11708258575",
+   "name": "City Clinics Amsterdam Oud-Zuid",
+   "type": "CLINIC",
+   "lat": 52.352402,
+   "lon": 4.859266,
+   "address": "Sophialaan 21, 1075BL Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2808304236",
+   "name": "De Beweegspecialist Sportartsen",
+   "type": "CLINIC",
+   "lat": 52.340133,
+   "lon": 4.809433,
+   "address": "Sloterweg 1043T, 1066CC Amsterdam",
+   "phone": "+31 20 210 1220",
+   "openingHours": "Mo,Sa 09:00-17:00; We 09:00-13:00"
+  },
+  {
+   "id": "osm:node/12232867134",
+   "name": "De Spraakwinkel",
+   "type": "CLINIC",
+   "lat": 52.318648,
+   "lon": 5.043615,
+   "address": "Fort Diemerdamplein 1, 1384MC Weesp",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11767262350",
+   "name": "Dierbalans",
+   "type": "CLINIC",
+   "lat": 52.397517,
+   "lon": 4.941144,
+   "address": "Buikslotermeerplein 426",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818737657",
+   "name": "Dr. Wikler klinieken",
+   "type": "CLINIC",
+   "lat": 52.324498,
+   "lon": 4.874604,
+   "address": "Van Boshuizenstraat 569, 1082AV Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1987278944",
+   "name": "Easy Cosmetics",
+   "type": "CLINIC",
+   "lat": 52.331906,
+   "lon": 4.872497,
+   "address": "Arent Janszoon Ernststraat 735, 1082LJ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2808260979",
+   "name": "EasySlim.nu",
+   "type": "CLINIC",
+   "lat": 52.292427,
+   "lon": 4.836886,
+   "address": "Pastoor J.W. Brouwerslaan 2A, 1187CD Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10572574825",
+   "name": "Eyescan",
+   "type": "CLINIC",
+   "lat": 52.29314,
+   "lon": 4.871254,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1939451911",
+   "name": "FYEO",
+   "type": "CLINIC",
+   "lat": 52.328443,
+   "lon": 4.86816,
+   "address": "Assumburg 150, 1081GC Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818825784",
+   "name": "FYEO",
+   "type": "CLINIC",
+   "lat": 52.334635,
+   "lon": 4.870349,
+   "address": "De Boelelaan 1065, 1082SB Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2799351228",
+   "name": "Fit & Soul aan de Amstel",
+   "type": "CLINIC",
+   "lat": 52.292715,
+   "lon": 4.890231,
+   "address": "Amsteldijk Zuid 67, 1184VD Amstelveen",
+   "phone": null,
+   "openingHours": "Mo,Th 08:30-22:00; Tu 08:30-20:00; We 08:30-21:30; Fr 08:30-17:30; Sa 09:30-11:30"
+  },
+  {
+   "id": "osm:node/2807133621",
+   "name": "Frans Kok en Bob Boot",
+   "type": "CLINIC",
+   "lat": 52.315392,
+   "lon": 4.862647,
+   "address": "Texelstraat 80, 1181ES Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2816953237",
+   "name": "FysioXL",
+   "type": "CLINIC",
+   "lat": 52.345002,
+   "lon": 4.859076,
+   "address": "Stadionweg 263-H, 1076NZ Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-We,Fr 08:00-19:00; Th 08:00-17:00"
+  },
+  {
+   "id": "osm:node/3249157363",
+   "name": "Fysiotherapie",
+   "type": "CLINIC",
+   "lat": 52.457179,
+   "lon": 4.798628,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818736384",
+   "name": "Fysiotherapie Hesterman",
+   "type": "CLINIC",
+   "lat": 52.32456,
+   "lon": 4.878696,
+   "address": "Van Boshuizenstraat 437, 1082AR Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2827409548",
+   "name": "Fysiotherapie J. van der Doef",
+   "type": "CLINIC",
+   "lat": 52.297889,
+   "lon": 4.914587,
+   "address": "Hendrick van Avercampweg 3, 1191EW Ouderkerk aan de Amstel",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3916745983",
+   "name": "Fysiotherapiepraktijk Schinkelkade",
+   "type": "CLINIC",
+   "lat": 52.353863,
+   "lon": 4.853952,
+   "address": "Eerste Schinkelstraat 26, 1075TZ Amsterdam",
+   "phone": "+31 20 664 2672",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4618686689",
+   "name": "GGD Amsterdam",
+   "type": "CLINIC",
+   "lat": 52.362466,
+   "lon": 4.908417,
+   "address": "Nieuwe Achtergracht 100, 1018WT Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Th 09:00-18:00; Fr 09:00-16:00"
+  },
+  {
+   "id": "osm:node/2742800562",
+   "name": "GGD SOA Polikliniek",
+   "type": "CLINIC",
+   "lat": 52.362287,
+   "lon": 4.907992,
+   "address": "Weesperplein 1, Amsterdam",
+   "phone": null,
+   "openingHours": "Mo,We,Fr 08:30-12:30,13:00-17:30; Tu,Th 08:30-12:30,13:00-17:30,18:00-22:00"
+  },
+  {
+   "id": "osm:node/8361464411",
+   "name": "Gentle Clinics",
+   "type": "CLINIC",
+   "lat": 52.338026,
+   "lon": 4.894046,
+   "address": "Hogelandplein 1B, 1079RZ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2776951366",
+   "name": "Gezondheidscentrum Aalsmeer Oost",
+   "type": "CLINIC",
+   "lat": 52.27428,
+   "lon": 4.795525,
+   "address": "Poldermeesterplein 18, 1432JZ Aalsmeer",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/280782983",
+   "name": "Gezondheidscentrum Buikslotermeerplein",
+   "type": "CLINIC",
+   "lat": 52.398805,
+   "lon": 4.939465,
+   "address": "Buikslotermeerplein 243",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8847980540",
+   "name": "Gezondheidscentrum Diemen Noord",
+   "type": "CLINIC",
+   "lat": 52.351929,
+   "lon": 4.970764,
+   "address": "Houtbosch 2, 1111ST Diemen",
+   "phone": "+31 20 600 0566",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2830220198",
+   "name": "Gezondheidscentrum Diemen-Zuid",
+   "type": "CLINIC",
+   "lat": 52.333161,
+   "lon": 4.955163,
+   "address": "Ouderkerkerlaan 34, 1112BE Diemen",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12915374624",
+   "name": "Gezondheidscentrum Nieuw-West",
+   "type": "CLINIC",
+   "lat": 52.368475,
+   "lon": 4.836534,
+   "address": null,
+   "phone": null,
+   "openingHours": "Th-Tu 08:00-17:00; We 08:00-19:00"
+  },
+  {
+   "id": "osm:node/6370145615",
+   "name": "Gezondheidscentrum Nieuwe Houthaven",
+   "type": "CLINIC",
+   "lat": 52.392911,
+   "lon": 4.87942,
+   "address": "Revaleiland 74, 1014ZG Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14140405728",
+   "name": "Gezondheidscentrum Vensepolder",
+   "type": "CLINIC",
+   "lat": 52.321853,
+   "lon": 4.946865,
+   "address": "Drostenburg 5A, 1102AM Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/11296101607",
+   "name": "Gezondheidscentrum Weespersluis",
+   "type": "CLINIC",
+   "lat": 52.31846,
+   "lon": 5.043511,
+   "address": "Fort Diemerdamplein 1, 1384MC Weesp",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10887543531",
+   "name": "Hair Science Clinic",
+   "type": "CLINIC",
+   "lat": 52.337191,
+   "lon": 4.870107,
+   "address": "Claude Debussylaan 263, 1082MC Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2808323065",
+   "name": "Hans Thijssen",
+   "type": "CLINIC",
+   "lat": 52.292704,
+   "lon": 4.845285,
+   "address": "Populierenlaan 339, 1185SN Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2848620118",
+   "name": "Healing People",
+   "type": "CLINIC",
+   "lat": 52.390422,
+   "lon": 4.924479,
+   "address": "Meeuwenlaan 327-H, 1022AL Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4563246648",
+   "name": "Healthy Performance Fysio",
+   "type": "CLINIC",
+   "lat": 52.339467,
+   "lon": 4.892945,
+   "address": "Europaboulevard 13, 1079PC Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2807233516",
+   "name": "IBC Amstelland",
+   "type": "CLINIC",
+   "lat": 52.317206,
+   "lon": 4.882146,
+   "address": "Veteranenlaan 1, 1183DL Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2840442127",
+   "name": "Inforsa",
+   "type": "CLINIC",
+   "lat": 52.337639,
+   "lon": 4.929651,
+   "address": "Duivendrechtsekade 55, 1096AH Amsterdam",
+   "phone": "+31 20 590 8100",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818739073",
+   "name": "Intercure",
+   "type": "CLINIC",
+   "lat": 52.324218,
+   "lon": 4.874299,
+   "address": "Walborg 9, 1082AM Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10810885107",
+   "name": "Ivy Clinics",
+   "type": "CLINIC",
+   "lat": 52.359189,
+   "lon": 4.898483,
+   "address": "Westeinde 4A, 1017ZN Amsterdam",
+   "phone": "+31 88 8007654",
+   "openingHours": "Mo-Fr 09:00-21:00; Sa 09:00-17:00"
+  },
+  {
+   "id": "osm:node/2781452848",
+   "name": "Japan Expat Clinic",
+   "type": "CLINIC",
+   "lat": 52.319747,
+   "lon": 4.857683,
+   "address": "Amsterdamseweg 528, 1181BX Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2809141123",
+   "name": "MDC Amstelland",
+   "type": "CLINIC",
+   "lat": 52.28895,
+   "lon": 4.870081,
+   "address": "Groenhof 113, 1186EX Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2847283614",
+   "name": "MOC 't Kabouterhuis (locatie noord)",
+   "type": "CLINIC",
+   "lat": 52.405625,
+   "lon": 4.917029,
+   "address": "Kopjachtplein 20, 1034JG Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-16:30"
+  },
+  {
+   "id": "osm:node/10915608693",
+   "name": "MOC 't Kabouterhuis (locatie zuid)",
+   "type": "CLINIC",
+   "lat": 52.341869,
+   "lon": 4.913484,
+   "address": "Amsteldijk 196, 1079LK Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13340631091",
+   "name": "Mansani Urology Expert Clinic",
+   "type": "CLINIC",
+   "lat": 52.281917,
+   "lon": 4.827304,
+   "address": "Asserring 184A, 1187KL Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818835733",
+   "name": "Medisch Centrum Gelderlandplein",
+   "type": "CLINIC",
+   "lat": 52.331937,
+   "lon": 4.875229,
+   "address": "Arent Janszoon Ernststraat 599, 1082LD Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9351376545",
+   "name": "Medisch Centrum Holland Park",
+   "type": "CLINIC",
+   "lat": 52.329805,
+   "lon": 4.960191,
+   "address": "Willem Dudokhof 93, 1112ZA Diemen",
+   "phone": "+31 20 240 8404",
+   "openingHours": "Mo-Fr 09:00-19:00; Sa,Su 10:00-14:00"
+  },
+  {
+   "id": "osm:node/5486355892",
+   "name": "Medisch Centrum Jan van Goyen",
+   "type": "CLINIC",
+   "lat": 52.352288,
+   "lon": 4.86957,
+   "address": "Jan van Goyenkade 1, 1075HN Amsterdam",
+   "phone": null,
+   "openingHours": "Mo 08:30-19:30; Tu-Fr 09:30-17:00"
+  },
+  {
+   "id": "osm:node/2781450364",
+   "name": "Medisch Centrum Randwijck",
+   "type": "CLINIC",
+   "lat": 52.320078,
+   "lon": 4.868382,
+   "address": "Hoeksewaard 147, 1181CD Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2846862667",
+   "name": "Medisch Centrum Tuindorp Oostzaan",
+   "type": "CLINIC",
+   "lat": 52.410709,
+   "lon": 4.892853,
+   "address": "Meteorensingel 33, 1033CB Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2737943314",
+   "name": "Medisch Centrum Wetering",
+   "type": "CLINIC",
+   "lat": 52.360739,
+   "lon": 4.89004,
+   "address": "Nieuwe Weteringstraat 11, 1017ZX Amsterdam",
+   "phone": "+31 20 8203465",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2819054471",
+   "name": "Medisch Centrum Zwaansvliet",
+   "type": "CLINIC",
+   "lat": 52.325592,
+   "lon": 4.865951,
+   "address": "Zwaansvliet 5, 1081AP Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818625999",
+   "name": "Medisch Punt",
+   "type": "CLINIC",
+   "lat": 52.331945,
+   "lon": 4.884993,
+   "address": "Arent Janszoon Ernststraat 181, 1083GV Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2830223133",
+   "name": "Medisch centrum de Kruidenhof",
+   "type": "CLINIC",
+   "lat": 52.334766,
+   "lon": 4.957842,
+   "address": "Kruidenhof 3, 1112NV Diemen",
+   "phone": "+31 20 765 3876",
+   "openingHours": "Mo-Fr 08:00-16:30; Sa 10:00-15:00"
+  },
+  {
+   "id": "osm:node/2862335604",
+   "name": "Mentrum",
+   "type": "CLINIC",
+   "lat": 52.296721,
+   "lon": 4.97707,
+   "address": "Ravenswaaipad 60A, 1106AV Amsterdam",
+   "phone": "+31 20 590 8010",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2781453231",
+   "name": "NOK Clinics",
+   "type": "CLINIC",
+   "lat": 52.32149,
+   "lon": 4.857757,
+   "address": "Amsterdamseweg 576, 1181BZ Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2781452840",
+   "name": "NewFysic",
+   "type": "CLINIC",
+   "lat": 52.319579,
+   "lon": 4.857647,
+   "address": "Amsterdamseweg 522, 1181BX Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2895367275",
+   "name": "OMC Zaandam",
+   "type": "CLINIC",
+   "lat": 52.442661,
+   "lon": 4.831143,
+   "address": "H Gerhardstraat 10, 1502CK Zaandam",
+   "phone": "+31 75 614 0662",
+   "openingHours": "Mo 07:15-17:00, Tu 07:15-20:00, We 07:15-17:00, Th 07:15-20:00, Fr 07:15-17:00, Sa 07:45-16:00"
+  },
+  {
+   "id": "osm:node/12232867139",
+   "name": "OREC",
+   "type": "CLINIC",
+   "lat": 52.318537,
+   "lon": 5.043554,
+   "address": "Fort Diemerdamplein 1, 1384MC Weesp",
+   "phone": "+31 35 538 54 60",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9846959039",
+   "name": "Onze Lieve Vrouwe Gasthuis IJburg",
+   "type": "CLINIC",
+   "lat": 52.35766,
+   "lon": 4.991247,
+   "address": "IJburglaan 727, 1087CH Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3234442204",
+   "name": "Opsis Oogziekenhuis",
+   "type": "CLINIC",
+   "lat": 52.30944,
+   "lon": 4.874012,
+   "address": "Westelijk Halfrond 105, 1183HR Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-Fr 07:45-17:15"
+  },
+  {
+   "id": "osm:node/2807239035",
+   "name": "Ortho Amstelveen",
+   "type": "CLINIC",
+   "lat": 52.311959,
+   "lon": 4.876304,
+   "address": "Straat van Messina 17, 1183HM Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12896488006",
+   "name": "Parodontologie Praktijk Amsterdam",
+   "type": "CLINIC",
+   "lat": 52.385338,
+   "lon": 4.874843,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12232705494",
+   "name": "Podotherapie Beld",
+   "type": "CLINIC",
+   "lat": 52.371562,
+   "lon": 4.906184,
+   "address": "Oudeschans 5A, 1011KP Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12232852229",
+   "name": "Podotherapie Beld",
+   "type": "CLINIC",
+   "lat": 52.308224,
+   "lon": 5.038605,
+   "address": "Achtergracht 2, 1381BN Weesp",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12232867135",
+   "name": "Podotherapie Beld",
+   "type": "CLINIC",
+   "lat": 52.318619,
+   "lon": 5.043599,
+   "address": "Fort Diemerdamplein 1, 1384MC Weesp",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12233059979",
+   "name": "Podotherapie Beld",
+   "type": "CLINIC",
+   "lat": 52.341488,
+   "lon": 4.855854,
+   "address": "IJsbaanpad 6, 1076CV Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8847980535",
+   "name": "Podotherapie Diemen-Noord",
+   "type": "CLINIC",
+   "lat": 52.352164,
+   "lon": 4.97085,
+   "address": null,
+   "phone": "+31 88 454 7700",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10565580959",
+   "name": "Polidirect Amsterdam West",
+   "type": "CLINIC",
+   "lat": 52.373654,
+   "lon": 4.834125,
+   "address": "Burgemeester Röellstraat 24-26, 1064BP Amsterdam",
+   "phone": "+31 88 888 4555",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2895370996",
+   "name": "Psycho Medisch Centrum Noord-Holland",
+   "type": "CLINIC",
+   "lat": 52.444821,
+   "lon": 4.822798,
+   "address": "De Werf 11, 1502GS Zaandam",
+   "phone": "+31 75 612 5865",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6331497997",
+   "name": "RB Bodycontour Clinic",
+   "type": "CLINIC",
+   "lat": 52.369193,
+   "lon": 4.948116,
+   "address": "Wijnsilostraat 110, 1019VM Amsterdam",
+   "phone": "+31 20 2903916",
+   "openingHours": "Mo-Sa 10:00-18:00; Th 10:00-21:00; Su off"
+  },
+  {
+   "id": "osm:node/2860110307",
+   "name": "Regionaal Medisch Centrum Weesp",
+   "type": "CLINIC",
+   "lat": 52.311867,
+   "lon": 5.046899,
+   "address": "Korte Muiderweg 2a, 1382LR Weesp",
+   "phone": "+31 88 753 1753",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2808325780",
+   "name": "Rutgers Therapie",
+   "type": "CLINIC",
+   "lat": 52.293487,
+   "lon": 4.860561,
+   "address": "Augustinuspark 4, 1185CN Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-Sa 09:00-18:00"
+  },
+  {
+   "id": "osm:node/2847773308",
+   "name": "SAG Banne Buiksloot",
+   "type": "CLINIC",
+   "lat": 52.41133,
+   "lon": 4.922968,
+   "address": "Parlevinker 7, 1034PX Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2842393931",
+   "name": "Sag Gezondheidscentrum Haveneiland",
+   "type": "CLINIC",
+   "lat": 52.357632,
+   "lon": 4.991316,
+   "address": "IJburglaan 727F, 1087CH Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2842539053",
+   "name": "Sag Gezondheidscentrum Pampuslaan",
+   "type": "CLINIC",
+   "lat": 52.351839,
+   "lon": 5.00803,
+   "address": "Pampuslaan 30, 1087LA Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/673001167",
+   "name": "Sinai Centrum",
+   "type": "CLINIC",
+   "lat": 52.292951,
+   "lon": 4.875968,
+   "address": "Laan van de Helende Meesters 2, 1186AM Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/7447108357",
+   "name": "SkinsClinique",
+   "type": "CLINIC",
+   "lat": 52.341855,
+   "lon": 4.963743,
+   "address": "Ouddiemerlaan 201, 1111GZ Diemen",
+   "phone": "+31 20 354 7485",
+   "openingHours": "Mo-Sa 10:00-19:00"
+  },
+  {
+   "id": "osm:node/9889806236",
+   "name": "Slotervaart Gezondheidscentrum",
+   "type": "CLINIC",
+   "lat": 52.348452,
+   "lon": 4.82465,
+   "address": "Louwesweg 6K, 1066EC Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818731428",
+   "name": "Solution Clinic",
+   "type": "CLINIC",
+   "lat": 52.324763,
+   "lon": 4.886318,
+   "address": "Van Boshuizenstraat 129, 1083AS Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3336936960",
+   "name": "Sport Medisch Centrum Amsterdam",
+   "type": "CLINIC",
+   "lat": 52.348262,
+   "lon": 4.865878,
+   "address": "Olympiaplein 74-A, 1076AG Amsterdam",
+   "phone": "+31 20 662 7244",
+   "openingHours": "Mo-Th 07:00-22:00, Fr 07:00-20:00, Sa-Su 09:00-17:00"
+  },
+  {
+   "id": "osm:node/10810885136",
+   "name": "StadsKliniek",
+   "type": "CLINIC",
+   "lat": 52.359169,
+   "lon": 4.898357,
+   "address": "Westeinde 4B, 1017ZN Amsterdam",
+   "phone": "+31 85 0657672",
+   "openingHours": "Mo-Fr 08:30-17:00; Sa 09:00-17:00"
+  },
+  {
+   "id": "osm:node/2807131885",
+   "name": "Stillness Osteopathie",
+   "type": "CLINIC",
+   "lat": 52.315278,
+   "lon": 4.862642,
+   "address": "Texelstraat 76, 1181ES Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2777031479",
+   "name": "TCO",
+   "type": "CLINIC",
+   "lat": 52.281057,
+   "lon": 4.789304,
+   "address": "Oosteinderweg 272, 1432BC Aalsmeer",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2745068708",
+   "name": "Travel Clinic - KLM Health Services",
+   "type": "CLINIC",
+   "lat": 52.278545,
+   "lon": 4.751886,
+   "address": "Boeingavenue 50, 1119PE Schiphol-Rijk",
+   "phone": "+31 20 649 4334",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8847980536",
+   "name": "Verloskundig Centrum Nova",
+   "type": "CLINIC",
+   "lat": 52.352087,
+   "lon": 4.970857,
+   "address": null,
+   "phone": "+31 20 495 2261",
+   "openingHours": "Mo-Fr 09:00-12:00; Tu off"
+  },
+  {
+   "id": "osm:node/2818738292",
+   "name": "Verwijspraktijk voor Tandheelkunde",
+   "type": "CLINIC",
+   "lat": 52.324477,
+   "lon": 4.869866,
+   "address": "Van Boshuizenstraat 697, 1082AZ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818887930",
+   "name": "Visus",
+   "type": "CLINIC",
+   "lat": 52.33688,
+   "lon": 4.870797,
+   "address": "Gustav Mahlerlaan 54, 1082ME Amsterdam",
+   "phone": "+31 10 2535256",
+   "openingHours": "Mo-Fr 09:00-17:30"
+  },
+  {
+   "id": "osm:node/13176495969",
+   "name": "Vrouwenkliniek Zuioost",
+   "type": "CLINIC",
+   "lat": 52.321137,
+   "lon": 4.968285,
+   "address": null,
+   "phone": "+31 20 416 27 88",
+   "openingHours": "Mo-Fr 08:30-12:30,13:30-16:30"
+  },
+  {
+   "id": "osm:node/4270080934",
+   "name": "Westwijk Fysio",
+   "type": "CLINIC",
+   "lat": 52.282269,
+   "lon": 4.826236,
+   "address": "Westwijkstraat 2A, 1187LR Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818738284",
+   "name": "Women's Healthcare Center",
+   "type": "CLINIC",
+   "lat": 52.324428,
+   "lon": 4.870879,
+   "address": "Van Boshuizenstraat 687, 1082AZ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9392824064",
+   "name": "Yuen Clinic",
+   "type": "CLINIC",
+   "lat": 52.316186,
+   "lon": 4.857305,
+   "address": "Amsterdamseweg 414, 1181BT Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12080407275",
+   "name": "atalmedial",
+   "type": "CLINIC",
+   "lat": 52.384498,
+   "lon": 4.8735,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2840296270",
+   "name": "bevolkingsonderzoek midden-west",
+   "type": "CLINIC",
+   "lat": 52.34377,
+   "lon": 4.916308,
+   "address": "Amstelboulevard 136, 1096HL Amsterdam",
+   "phone": "+31 88 266 9000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11499805658",
+   "name": "A.N.M. van Grunsven & F.X.W.M. Hofman",
+   "type": "DOCTOR",
+   "lat": 52.378748,
+   "lon": 4.887205,
+   "address": "Prinsengracht 83, 1015DN Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2783622001",
+   "name": "Artsen van morgen",
+   "type": "DOCTOR",
+   "lat": 52.319396,
+   "lon": 4.870833,
+   "address": "Prof. J.H. Bavincklaan 7, 1183AT Amstelveen",
+   "phone": "+31 85 060 4242",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12840406339",
+   "name": "Asterweg Medisch Centrum",
+   "type": "DOCTOR",
+   "lat": 52.389131,
+   "lon": 4.905103,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13130452016",
+   "name": "Aēstec",
+   "type": "DOCTOR",
+   "lat": 52.335872,
+   "lon": 4.869452,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2720814000",
+   "name": "Cosmetiek en Homeopathie",
+   "type": "DOCTOR",
+   "lat": 52.381366,
+   "lon": 4.883669,
+   "address": "Palmdwarsstraat 38, 1015HV Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10829604052",
+   "name": "DC Klinieken",
+   "type": "DOCTOR",
+   "lat": 52.365305,
+   "lon": 4.875591,
+   "address": "Bosboom Toussaintstraat 47, 1054AN Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2847160396",
+   "name": "De Beweegspecialist Sportartsen (Lokatie Noord)",
+   "type": "DOCTOR",
+   "lat": 52.389178,
+   "lon": 4.90514,
+   "address": "Asterweg 6, 1031HN Amsterdam",
+   "phone": "+31 20 210 1220",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12828614481",
+   "name": "De Gezichtskliniek",
+   "type": "DOCTOR",
+   "lat": 52.358733,
+   "lon": 4.85854,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3039437173",
+   "name": "De Lairesse",
+   "type": "DOCTOR",
+   "lat": 52.354825,
+   "lon": 4.875699,
+   "address": "De Lairessestraat 42, 1071PB Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2816903249",
+   "name": "DokterZuid",
+   "type": "DOCTOR",
+   "lat": 52.346736,
+   "lon": 4.877341,
+   "address": "Stadionweg 37-H, 1077RW Amsterdam",
+   "phone": null,
+   "openingHours": "Mo,Th 08:00-19:00; Tu-We,Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/1991425936",
+   "name": "Dr. J. van Keimpema & Mok",
+   "type": "DOCTOR",
+   "lat": 52.362082,
+   "lon": 4.798565,
+   "address": "Osdorper Ban 92, 1068MK Amsterdam",
+   "phone": "+31 20 619 1819",
+   "openingHours": "Mo-Fr 08:00-12:00,14:00-17:00"
+  },
+  {
+   "id": "osm:node/2626414942",
+   "name": "Expat Medical Centre",
+   "type": "DOCTOR",
+   "lat": 52.374672,
+   "lon": 4.879806,
+   "address": "Bloemgracht 112, 1015TN Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Tu 09:00-18:00; We 09:00-20:00; Th 09:00-18:00; Fr 09:00-19:00; Sa-Su closed"
+  },
+  {
+   "id": "osm:node/9913327507",
+   "name": "Fysius Amsterdam Oost",
+   "type": "DOCTOR",
+   "lat": 52.347676,
+   "lon": 4.940936,
+   "address": null,
+   "phone": "+31 20 218 2962",
+   "openingHours": "Mo-Th 07:00-21:00; Fr 07:00-17:00; Sa 08:00-13:30"
+  },
+  {
+   "id": "osm:node/9048375852",
+   "name": "GGZ inGeest, locatie De Nieuwe Valerius",
+   "type": "DOCTOR",
+   "lat": 52.333794,
+   "lon": 4.858646,
+   "address": "Amstelveenseweg 589, 1081JC Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4763328999",
+   "name": "GZC Amstelkwartier",
+   "type": "DOCTOR",
+   "lat": 52.340548,
+   "lon": 4.919587,
+   "address": "Amstelbeststraat 58, 1096GD Amsterdam",
+   "phone": "+31 20 3081238",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2421102916",
+   "name": "Gezondheidscentrum Borgerstraat",
+   "type": "DOCTOR",
+   "lat": 52.365261,
+   "lon": 4.866684,
+   "address": "Borgerstraat 86, 1053PW Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/342469369",
+   "name": "Gezondheidscentrum Helmersstraat",
+   "type": "DOCTOR",
+   "lat": 52.362473,
+   "lon": 4.870104,
+   "address": "Anna Spenglerstraat 101, 1054NJ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8555367600",
+   "name": "Gezondheidscentrum Klein Goioord",
+   "type": "DOCTOR",
+   "lat": 52.321049,
+   "lon": 4.970051,
+   "address": "Bijlmerdreef 1001A, 1103TW Amsterdam",
+   "phone": "+31 88 299 2030",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12814472344",
+   "name": "Gezondheidscentrum Oostpoort",
+   "type": "DOCTOR",
+   "lat": 52.357574,
+   "lon": 4.929297,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2862335936",
+   "name": "Gezondheidscentrum Reigersbos",
+   "type": "DOCTOR",
+   "lat": 52.293704,
+   "lon": 4.976879,
+   "address": "Schonerwoerdstraat 7, 1107GA Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2793708849",
+   "name": "Gezondheidscentrum Slotermeer",
+   "type": "DOCTOR",
+   "lat": 52.380041,
+   "lon": 4.828859,
+   "address": "Burgemeester De Vlugtlaan 111, 1063BJ Amsterdam",
+   "phone": null,
+   "openingHours": "Mo,We-Th 08:00-17:00; Tu,Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/746911701",
+   "name": "Gezondheidscentrum Vlaanderen",
+   "type": "DOCTOR",
+   "lat": 52.345326,
+   "lon": 4.812497,
+   "address": "Laan van Vlaanderen 466, 1066MT Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11092284063",
+   "name": "Gezondheidscentrum Waterlandplein",
+   "type": "DOCTOR",
+   "lat": 52.393498,
+   "lon": 4.954936,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2848301156",
+   "name": "Golden Cosmetic Clinic",
+   "type": "DOCTOR",
+   "lat": 52.39857,
+   "lon": 4.937574,
+   "address": "Buikslotermeerplein 178, 1025EZ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818247999",
+   "name": "Groepspraktijk Trompenburg",
+   "type": "DOCTOR",
+   "lat": 52.343867,
+   "lon": 4.906841,
+   "address": "Trompenburgstraat 115, 1079TV Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 07:45-17:00"
+  },
+  {
+   "id": "osm:node/2818958456",
+   "name": "Gynaecologisch Centrum Hippocrates",
+   "type": "DOCTOR",
+   "lat": 52.331904,
+   "lon": 4.866449,
+   "address": "Arent Janszoon Ernststraat 1013, 1081HL Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2874125612",
+   "name": "H.J.A. Mulder",
+   "type": "DOCTOR",
+   "lat": 52.43227,
+   "lon": 4.918713,
+   "address": "Fuutstraat 2A, 1121BN Landsmeer",
+   "phone": "+31 20 482 1523",
+   "openingHours": "Mo,Tu,Th,Fr 08:00-17:00, We 08:00-12:00"
+  },
+  {
+   "id": "osm:node/2848277769",
+   "name": "Hendriks en Tempelman",
+   "type": "DOCTOR",
+   "lat": 52.390763,
+   "lon": 4.957911,
+   "address": "Spanderswoudstraat 94, 1024LE Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13759077012",
+   "name": "Huidtherapie Zaanstad",
+   "type": "DOCTOR",
+   "lat": 52.451162,
+   "lon": 4.825649,
+   "address": "Heijermansstraat 143A, 1502DJ Zaandam",
+   "phone": "+31 6 22434223",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8736208908",
+   "name": "Huisarsten Bellamyplein",
+   "type": "DOCTOR",
+   "lat": 52.368392,
+   "lon": 4.867961,
+   "address": "Bellamyplein 2, 1053AS Amsterdam",
+   "phone": "+31 20 618 2131",
+   "openingHours": "Mo-Fr 08:00-12:00,13:30-17:00"
+  },
+  {
+   "id": "osm:node/8305369300",
+   "name": "Huisarts Amsteldorp",
+   "type": "DOCTOR",
+   "lat": 52.34432,
+   "lon": 4.922009,
+   "address": "Middelhoffstraat 4, 1097NK Amsterdam",
+   "phone": "+31 20 665 75 63",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/11220124163",
+   "name": "Huisarts Integraal",
+   "type": "DOCTOR",
+   "lat": 52.381301,
+   "lon": 4.884345,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4896134415",
+   "name": "Huisarts Kronenburg",
+   "type": "DOCTOR",
+   "lat": 52.320755,
+   "lon": 4.877486,
+   "address": "Uilenstede 512A, 1183DE Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13956868476",
+   "name": "Huisarts de Zomerlinde",
+   "type": "DOCTOR",
+   "lat": 52.364834,
+   "lon": 4.914646,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2833805459",
+   "name": "Huisarts van Muiden",
+   "type": "DOCTOR",
+   "lat": 52.330935,
+   "lon": 5.066999,
+   "address": "Burgemeester de Raadtsingel 15A, 1398BE Muiden",
+   "phone": "+31 294 270056",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2744764399",
+   "name": "Huisartsen Badhoevedorp",
+   "type": "DOCTOR",
+   "lat": 52.33695,
+   "lon": 4.781391,
+   "address": "Pa Verkuijllaan 3, 1171EA Badhoevedorp",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9654087419",
+   "name": "Huisartsen Badhoevedorp",
+   "type": "DOCTOR",
+   "lat": 52.339172,
+   "lon": 4.776257,
+   "address": "Zeemanlaan 20B, 1171BD Badhoevedorp",
+   "phone": "+31 20 4492855",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2830314860",
+   "name": "Huisartsen Diemen Centrum",
+   "type": "DOCTOR",
+   "lat": 52.340762,
+   "lon": 4.965151,
+   "address": "Prinses Beatrixlaan 7, 1111EX Diemen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10896025467",
+   "name": "Huisartsen MC Gelderlandplein",
+   "type": "DOCTOR",
+   "lat": 52.331853,
+   "lon": 4.875313,
+   "address": "Arent Janszoon Ernststraat 599, 1082LD Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1790050858",
+   "name": "Huisartsen Monnickendam",
+   "type": "DOCTOR",
+   "lat": 52.455135,
+   "lon": 5.037638,
+   "address": "Pierebaan 1A, 1141GV Monnickendam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2737945449",
+   "name": "Huisartsen NWK 13",
+   "type": "DOCTOR",
+   "lat": 52.358409,
+   "lon": 4.894481,
+   "address": "Nicolaas Witsenkade 13-H, 1017ZR Amsterdam",
+   "phone": "+31 20 623 6614",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3994256252",
+   "name": "Huisartsen Praktijk Diemen Holland Park",
+   "type": "DOCTOR",
+   "lat": 52.328862,
+   "lon": 4.957017,
+   "address": "Dalsteindreef 3035, 1112XC Diemen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10804565709",
+   "name": "Huisartsen Robbers & Zwiers",
+   "type": "DOCTOR",
+   "lat": 52.376556,
+   "lon": 4.891091,
+   "address": "Singel 108, 1015AD Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2817611894",
+   "name": "Huisartsen Sarphatipark",
+   "type": "DOCTOR",
+   "lat": 52.353632,
+   "lon": 4.894114,
+   "address": "Sarphatipark 28-H, 1072PB Amsterdam",
+   "phone": "+31 20 6629371",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/11989832895",
+   "name": "Huisartsen Scheldestraat",
+   "type": "DOCTOR",
+   "lat": 52.346706,
+   "lon": 4.891383,
+   "address": null,
+   "phone": "+31 20 646 2600;+31 20 442 1513",
+   "openingHours": "Mo-Fr 08:00-13:00,13:30-17:00; Sa-Su off"
+  },
+  {
+   "id": "osm:node/2816180259",
+   "name": "Huisartsen Valeriusplein",
+   "type": "DOCTOR",
+   "lat": 52.351712,
+   "lon": 4.863943,
+   "address": "Valeriusplein 40-H, 1075BJ Amsterdam",
+   "phone": "+31 20 662 1888",
+   "openingHours": "Mo-Fr 09:00-12:00,13:00-17:00"
+  },
+  {
+   "id": "osm:node/3793370605",
+   "name": "Huisartsen Vrolikstraat",
+   "type": "DOCTOR",
+   "lat": 52.355268,
+   "lon": 4.914135,
+   "address": "Vrolikstraat 191-E, 1091TW Amsterdam",
+   "phone": "+31 20 693 8577",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2847189567",
+   "name": "Huisartsen om de Hoek",
+   "type": "DOCTOR",
+   "lat": 52.388722,
+   "lon": 4.908471,
+   "address": "Bremstraat 5, 1031EK Amsterdam",
+   "phone": "+31 20 636 0630",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2816113035",
+   "name": "Huisartsen praktijk Oranje Nassaulaan",
+   "type": "DOCTOR",
+   "lat": 52.353963,
+   "lon": 4.860275,
+   "address": "Oranje Nassaulaan 51-H, 1075AK Amsterdam",
+   "phone": "+31 20 662 1616",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/3784671847",
+   "name": "Huisartsenpost Amstelland",
+   "type": "DOCTOR",
+   "lat": 52.293437,
+   "lon": 4.87495,
+   "address": "Laan van de Helende Meesters 8, 1186AM Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-Th 05:00-20:00; Fr 05:00-24:00; Sa-Su 00:00-24:00"
+  },
+  {
+   "id": "osm:node/9780223805",
+   "name": "Huisartsenpost Noord",
+   "type": "DOCTOR",
+   "lat": 52.405112,
+   "lon": 4.922098,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/7112401462",
+   "name": "Huisartsenpost Zaanstreek",
+   "type": "DOCTOR",
+   "lat": 52.452582,
+   "lon": 4.825375,
+   "address": "Koningin Julianaplein 58, 1502DV Zaandam",
+   "phone": "+31 75 653 3000",
+   "openingHours": "Mo-Su 17:00-08:00"
+  },
+  {
+   "id": "osm:node/2827411751",
+   "name": "Huisartsenprakijk Aemstelwijck",
+   "type": "DOCTOR",
+   "lat": 52.298037,
+   "lon": 4.908376,
+   "address": "Koningin Wilhelminalaan 48, 1191BV Ouderkerk aan de Amstel",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2874204436",
+   "name": "Huisartsenpraktijk Achter de Kerk",
+   "type": "DOCTOR",
+   "lat": 52.273183,
+   "lon": 4.974405,
+   "address": "Kerkgaarde 4, 1391MB Abcoude",
+   "phone": "+31 294 284 865",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14315988801",
+   "name": "Huisartsenpraktijk Amstelveen",
+   "type": "DOCTOR",
+   "lat": 52.284633,
+   "lon": 4.864281,
+   "address": "Marne 130b, 1186PJ Amstelveen",
+   "phone": "+31 20 6459559",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2783660450",
+   "name": "Huisartsenpraktijk Amstelveen Noord",
+   "type": "DOCTOR",
+   "lat": 52.308635,
+   "lon": 4.847999,
+   "address": "Molenweg 12A, 1182CL Amstelveen",
+   "phone": "+31 20 641 2148",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/9051985296",
+   "name": "Huisartsenpraktijk Antarus",
+   "type": "DOCTOR",
+   "lat": 52.410642,
+   "lon": 4.892769,
+   "address": "Meteorensingel 35, 1033CB Amsterdam",
+   "phone": "+31 20 631 5280",
+   "openingHours": "Mo-Fr 08:00-17:00; Sa-Su off"
+  },
+  {
+   "id": "osm:node/13516658325",
+   "name": "Huisartsenpraktijk Bankras",
+   "type": "DOCTOR",
+   "lat": 52.307369,
+   "lon": 4.87869,
+   "address": "Den Bloeyenden Wijngaerdt 3a, 1183JM Amstelveen",
+   "phone": "+31 20 641 25 50",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12749937698",
+   "name": "Huisartsenpraktijk Betondorp",
+   "type": "DOCTOR",
+   "lat": 52.34073,
+   "lon": 4.943587,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 09:00-17:00"
+  },
+  {
+   "id": "osm:node/2807127048",
+   "name": "Huisartsenpraktijk Bovenuit",
+   "type": "DOCTOR",
+   "lat": 52.308196,
+   "lon": 4.870227,
+   "address": "Van Heuven Goedhartlaan 406, 1181LK Amstelveen",
+   "phone": "+31 20 643 2820",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14321271037",
+   "name": "Huisartsenpraktijk Brandse",
+   "type": "DOCTOR",
+   "lat": 52.274319,
+   "lon": 4.831688,
+   "address": "Kamillelaan 1, 1187ER Amstelveen",
+   "phone": "+31 20 643 5229",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/4916972824",
+   "name": "Huisartsenpraktijk Buiksloterham",
+   "type": "DOCTOR",
+   "lat": 52.394801,
+   "lon": 4.899346,
+   "address": "Distelweg 437, 1031HD Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2366138074",
+   "name": "Huisartsenpraktijk Buitenhof",
+   "type": "DOCTOR",
+   "lat": 52.35745,
+   "lon": 4.914291,
+   "address": "Eerste Oosterparkstraat 279, 1091HA Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00,13:00-16:00"
+  },
+  {
+   "id": "osm:node/14321220887",
+   "name": "Huisartsenpraktijk De Cirkel",
+   "type": "DOCTOR",
+   "lat": 52.284578,
+   "lon": 4.864252,
+   "address": "Marne 130b, 1186PJ Amstelveen",
+   "phone": "+31 20 6451619",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/13589225079",
+   "name": "Huisartsenpraktijk De Krijgsman",
+   "type": "DOCTOR",
+   "lat": 52.331362,
+   "lon": 5.071187,
+   "address": "Ossenmarkt 6, 1398AP Muiden",
+   "phone": "+31 85 0793197",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2783660282",
+   "name": "Huisartsenpraktijk Elsrijk",
+   "type": "DOCTOR",
+   "lat": 52.308603,
+   "lon": 4.847991,
+   "address": "Molenweg 12, 1182CL Amstelveen",
+   "phone": "+31 20 6431146",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2817455408",
+   "name": "Huisartsenpraktijk FH60",
+   "type": "DOCTOR",
+   "lat": 52.356563,
+   "lon": 4.888546,
+   "address": "Frans Halsstraat 60-H, 1072BT Amsterdam",
+   "phone": "+31 20 6739091",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2809822131",
+   "name": "Huisartsenpraktijk Fijnhout",
+   "type": "DOCTOR",
+   "lat": 52.363223,
+   "lon": 4.861692,
+   "address": "Lootsstraat 35, 1053NV Amsterdam",
+   "phone": "+31 20 618 7687",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4349004986",
+   "name": "Huisartsenpraktijk Frakking & Tjin-A-Ton",
+   "type": "DOCTOR",
+   "lat": 52.284807,
+   "lon": 4.864092,
+   "address": "Marne 130B, 1186PJ Amstelveen",
+   "phone": "+31 20 645 3899",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2874204022",
+   "name": "Huisartsenpraktijk Gein & Angstel",
+   "type": "DOCTOR",
+   "lat": 52.272849,
+   "lon": 4.976166,
+   "address": "Kerkstraat 21, 1391HB Abcoude",
+   "phone": "+31 294 281 273",
+   "openingHours": "Mo-Fr 08:00-12:30, 13:30-17:00"
+  },
+  {
+   "id": "osm:node/9100062132",
+   "name": "Huisartsenpraktijk Gein & Angstel",
+   "type": "DOCTOR",
+   "lat": 52.246473,
+   "lon": 4.988994,
+   "address": "Kleiweg 1A, 1396HV Baambrugge",
+   "phone": "+31 294 293 518",
+   "openingHours": "Mo-Fr 08:00-12:30, 13:30-17:00"
+  },
+  {
+   "id": "osm:node/14360426393",
+   "name": "Huisartsenpraktijk Goekoop",
+   "type": "DOCTOR",
+   "lat": 52.274294,
+   "lon": 4.831668,
+   "address": "Kamillelaan 1G, 1187ER Amstelveen",
+   "phone": "+31 20 6470942",
+   "openingHours": "Mo-Tu,Th-Fr 08:00-17:00; We 08:00-12:00"
+  },
+  {
+   "id": "osm:node/2808335437",
+   "name": "Huisartsenpraktijk H.L. Kieviet",
+   "type": "DOCTOR",
+   "lat": 52.297006,
+   "lon": 4.851108,
+   "address": "Keizer Karelweg 94C, 1185HX Amstelveen",
+   "phone": "+31 20 6412640",
+   "openingHours": "Mo-Fr 08:00-13:00, 14:00-17:00"
+  },
+  {
+   "id": "osm:node/11510637871",
+   "name": "Huisartsenpraktijk Haarlemmerpoort",
+   "type": "DOCTOR",
+   "lat": 52.384853,
+   "lon": 4.874846,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11211150786",
+   "name": "Huisartsenpraktijk Herengracht",
+   "type": "DOCTOR",
+   "lat": 52.374458,
+   "lon": 4.887234,
+   "address": "Herengracht 160-162, 1016BN Amsterdam",
+   "phone": "+31 20 623 7996",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12750058251",
+   "name": "Huisartsenpraktijk Hogeweg",
+   "type": "DOCTOR",
+   "lat": 52.354909,
+   "lon": 4.933144,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9351376543",
+   "name": "Huisartsenpraktijk Holland Park",
+   "type": "DOCTOR",
+   "lat": 52.329792,
+   "lon": 4.96025,
+   "address": null,
+   "phone": "+31 20 244 3263",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/14321299868",
+   "name": "Huisartsenpraktijk Hoogland en Hemels",
+   "type": "DOCTOR",
+   "lat": 52.311394,
+   "lon": 4.871162,
+   "address": "Van Heuven Goedhartlaan 933, 1181LD Amstelveen",
+   "phone": "+31 20 641 4444",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/14140384659",
+   "name": "Huisartsenpraktijk Huisartsen Duivendrecht",
+   "type": "DOCTOR",
+   "lat": 52.332227,
+   "lon": 4.944181,
+   "address": "In de Pelmolen 1, 1115GL Duivendrecht",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5175994114",
+   "name": "Huisartsenpraktijk Javaeiland",
+   "type": "DOCTOR",
+   "lat": 52.376891,
+   "lon": 4.936377,
+   "address": "Azartplein 45-47, 1019PA Amsterdam",
+   "phone": "+31 20 419 0133",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/5509217509",
+   "name": "Huisartsenpraktijk Kadoelerbreek",
+   "type": "DOCTOR",
+   "lat": 52.409068,
+   "lon": 4.914553,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4896127263",
+   "name": "Huisartsenpraktijk Keizer Karelpark",
+   "type": "DOCTOR",
+   "lat": 52.294561,
+   "lon": 4.850036,
+   "address": "Lindepark 2E, 1185LD Amstelveen",
+   "phone": "+31 20 4538271",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12754527634",
+   "name": "Huisartsenpraktijk Linnaeus",
+   "type": "DOCTOR",
+   "lat": 52.362375,
+   "lon": 4.924259,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2874255986",
+   "name": "Huisartsenpraktijk Lioen",
+   "type": "DOCTOR",
+   "lat": 52.429402,
+   "lon": 4.912378,
+   "address": "Burgemeester Postweg 5B, 1121JA Landsmeer",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2737863919",
+   "name": "Huisartsenpraktijk M.F. Huijgen",
+   "type": "DOCTOR",
+   "lat": 52.361514,
+   "lon": 4.897049,
+   "address": "Prinsengracht 762A-HA, 1017LD Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-20:00"
+  },
+  {
+   "id": "osm:node/2809329347",
+   "name": "Huisartsenpraktijk Melkweg",
+   "type": "DOCTOR",
+   "lat": 52.280468,
+   "lon": 4.855468,
+   "address": "Melkweg 2, 1188LB Amstelveen",
+   "phone": "+31 20 6475204",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/13336111435",
+   "name": "Huisartsenpraktijk Meteorensingel",
+   "type": "DOCTOR",
+   "lat": 52.410676,
+   "lon": 4.892811,
+   "address": "Meteorensingel 31;33, 1033CB Amsterdam",
+   "phone": "+31 20 631 0067",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11022943939",
+   "name": "Huisartsenpraktijk Molentocht",
+   "type": "DOCTOR",
+   "lat": 52.489709,
+   "lon": 4.965963,
+   "address": "Persijnlaan 95, 1447EG Purmerend",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2864998540",
+   "name": "Huisartsenpraktijk Nederhorst",
+   "type": "DOCTOR",
+   "lat": 52.265461,
+   "lon": 5.044978,
+   "address": "Voorstraat 34, 1394CT Nederhorst den Berg",
+   "phone": "+31 294 251203",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2874125611",
+   "name": "Huisartsenpraktijk Onkenhout en Zwanenburg",
+   "type": "DOCTOR",
+   "lat": 52.427831,
+   "lon": 4.913976,
+   "address": "Doctor Martin Luther Kingstraat 2B, 1121CP Landsmeer",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2725662894",
+   "name": "Huisartsenpraktijk Oudezijde",
+   "type": "DOCTOR",
+   "lat": 52.372125,
+   "lon": 4.898268,
+   "address": "Koestraat 5A, 1012BW Amsterdam",
+   "phone": "+3120 6227471",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/6109460330",
+   "name": "Huisartsenpraktijk R. Berghuis",
+   "type": "DOCTOR",
+   "lat": 52.429317,
+   "lon": 4.912116,
+   "address": "Marktplein 8, 1121GL Landsmeer",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2736379206",
+   "name": "Huisartsenpraktijk Reguliersgracht",
+   "type": "DOCTOR",
+   "lat": 52.362138,
+   "lon": 4.895765,
+   "address": "Reguliersgracht 78C, 1017LV Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9218894403",
+   "name": "Huisartsenpraktijk S. Derks",
+   "type": "DOCTOR",
+   "lat": 52.311427,
+   "lon": 4.871148,
+   "address": "Van Heuven Goedhartlaan 933, 1181LD Amstelveen",
+   "phone": "+31 20 643 2030",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2814628410",
+   "name": "Huisartsenpraktijk Schinkelkade",
+   "type": "DOCTOR",
+   "lat": 52.353816,
+   "lon": 4.853678,
+   "address": "Schinkelkade 18, 1075VG Amsterdam",
+   "phone": "+31 20 6730821",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2827638731",
+   "name": "Huisartsenpraktijk Swart en Pennings",
+   "type": "DOCTOR",
+   "lat": 52.360357,
+   "lon": 4.935994,
+   "address": "Palembangstraat 52, 1094TK Amsterdam",
+   "phone": "+31 20 665 5455",
+   "openingHours": "Mo-Fr 08:00-16:00"
+  },
+  {
+   "id": "osm:node/12426532808",
+   "name": "Huisartsenpraktijk Tuindorp Nieuwendam",
+   "type": "DOCTOR",
+   "lat": 52.391874,
+   "lon": 4.946159,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2871548317",
+   "name": "Huisartsenpraktijk Vechtrijk",
+   "type": "DOCTOR",
+   "lat": 52.273844,
+   "lon": 5.026348,
+   "address": "Jhr. Huydecoperstraat 1a, 1393NV Nigtevecht",
+   "phone": "+31 294 20 00 20",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12232867140",
+   "name": "Huisartsenpraktijk Vechtrijk",
+   "type": "DOCTOR",
+   "lat": 52.318513,
+   "lon": 5.043541,
+   "address": "Fort Diemerdamplein 1, 1384MC Weesp",
+   "phone": "+31 294 20 00 20",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/14321299866",
+   "name": "Huisartsenpraktijk Verbauwen",
+   "type": "DOCTOR",
+   "lat": 52.311329,
+   "lon": 4.871191,
+   "address": "Van Heuven Goedhartlaan 933, 1181LD Amstelveen",
+   "phone": "+31 20 6433667",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2839353646",
+   "name": "Huisartsenpraktijk Watergraafsmeer",
+   "type": "DOCTOR",
+   "lat": 52.34075,
+   "lon": 4.94341,
+   "address": "Brink 2, 1097TW Amsterdam",
+   "phone": "+31 20 6653166",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14360426395",
+   "name": "Huisartsenpraktijk Weehuizen",
+   "type": "DOCTOR",
+   "lat": 52.274264,
+   "lon": 4.831644,
+   "address": "Kamillelaan 1G, 1187ER Amstelveen",
+   "phone": "+31 20 6452525",
+   "openingHours": "Mo-We,Fr 08:00-17:00; Th 08:00-12:00"
+  },
+  {
+   "id": "osm:node/2860104354",
+   "name": "Huisartsenpraktijk Weespersluis",
+   "type": "DOCTOR",
+   "lat": 52.313337,
+   "lon": 5.045778,
+   "address": "Lijsbet Eelantsplein 1, 1382MA Weesp",
+   "phone": "+31 294 307 000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12232867141",
+   "name": "Huisartsenpraktijk Weespersluis",
+   "type": "DOCTOR",
+   "lat": 52.318485,
+   "lon": 5.043525,
+   "address": "Fort Diemerdamplein 1, 1384MC Weesp",
+   "phone": "+31 294 307 000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11211110962",
+   "name": "Huisartsenpraktijk Westertoren",
+   "type": "DOCTOR",
+   "lat": 52.374775,
+   "lon": 4.884967,
+   "address": "Keizersgracht 198, 1016DW Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2895376260",
+   "name": "Huisartsenpraktijk Zaandam Oost",
+   "type": "DOCTOR",
+   "lat": 52.45107,
+   "lon": 4.825694,
+   "address": "Heijermansstraat 143A, 1502DJ Zaandam",
+   "phone": "+31 75 616 8686",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12716368082",
+   "name": "Huisartsenpraktijk Zeeburg",
+   "type": "DOCTOR",
+   "lat": 52.361364,
+   "lon": 4.939266,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00,13:00-15:00"
+  },
+  {
+   "id": "osm:node/4844305629",
+   "name": "Huisartsenpraktijk Zeeburgereiland",
+   "type": "DOCTOR",
+   "lat": 52.375835,
+   "lon": 4.96473,
+   "address": "John Blankensteinstraat 1A, 1095MB Amsterdam",
+   "phone": "+31 20 233 4231",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12640451782",
+   "name": "Huisartsenpraktijk de Roos",
+   "type": "DOCTOR",
+   "lat": 52.440002,
+   "lon": 4.815685,
+   "address": "Irene Vorrinkplein 40H, 1506WR Zaandam",
+   "phone": "+31 75 6702824",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2737966617",
+   "name": "Huisartsenpraktijk de Wetering",
+   "type": "DOCTOR",
+   "lat": 52.361077,
+   "lon": 4.889009,
+   "address": "Derde Weteringdwarsstraat 6, 1017TC Amsterdam",
+   "phone": "+31 20 344 6393",
+   "openingHours": "08:00+"
+  },
+  {
+   "id": "osm:node/2429947273",
+   "name": "Huisartsenpraktijk van Lennep & Meiland",
+   "type": "DOCTOR",
+   "lat": 52.362226,
+   "lon": 4.872533,
+   "address": "Overtoom 174, 1054HR Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/5649945331",
+   "name": "Huisartsenpraktijk van Loenen",
+   "type": "DOCTOR",
+   "lat": 52.451279,
+   "lon": 4.811798,
+   "address": "Dr. C.W.H. van Raaltenpark 3, 1506LW Zaandam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14360426394",
+   "name": "Huisartsenpraktijk van Zuylen",
+   "type": "DOCTOR",
+   "lat": 52.274234,
+   "lon": 4.83162,
+   "address": "Kamillelaan 1, 1187ER Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14321299867",
+   "name": "Huisartsenpraktijk van der Kuyl & Shachar-Palgi",
+   "type": "DOCTOR",
+   "lat": 52.311363,
+   "lon": 4.871176,
+   "address": "Van Heuven Goedhartlaan 933, 1181LD Amstelveen",
+   "phone": "+31 20 641 2704",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12713887716",
+   "name": "Huisartsenzorg",
+   "type": "DOCTOR",
+   "lat": 52.361474,
+   "lon": 4.936128,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/5654459233",
+   "name": "Huisartspraktijk Bos",
+   "type": "DOCTOR",
+   "lat": 52.298998,
+   "lon": 5.043528,
+   "address": "Mr.C.Kooimancentrum 15b, 1383ED Weesp",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2808261528",
+   "name": "Huisartspraktijk Bovenkerk Westwijk",
+   "type": "DOCTOR",
+   "lat": 52.293384,
+   "lon": 4.834161,
+   "address": "Noorddammerlaan 113B, 1187AC Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00 , 12:30-17:00"
+  },
+  {
+   "id": "osm:node/2743539966",
+   "name": "Huisartspraktijk van Urk",
+   "type": "DOCTOR",
+   "lat": 52.368977,
+   "lon": 4.914633,
+   "address": "Laagte Kadijk 146, 1018ZD Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2816902184",
+   "name": "Iki Clinic",
+   "type": "DOCTOR",
+   "lat": 52.345386,
+   "lon": 4.876916,
+   "address": "Beethovenstraat 107A, 1077HX Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2737945575",
+   "name": "Inter-Being Psychologists",
+   "type": "DOCTOR",
+   "lat": 52.359178,
+   "lon": 4.897031,
+   "address": "Weteringschans 130-1, 1017XV Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12041502538",
+   "name": "Kappeyne van de Coppello",
+   "type": "DOCTOR",
+   "lat": 52.376319,
+   "lon": 4.87414,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9036232573",
+   "name": "Kinderartsen praktijk",
+   "type": "DOCTOR",
+   "lat": 52.322206,
+   "lon": 4.973501,
+   "address": "Bijlmerdreef 1169, 1103TT Amsterdam",
+   "phone": "+31 20 303 0660",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9819780777",
+   "name": "Kliniek Oud Zuid",
+   "type": "DOCTOR",
+   "lat": 52.355986,
+   "lon": 4.877588,
+   "address": null,
+   "phone": "+31 20 675 3933",
+   "openingHours": "Mo-Fr 09:00-17:00"
+  },
+  {
+   "id": "osm:node/2862573083",
+   "name": "Kraaiennest Medisch centrum",
+   "type": "DOCTOR",
+   "lat": 52.31707,
+   "lon": 4.979475,
+   "address": "Kraaiennest 69, 1104CE Amsterdam",
+   "phone": "+31 20 750 7253; +31 20 726 7222",
+   "openingHours": "Mo-Fr 08:00-12:30,13:30-17:00"
+  },
+  {
+   "id": "osm:node/2720885547",
+   "name": "Lindendokters",
+   "type": "DOCTOR",
+   "lat": 52.379612,
+   "lon": 4.882759,
+   "address": "Tweede Lindendwarsstraat 5-H, 1015LH Amsterdam",
+   "phone": "+31 20 625 4294",
+   "openingHours": "Mo-Fr 08:30-16:30"
+  },
+  {
+   "id": "osm:node/1948206396",
+   "name": "Lingzhi",
+   "type": "DOCTOR",
+   "lat": 52.350876,
+   "lon": 4.795275,
+   "address": "Pieter Calandlaan 1127, 1069SE Amsterdam",
+   "phone": "+31 20 785 7698",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8243112196",
+   "name": "MC Zorg en Hoop",
+   "type": "DOCTOR",
+   "lat": 52.316858,
+   "lon": 4.978276,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2819030123",
+   "name": "MRI Centrum Amsterdam",
+   "type": "DOCTOR",
+   "lat": 52.328361,
+   "lon": 4.865806,
+   "address": "Nijenburg 150, 1081GG Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12041361328",
+   "name": "Matijn Roest",
+   "type": "DOCTOR",
+   "lat": 52.376319,
+   "lon": 4.87414,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11119245543",
+   "name": "Mauritskliniek",
+   "type": "DOCTOR",
+   "lat": 52.355783,
+   "lon": 4.821982,
+   "address": "Pieter Calandlaan 101, 1065KK Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11004273757",
+   "name": "MediHealthGroup",
+   "type": "DOCTOR",
+   "lat": 52.33472,
+   "lon": 4.957971,
+   "address": "Kruidenhof 3, 1112NV Diemen",
+   "phone": "+31 15 203 5120",
+   "openingHours": "Mo-Fr 09:00-17:30"
+  },
+  {
+   "id": "osm:node/11119245544",
+   "name": "Medisch Centrum Amsterdam West",
+   "type": "DOCTOR",
+   "lat": 52.355777,
+   "lon": 4.822112,
+   "address": "Pieter Calandlaan 101, 1065KK Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12775787156",
+   "name": "Medisch Centrum De Kolk",
+   "type": "DOCTOR",
+   "lat": 52.435362,
+   "lon": 4.878416,
+   "address": "Zuideinde 80, 1511GH Oostzaan",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8368040105",
+   "name": "Medisch Centrum De Overkant",
+   "type": "DOCTOR",
+   "lat": 52.315546,
+   "lon": 4.967932,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00,14:00-17:00"
+  },
+  {
+   "id": "osm:node/9403500726",
+   "name": "Medisch Centrum De Vaart",
+   "type": "DOCTOR",
+   "lat": 52.439914,
+   "lon": 4.815469,
+   "address": "Irene Vorrinkplein 40F, 1506WR Zaandam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8377035064",
+   "name": "Medisch Centrum Koornhorst",
+   "type": "DOCTOR",
+   "lat": 52.318744,
+   "lon": 4.986197,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1260595065",
+   "name": "Medisch Centrum Oost",
+   "type": "DOCTOR",
+   "lat": 52.358983,
+   "lon": 4.924509,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2788044946",
+   "name": "Medisch Centrum Oude Houthaven",
+   "type": "DOCTOR",
+   "lat": 52.390122,
+   "lon": 4.88833,
+   "address": "Van Diemenstraat 356, 1013CR Amsterdam",
+   "phone": "+31 20 623 7417",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2842384530",
+   "name": "Medisch Kwartier IJburg",
+   "type": "DOCTOR",
+   "lat": 52.356463,
+   "lon": 4.997433,
+   "address": "Erich Salomonstraat 326, 1087GZ Amsterdam",
+   "phone": "+31 20 760 8959",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/12865329664",
+   "name": "Mentrum",
+   "type": "DOCTOR",
+   "lat": 52.403781,
+   "lon": 4.923433,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2795480809",
+   "name": "Oosteinde Walborg Kliniek",
+   "type": "DOCTOR",
+   "lat": 52.355136,
+   "lon": 4.811733,
+   "address": "Pieter Calandlaan 106, 1068NP Amsterdam",
+   "phone": "+31 20 626 0269",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2818625940",
+   "name": "Oran Aesthetics",
+   "type": "DOCTOR",
+   "lat": 52.331946,
+   "lon": 4.886475,
+   "address": "Arent Janszoon Ernststraat 173, 1083GT Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2892795026",
+   "name": "Praktijk Nieuwendam",
+   "type": "DOCTOR",
+   "lat": 52.447056,
+   "lon": 4.806216,
+   "address": "Nieuwendamstraat 2B, 1507JE Zaandam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12716361242",
+   "name": "Praktijk S. H. Jiawan",
+   "type": "DOCTOR",
+   "lat": 52.360919,
+   "lon": 4.933889,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-11:00, Mo,Tu,Th,Fr 13:00-15:00"
+  },
+  {
+   "id": "osm:node/12012689880",
+   "name": "SAG",
+   "type": "DOCTOR",
+   "lat": 52.379937,
+   "lon": 4.871412,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/7323437570",
+   "name": "SAG Gezondheidscentrum Sportheldenbuurt",
+   "type": "DOCTOR",
+   "lat": 52.371612,
+   "lon": 4.967942,
+   "address": "Eef Kamerbeekstraat 503, 1095MP Amsterdam",
+   "phone": "+31 20 667 6690",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2842844016",
+   "name": "SAG gezondheidscentrum Steigereiland",
+   "type": "DOCTOR",
+   "lat": 52.362125,
+   "lon": 4.981375,
+   "address": "Cornelis Zillesenlaan 2, 1086ZK Amsterdam",
+   "phone": "+31 20 495 2256",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9351376544",
+   "name": "SMC HollandPark",
+   "type": "DOCTOR",
+   "lat": 52.329824,
+   "lon": 4.960228,
+   "address": null,
+   "phone": "+31 20 244 3263",
+   "openingHours": "Mo-Fr 07:00-22:00; Sa 09:00-17:00"
+  },
+  {
+   "id": "osm:node/12015007855",
+   "name": "Samkliniek",
+   "type": "DOCTOR",
+   "lat": 52.379933,
+   "lon": 4.872247,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5855515451",
+   "name": "Sanitas",
+   "type": "DOCTOR",
+   "lat": 52.377944,
+   "lon": 4.841924,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11092284061",
+   "name": "Skin Serenity Clinic",
+   "type": "DOCTOR",
+   "lat": 52.392936,
+   "lon": 4.955799,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4843126225",
+   "name": "Spinoza",
+   "type": "DOCTOR",
+   "lat": 52.374208,
+   "lon": 4.87928,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12713834692",
+   "name": "Sumatra Huisartsenpraktijk",
+   "type": "DOCTOR",
+   "lat": 52.361799,
+   "lon": 4.936011,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13899209201",
+   "name": "Taytelbaum Psychologen Amsterdam",
+   "type": "DOCTOR",
+   "lat": 52.335313,
+   "lon": 4.885764,
+   "address": "De Boelelaan 32, 1083HJ Amsterdam",
+   "phone": "+31 20 244 4872",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2795238073",
+   "name": "Terra",
+   "type": "DOCTOR",
+   "lat": 52.369319,
+   "lon": 4.836875,
+   "address": "Jan Tooropstraat 627, 1061AE Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9910480889",
+   "name": "Therapeutisch Collectief Watergraafsmeer",
+   "type": "DOCTOR",
+   "lat": 52.347522,
+   "lon": 4.9411,
+   "address": null,
+   "phone": "+31 20 694 0446",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13435798938",
+   "name": "U-clinic",
+   "type": "DOCTOR",
+   "lat": 52.385362,
+   "lon": 4.878501,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4580313502",
+   "name": "Ubbens & Statius Muller, huisartsen",
+   "type": "DOCTOR",
+   "lat": 52.352991,
+   "lon": 4.900128,
+   "address": "Kuipersstraat 151A, 1073ER Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2860108549",
+   "name": "Verhaar",
+   "type": "DOCTOR",
+   "lat": 52.304504,
+   "lon": 5.039108,
+   "address": "C.J.van Houtenlaan 1c, 1381CN Weesp",
+   "phone": "+31 294 458 654",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13905305211",
+   "name": "Westerdokters",
+   "type": "DOCTOR",
+   "lat": 52.385931,
+   "lon": 4.891878,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2889470947",
+   "name": "Westzijderveld Maatschap Huisartsen",
+   "type": "DOCTOR",
+   "lat": 52.457221,
+   "lon": 4.798626,
+   "address": "Molenwerf 15, 1541WR Koog aan de Zaan",
+   "phone": "+31 75 6354511",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2848301908",
+   "name": "Windhausen huisarts",
+   "type": "DOCTOR",
+   "lat": 52.398717,
+   "lon": 4.939436,
+   "address": "Buikslotermeerplein 243, 1025XC Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10840076185",
+   "name": "Zwiers",
+   "type": "DOCTOR",
+   "lat": 52.382282,
+   "lon": 4.887113,
+   "address": "Binnen Oranjestraat 12, 1013JA Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2860108573",
+   "name": "dr. B. Schuurman, Huisarts",
+   "type": "DOCTOR",
+   "lat": 52.304658,
+   "lon": 5.039087,
+   "address": "C.J.van Houtenlaan 1k, 1381CN Weesp",
+   "phone": "+31 294 745067",
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:way/25723907",
+   "name": "Amsterdam UMC",
+   "type": "HOSPITAL",
+   "lat": 52.334535,
+   "lon": 4.859926,
+   "address": "De Boelelaan 1117, 1081HV Amsterdam",
+   "phone": "+31 20 4444444",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/11575103",
+   "name": "Amsterdam UMC locatie AMC",
+   "type": "HOSPITAL",
+   "lat": 52.2925,
+   "lon": 4.956917,
+   "address": "Meibergdreef 9, 1105AZ Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/25711528",
+   "name": "Antoni van Leeuwenhoek",
+   "type": "HOSPITAL",
+   "lat": 52.35029,
+   "lon": 4.825757,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/37379077",
+   "name": "BovenIJ Ziekenhuis",
+   "type": "HOSPITAL",
+   "lat": 52.404648,
+   "lon": 4.921916,
+   "address": "Statenjachtstraat 1, 1034CS Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2722209230",
+   "name": "OLVG Spuistraat",
+   "type": "HOSPITAL",
+   "lat": 52.370995,
+   "lon": 4.889386,
+   "address": "Spuistraat 239A, 1012VP Amsterdam",
+   "phone": "+31 20 599 4100",
+   "openingHours": "Mo-Fr 07:00-19:00"
+  },
+  {
+   "id": "osm:way/750745530",
+   "name": "OLVG West",
+   "type": "HOSPITAL",
+   "lat": 52.371011,
+   "lon": 4.839731,
+   "address": "Jan Tooropstraat 164, 1061AE Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/26989989",
+   "name": "OLVG, locatie Oost",
+   "type": "HOSPITAL",
+   "lat": 52.358151,
+   "lon": 4.915322,
+   "address": null,
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:way/57863245",
+   "name": "Reade (JBI)",
+   "type": "HOSPITAL",
+   "lat": 52.370631,
+   "lon": 4.84449,
+   "address": "Dr. Jan van Breemenstraat 2, 1056AB Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2895408123",
+   "name": "Zaans Medisch Centrum",
+   "type": "HOSPITAL",
+   "lat": 52.453302,
+   "lon": 4.825689,
+   "address": "Koningin Julianaplein 58, 1502DV Zaandam",
+   "phone": "+31 75 650 2911",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/673001166",
+   "name": "Ziekenhuis Amstelland",
+   "type": "HOSPITAL",
+   "lat": 52.293994,
+   "lon": 4.874003,
+   "address": "Laan van de Helende Meesters 8, 1186AM Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4801468514",
+   "name": "Duizendblad",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.274365,
+   "lon": 4.831568,
+   "address": "Kamillelaan 1, 1187ER Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2166556166",
+   "name": "GGD Amsterdam",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.362525,
+   "lon": 4.909003,
+   "address": "Nieuwe Achtergracht 100, 1018WT Amsterdam",
+   "phone": "+31 20 555 5911",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2892792652",
+   "name": "GGD Zaanstreek-Waterland",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.439956,
+   "lon": 4.810104,
+   "address": "Vurehout 2, 1507EC Zaandam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2809135948",
+   "name": "Gezondheidscentrum Marne",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.284749,
+   "lon": 4.863989,
+   "address": "Marne 130, 1186PJ Amstelveen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/282072516",
+   "name": "Gezondheidscentrum Weesp",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.304582,
+   "lon": 5.038932,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1503406895",
+   "name": "Gezondheidscentrum Zaandam Oost",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.451112,
+   "lon": 4.82567,
+   "address": "Heijermansstraat 143A, 1502DJ Zaandam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2767115296",
+   "name": "Gezondheidscentrum Zwarteweg",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.262525,
+   "lon": 4.774288,
+   "address": "Zwarteweg 123, 1431VL Aalsmeer",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8910022790",
+   "name": "Medisch Centrum Zonnestein",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.311347,
+   "lon": 4.870857,
+   "address": "Van Heuven Goedhartlaan 933, 1181LD Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-17:00"
+  },
+  {
+   "id": "osm:node/2744575839",
+   "name": "Medisch Centrum Zwanenburg",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.375168,
+   "lon": 4.747225,
+   "address": "Iepenlaan 131, 1161TC Zwanenburg",
+   "phone": "+31 20 448 9600",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2429936929",
+   "name": "Verloskundig Echocentrum Ite Boerema",
+   "type": "MEDICAL_CENTRE",
+   "lat": 52.362598,
+   "lon": 4.869758,
+   "address": "Ite Boeremastraat 1, 1054PP Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11117002807",
+   "name": "Hoofdbureau van Politie",
+   "type": "POLICE",
+   "lat": 52.368387,
+   "lon": 4.878012,
+   "address": "Elandsgracht 117, 1016TT Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/101766796",
+   "name": "Koningin Máximakazerne",
+   "type": "POLICE",
+   "lat": 52.323112,
+   "lon": 4.759815,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/548664209",
+   "name": "Koninklijke Marechaussee",
+   "type": "POLICE",
+   "lat": 52.305354,
+   "lon": 4.752435,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/548665407",
+   "name": "Koninklijke Marechaussee",
+   "type": "POLICE",
+   "lat": 52.309671,
+   "lon": 4.763086,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/460542867",
+   "name": "Koninklijke Marechaussee",
+   "type": "POLICE",
+   "lat": 52.33166,
+   "lon": 4.780128,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1502558878",
+   "name": "Koninklijke Marechaussee",
+   "type": "POLICE",
+   "lat": 52.398202,
+   "lon": 4.835267,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12871546998",
+   "name": "Koninklijke Marechaussee Brigade Noord-Holland",
+   "type": "POLICE",
+   "lat": 52.308301,
+   "lon": 4.759212,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1039100689",
+   "name": "Luchtvaartpolitie",
+   "type": "POLICE",
+   "lat": 52.313978,
+   "lon": 4.807708,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2808423606",
+   "name": "Politie Amsterdam",
+   "type": "POLICE",
+   "lat": 52.346354,
+   "lon": 4.828143,
+   "address": "Johan Huizingalaan 757, 1066VH Amsterdam",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12177192623",
+   "name": "Politiebureau Aalsmeer - Uithoorn",
+   "type": "POLICE",
+   "lat": 52.247568,
+   "lon": 4.80343,
+   "address": "Koningin Máximalaan 44, 1424RV De Kwakel",
+   "phone": null,
+   "openingHours": "Mo,Tu,Th,Fr 09:00-18:00; We 09:00-21:00"
+  },
+  {
+   "id": "osm:node/2830312183",
+   "name": "Politiebureau Amstelland-Oost",
+   "type": "POLICE",
+   "lat": 52.341238,
+   "lon": 4.965589,
+   "address": "D.J. den Hartoglaan 5, 1111RC Diemen",
+   "phone": null,
+   "openingHours": "Tu-Sa 09:00-16:00"
+  },
+  {
+   "id": "osm:node/292538276",
+   "name": "Politiebureau Amstelveen",
+   "type": "POLICE",
+   "lat": 52.3025,
+   "lon": 4.86361,
+   "address": "Gerard Doulaan 2, 1181WS Amstelveen",
+   "phone": null,
+   "openingHours": "Mo-Su 07:30-22:00"
+  },
+  {
+   "id": "osm:node/1941488438",
+   "name": "Politiebureau Boven-IJ",
+   "type": "POLICE",
+   "lat": 52.395027,
+   "lon": 4.927825,
+   "address": "Rode Kruisstraat 79, 1025KM Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 07:00-22:30"
+  },
+  {
+   "id": "osm:node/1941488433",
+   "name": "Politiebureau Flierbosdreef",
+   "type": "POLICE",
+   "lat": 52.314699,
+   "lon": 4.957649,
+   "address": "Flierbosdreef 15, 1102BV Amsterdam",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/1941488434",
+   "name": "Politiebureau Houtmankade",
+   "type": "POLICE",
+   "lat": 52.389087,
+   "lon": 4.884186,
+   "address": "Houtmankade 34, 1013MX Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/252147577",
+   "name": "Politiebureau IJ-tunnel",
+   "type": "POLICE",
+   "lat": 52.370002,
+   "lon": 4.909157,
+   "address": "IJ-tunnel 2, 1011TA Amsterdam",
+   "phone": null,
+   "openingHours": "\"op afspraak\""
+  },
+  {
+   "id": "osm:node/103116500",
+   "name": "Politiebureau Lijnbaansgracht",
+   "type": "POLICE",
+   "lat": 52.365172,
+   "lon": 4.8814,
+   "address": "Lijnbaansgracht 219, 1017PH Amsterdam",
+   "phone": null,
+   "openingHours": "\"op afspraak\""
+  },
+  {
+   "id": "osm:node/506260014",
+   "name": "Politiebureau Meer en Vaart",
+   "type": "POLICE",
+   "lat": 52.3626,
+   "lon": 4.805104,
+   "address": "Meer en Vaart 284, 1068LE Amsterdam",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/2721772264",
+   "name": "Politiebureau Nieuwezijds Voorburgwal",
+   "type": "POLICE",
+   "lat": 52.37645,
+   "lon": 4.894373,
+   "address": "Nieuwezijds Voorburgwal 35, 1012RD Amsterdam",
+   "phone": null,
+   "openingHours": "Su-Th 08:00-23:00; Fr-Sa 08:00-02:30"
+  },
+  {
+   "id": "osm:node/1941435771",
+   "name": "Politiebureau Oost Watergraafsmeer",
+   "type": "POLICE",
+   "lat": 52.357473,
+   "lon": 4.927295,
+   "address": "Linnaeusstraat 111, 1093EN Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/8980903821",
+   "name": "Politiebureau Oost Zeeburg",
+   "type": "POLICE",
+   "lat": 52.368978,
+   "lon": 4.97141,
+   "address": "Atje Keulen-Deelstrastraat 2, 1095NA Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/2795227031",
+   "name": "Politiebureau Postjesweg",
+   "type": "POLICE",
+   "lat": 52.363748,
+   "lon": 4.838695,
+   "address": "Postjesweg 179B, 1062JN Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/552549675",
+   "name": "Politiebureau Van Leijenberghlaan",
+   "type": "POLICE",
+   "lat": 52.330968,
+   "lon": 4.879802,
+   "address": "Van Leijenberghlaan 15, 1082GC Amsterdam",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/11116997895",
+   "name": "Politiebureau Weesp",
+   "type": "POLICE",
+   "lat": 52.302662,
+   "lon": 5.044969,
+   "address": "Aetsveldselaan 65, 1381CZ Weesp",
+   "phone": null,
+   "openingHours": "Tu,Th 09:00-17:00"
+  },
+  {
+   "id": "osm:node/1941488431",
+   "name": "Politiebureau West Overtoomsesluis",
+   "type": "POLICE",
+   "lat": 52.376744,
+   "lon": 4.846363,
+   "address": "Hoofdweg 785, 1055SC Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/6347447055",
+   "name": "Politiebureau Zaandam-Centrum",
+   "type": "POLICE",
+   "lat": 52.438317,
+   "lon": 4.824335,
+   "address": "Nicolaasstraat 5, 1506BB Zaandam",
+   "phone": null,
+   "openingHours": "\"op afspraak\""
+  },
+  {
+   "id": "osm:way/459797934",
+   "name": "Politiebureau Zaandijk",
+   "type": "POLICE",
+   "lat": 52.468791,
+   "lon": 4.795575,
+   "address": "Guishof 1, 1544TA Zaandijk",
+   "phone": null,
+   "openingHours": "Mo-Su 09:00-22:00"
+  },
+  {
+   "id": "osm:node/1941488437",
+   "name": "Politiebureau Zuid-De Pijp",
+   "type": "POLICE",
+   "lat": 52.339985,
+   "lon": 4.902222,
+   "address": "President Kennedylaan 11, 1079MB Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/2862330114",
+   "name": "Politiebureau Zuidoost Gaasperdam",
+   "type": "POLICE",
+   "lat": 52.29733,
+   "lon": 4.974074,
+   "address": "Remmerdenplein 102, 1106AK Amsterdam",
+   "phone": null,
+   "openingHours": "Mo-Su 08:00-18:00"
+  },
+  {
+   "id": "osm:node/11116613643",
+   "name": "Politiepost Halfweg/Zwanenburg",
+   "type": "POLICE",
+   "lat": 52.385578,
+   "lon": 4.742633,
+   "address": "Haarlemmerstraatweg 51, 1165MJ Halfweg",
+   "phone": null,
+   "openingHours": "\"op afspraak\""
+  },
+  {
+   "id": "osm:node/1941488442",
+   "name": "Politiepost IJburg",
+   "type": "POLICE",
+   "lat": 52.352782,
+   "lon": 5.000363,
+   "address": "IJburglaan 1397, 1087KH Amsterdam",
+   "phone": null,
+   "openingHours": null
+  }
+ ]
+}

@@ -167,6 +167,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8626857749",
+   "name": "Groll & Rampp",
+   "type": "CLINIC",
+   "lat": 48.05143,
+   "lon": 11.607142,
+   "address": "Eschenstraße 40, 82024 Taufkirchen",
+   "phone": "+49 89 44999140",
+   "openingHours": "Mo 08:00-18:00; Tu-Fr 08:30-18:00; Sa,Su off"
+  },
+  {
    "id": "osm:node/11020553590",
    "name": "HNO-Gemeinschaftspraxis",
    "type": "CLINIC",
@@ -257,6 +267,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/12872018501",
+   "name": "KfH-Nierenzentrum",
+   "type": "CLINIC",
+   "lat": 48.250811,
+   "lon": 11.55814,
+   "address": "Freisinger Straße 1b, 85764 Oberschleißheim",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:way/13791784",
    "name": "KfH-Nierenzentrum",
    "type": "CLINIC",
@@ -265,6 +285,16 @@
    "address": "Seybothstraße 75, 81545 München",
    "phone": "+49 89 64246 0",
    "openingHours": "Mo-Th 09:00-11:00,13:30-14:30; Fr 09:00-11:00"
+  },
+  {
+   "id": "osm:way/99706384",
+   "name": "KfH-Nierenzentrum",
+   "type": "CLINIC",
+   "lat": 48.08581,
+   "lon": 11.451944,
+   "address": "Gautinger Straße 51, 82061 Neuried",
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/60126376",
@@ -427,6 +457,26 @@
    "openingHours": "Mo-Th 08:00-18:00; Fr 08:00-13:00; Sa,Su,PH off"
   },
   {
+   "id": "osm:node/312763899",
+   "name": "Medizinisches Versorgungszentrum (MVZ) Ottobrunn",
+   "type": "CLINIC",
+   "lat": 48.054168,
+   "lon": 11.669309,
+   "address": "Rosenheimer Landstraße 129a, 85521 Hohenbrunn",
+   "phone": "+49 89 6087520",
+   "openingHours": "Mo-Th 08:00-12:00,13:00-16:30; Fr 08:00-11:00"
+  },
+  {
+   "id": "osm:way/146827503",
+   "name": "Medizinisches Versorgungszentrum St. Cosmas",
+   "type": "CLINIC",
+   "lat": 48.078257,
+   "lon": 11.662333,
+   "address": null,
+   "phone": "+49 89 68 09 84 0",
+   "openingHours": "Mo,Tu 08:00-18:00; We 08:00-17:00; Th 08:00-18:00; Fr 08:00-17:00; Sa 09:00-12:00"
+  },
+  {
    "id": "osm:node/2877866788",
    "name": "Medizinisches Versorgungszentrum im Kloster",
    "type": "CLINIC",
@@ -587,6 +637,16 @@
    "openingHours": "\"Termine nur nach Vereinbarung.\""
   },
   {
+   "id": "osm:node/4143128989",
+   "name": "Praxisklinik für Kinderchirurgie Dr. med. Maximilian Göppl",
+   "type": "CLINIC",
+   "lat": 48.046686,
+   "lon": 11.530434,
+   "address": "Lena-Christ-Straße 1, 82031",
+   "phone": "+49 89 6417841",
+   "openingHours": "Mo-Tu,Th 09:00-17:00; We,Fr 09:00-15:00"
+  },
+  {
    "id": "osm:way/48410941",
    "name": "Psychiatrische Klinik",
    "type": "CLINIC",
@@ -615,6 +675,16 @@
    "address": "Lindwurmstraße 83, 80337 München",
    "phone": "+49 89 9542883 0",
    "openingHours": "Mo-Th 09:00-13:00, 14:00-17:00; Fr 09:00-13:00, 14:00-16:00"
+  },
+  {
+   "id": "osm:node/1843083554",
+   "name": "RZM Radiologisches Zentrum Gräfelfing",
+   "type": "CLINIC",
+   "lat": 48.118433,
+   "lon": 11.423074,
+   "address": "Waldstraße 3a, 82166 Gräfelfing",
+   "phone": "+49 89 8960000",
+   "openingHours": "Mo-Fr 08:00-12:00, 13:00-17:00"
   },
   {
    "id": "osm:node/11403965199",
@@ -707,6 +777,16 @@
    "openingHours": "Mo-Th 08:00-16:00, Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/7829050109",
+   "name": "WolfartKlinik Chirurgisches Zentrum",
+   "type": "CLINIC",
+   "lat": 48.11864,
+   "lon": 11.424417,
+   "address": null,
+   "phone": "+49 89 8587-400",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/9959285988",
    "name": "ZEP – Zentrum für Ernährungsmedizin und Prävention",
    "type": "CLINIC",
@@ -724,6 +804,16 @@
    "lon": 11.557676,
    "address": "Goethestraße 70, 80336 München",
    "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3220226673",
+   "name": "Zentrale Verwaltung",
+   "type": "CLINIC",
+   "lat": 48.117078,
+   "lon": 11.743675,
+   "address": "Vockestraße 72, 85540 Haar",
+   "phone": "+49 89 45 62 0",
    "openingHours": null
   },
   {
@@ -947,6 +1037,16 @@
    "openingHours": "Mo,We,Th 13:00-16:00; Tu,Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/1332789989",
+   "name": "Allgemeinarzt Praxis Katja Armborst",
+   "type": "DOCTOR",
+   "lat": 48.224885,
+   "lon": 11.672964,
+   "address": "Bahnhofstraße 18, 85737 Ismaning",
+   "phone": "+49 89 969452",
+   "openingHours": "Mo 12:00-18:00; Tu,Th 08:00-13:00, 15:00-18:00; We,Fr 08:00-13:00"
+  },
+  {
    "id": "osm:node/5834830361",
    "name": "Allgemeinarztpraxis Dr. med. Elfriede Goldhofer",
    "type": "DOCTOR",
@@ -975,6 +1075,16 @@
    "address": "Angerlohstraße 1, 80997 München",
    "phone": "+49 89 812 8394",
    "openingHours": "Mo-Tu 08:00-12:00,15:00-18:00, We 08:00-12:00,14:00-17:00, Th 08:00-13:00, Fr 08:00-12:00,14:00-16:00"
+  },
+  {
+   "id": "osm:way/345714353",
+   "name": "Allgemeinmedizinisches Zentrum Dr. Rinecker und Kollegen",
+   "type": "DOCTOR",
+   "lat": 48.146192,
+   "lon": 11.726843,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo 08:00-11:00,16:00-18:30; Tu,Th 08:00-11:00,16:00-19:00; We,Fr 08:00-11:00,16:00-18:00; \"on appointment\""
   },
   {
    "id": "osm:node/1838191081",
@@ -1087,6 +1197,16 @@
    "openingHours": "Mo-Fr 08:30-12:30, Mo,We 14:00-17:00"
   },
   {
+   "id": "osm:node/4947624422",
+   "name": "Annette Behrens",
+   "type": "DOCTOR",
+   "lat": 48.058393,
+   "lon": 11.52104,
+   "address": null,
+   "phone": null,
+   "openingHours": "\"Termine nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/9891610080",
    "name": "Annette Fulda",
    "type": "DOCTOR",
@@ -1157,6 +1277,16 @@
    "openingHours": "Mo,Th 08:00-12:00,16:00-18:00; We 08:00-12:00; Fr 08:00-13:00; Tu 08:00-12:00,14:00-17:00"
   },
   {
+   "id": "osm:node/4567629061",
+   "name": "Arztpraxis Seidl-Villa",
+   "type": "DOCTOR",
+   "lat": 48.117408,
+   "lon": 11.420053,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/4526791574",
    "name": "Augen-OP-Zentrum",
    "type": "DOCTOR",
@@ -1175,6 +1305,26 @@
    "address": "Leopoldstraße 78, 80802 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/8273396135",
+   "name": "Augenarzt Dr. med. S. Riethmayer",
+   "type": "DOCTOR",
+   "lat": 48.060021,
+   "lon": 11.66705,
+   "address": "Ottostraße 7, 85521 Ottobrunn",
+   "phone": "+49 89 60 97 899",
+   "openingHours": "Mo-Fr 08:00-12:30, Mo,Th 14:00-17:00, Tu 14:00-16:00; PH off; 2026 Nov 03-04 08:00-12:30; 2026 Nov 05-06 off; 2026 Dec 24-26 off; 2026 Dec 31 off; 2027 Jan 04 off; 2027 Jan 06 off"
+  },
+  {
+   "id": "osm:node/8969003032",
+   "name": "Augenarzt Gerlach",
+   "type": "DOCTOR",
+   "lat": 48.063143,
+   "lon": 11.672147,
+   "address": "Johann-Sebastian-Bach-Straße 40, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 14:00-18:00"
   },
   {
    "id": "osm:node/12244245497",
@@ -1207,6 +1357,26 @@
    "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 14:00-18:00"
   },
   {
+   "id": "osm:node/6482771594",
+   "name": "Augenarztpraxis Dr. med. Cornelia Hamm-Bentler",
+   "type": "DOCTOR",
+   "lat": 48.250887,
+   "lon": 11.651227,
+   "address": "Rathausplatz 2, 85748 Garching bei München",
+   "phone": "+49 89 3201660",
+   "openingHours": "Mo 09:00-12:00,13:00-17:00; Tu 09:00-12:00,14:00-18:00; We 09:00-12:00,14:00-19:00; Th 09:00-12:00,14:00-17:00; Fr 09:00-13:00"
+  },
+  {
+   "id": "osm:node/8311096551",
+   "name": "Augenarztpraxis Ismaning",
+   "type": "DOCTOR",
+   "lat": 48.225544,
+   "lon": 11.672181,
+   "address": "Schloßgartenweg 2, 85737 Ismaning",
+   "phone": "+49 89 967 363",
+   "openingHours": "Mo-Fr 08:30-12:30, Mo,We 14:00-17:00"
+  },
+  {
    "id": "osm:node/1381986931",
    "name": "Augenarztpraxis Leopoldstraße",
    "type": "DOCTOR",
@@ -1225,6 +1395,16 @@
    "address": "Kaiserstraße 26, 80801 München",
    "phone": "+49 89 81801944",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/3265715098",
+   "name": "Augenarztpraxis Pankow",
+   "type": "DOCTOR",
+   "lat": 48.01949,
+   "lon": 11.58498,
+   "address": "Bahnhofstraße 45, 82041 Oberhaching",
+   "phone": "+49 89 613 4401",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,15:00-18:00; Fr 08:00-12:00"
   },
   {
    "id": "osm:node/4053760930",
@@ -1277,6 +1457,26 @@
    "openingHours": "Mo-Fr 08:30-13:00,14:30-18:00; PH off"
   },
   {
+   "id": "osm:node/3167119167",
+   "name": "Augenzentrum München Ost",
+   "type": "DOCTOR",
+   "lat": 48.110534,
+   "lon": 11.729163,
+   "address": "Bahnhofstraße 2a, 85540 Haar",
+   "phone": "+49 89 18935333",
+   "openingHours": "Mo-Th 08:00-17:30; Fr 08:00-16:00"
+  },
+  {
+   "id": "osm:node/3226901989",
+   "name": "Augenzentrum München Ost, Ambulantes OP-Zentrum",
+   "type": "DOCTOR",
+   "lat": 48.111471,
+   "lon": 11.727313,
+   "address": "Ladehofstraße 12",
+   "phone": "+49 89 18935333",
+   "openingHours": "Mo-Th 08:00-17:30; Fr 08:00-16:00"
+  },
+  {
    "id": "osm:node/5294439770",
    "name": "Augenzentrum München Süd",
    "type": "DOCTOR",
@@ -1325,6 +1525,16 @@
    "address": "Kaflerstraße 8, 81241",
    "phone": "+49 89 82969101",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/8822039787",
+   "name": "Augenärzte Unterhaching",
+   "type": "DOCTOR",
+   "lat": 48.065944,
+   "lon": 11.611651,
+   "address": "Bahnhofsweg 6, 82008 Unterhaching",
+   "phone": "+49 89 6116060",
+   "openingHours": "Mo,Tu 08:00-12:00,13:00-17:00; We 08:30-13:00,14:30-18:00; Th 08:30-13:00,14:30-17:00; Fr 08:30-12:30"
   },
   {
    "id": "osm:node/12178678779",
@@ -1377,6 +1587,26 @@
    "openingHours": "Mo 07:30-13:00; Mo 13:30-17:30; Tu 08:00-17:00; We 08:00-12:00; We 14:00-20:00; Th 08:00-18:00; Fr 08:00-13:30"
   },
   {
+   "id": "osm:node/3416626929",
+   "name": "Barbara Berling",
+   "type": "DOCTOR",
+   "lat": 48.041299,
+   "lon": 11.524424,
+   "address": "Schloßstraße 21, 82031 Grünwald",
+   "phone": "+49 89 64915964",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/642094255",
+   "name": "Bastian Fischer",
+   "type": "DOCTOR",
+   "lat": 48.092258,
+   "lon": 11.468173,
+   "address": "Forstenrieder Straße 27, 82061 Neuried",
+   "phone": "+49 89 750616",
+   "openingHours": "Mo-We,Fr 09:00-11:00; Mo-Tu,Th 17:00-19:00 || \"nach Vereinbarung\"; PH,Sa-Su closed"
+  },
+  {
    "id": "osm:node/2290634906",
    "name": "Bereitschaftspraxis München Süd",
    "type": "DOCTOR",
@@ -1395,6 +1625,16 @@
    "address": null,
    "phone": null,
    "openingHours": "Sa-Su,PH 09:00-20:00"
+  },
+  {
+   "id": "osm:node/3678904385",
+   "name": "Betriebsarzt",
+   "type": "DOCTOR",
+   "lat": 48.080103,
+   "lon": 11.614134,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/6651353222",
@@ -1497,6 +1737,16 @@
    "openingHours": "Mo-Tu 09:00-12:30, 15:00-17:30; We 08:00-12:30; Th 09:00-16:00; Fr 09:00-12:30"
   },
   {
+   "id": "osm:node/14380497769",
+   "name": "Christa Helle",
+   "type": "DOCTOR",
+   "lat": 48.121976,
+   "lon": 11.70702,
+   "address": "Peter-Wolfram-Straße 31, 85540 Haar",
+   "phone": "+49 89 74329594",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/5698343571",
    "name": "Christoph Balk & Dr.med. Ulrike Metz",
    "type": "DOCTOR",
@@ -1524,6 +1774,16 @@
    "lon": 11.574664,
    "address": "Frauenplatz 11, 80331 München",
    "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11912175830",
+   "name": "DERMA Grünwald",
+   "type": "DOCTOR",
+   "lat": 48.038183,
+   "lon": 11.522171,
+   "address": "Tölzer Straße 1a, 82031 Grünwald",
+   "phone": "+49 89 641 51 41",
    "openingHours": null
   },
   {
@@ -1687,6 +1947,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/2493850062",
+   "name": "Diabetes- & Stoffwechselzentrum",
+   "type": "DOCTOR",
+   "lat": 48.224583,
+   "lon": 11.673087,
+   "address": "Bahnhofstraße 17, 85737 Ismaning",
+   "phone": "+498996061030",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/1144060354",
    "name": "Diabeteszentrum Bogenhausen",
    "type": "DOCTOR",
@@ -1747,6 +2017,16 @@
    "openingHours": "Mo-Fr 07:00-20:00 || Sa \"Nach Vereinbarung\"; PH off"
   },
   {
+   "id": "osm:node/8926478493",
+   "name": "Die Radiologie Germering",
+   "type": "DOCTOR",
+   "lat": 48.137865,
+   "lon": 11.373369,
+   "address": "Münchener Straße 1, 82110 Germering",
+   "phone": "+49 8141 5019 0",
+   "openingHours": "Mo-Th 08:00-18:00"
+  },
+  {
    "id": "osm:node/11595946845",
    "name": "Dipl. Psych. Univ. Barbara Daniel",
    "type": "DOCTOR",
@@ -1777,6 +2057,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8957873002",
+   "name": "Dr Andreas Puschmann",
+   "type": "DOCTOR",
+   "lat": 48.047717,
+   "lon": 11.61631,
+   "address": "Münchener Straße 31f, 82024 Taufkirchen",
+   "phone": null,
+   "openingHours": "Mo,We,Fr 08:00-12:00, Tu,Th 08:00-12:00, Tu,Th 14:00-17:00; Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/13147392633",
    "name": "Dr med. Franz Roth",
    "type": "DOCTOR",
@@ -1797,6 +2087,16 @@
    "openingHours": "Mo - Fr 09:30 -12:00; Mo, Tu,Th 15:00 - 18:00"
   },
   {
+   "id": "osm:node/956233883",
+   "name": "Dr.  med. André Duvinage & Dr. med. univ. Hannah Distelmaier",
+   "type": "DOCTOR",
+   "lat": 48.073898,
+   "lon": 11.604807,
+   "address": "Münchner Straße 60, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "Mo 08:00-14:00,16:00-18:00; Tu 08:00-15:00; We 08:00-16:00; Th 08:00-18:00; Fr 08:00-12:00"
+  },
+  {
    "id": "osm:node/3454432914",
    "name": "Dr. (IMF Bukarest) Ileana Grigorescu",
    "type": "DOCTOR",
@@ -1805,6 +2105,16 @@
    "address": "Fasangartenstraße 98, 81549 München",
    "phone": null,
    "openingHours": "Mo,Tu,Th 08:30-12:30,16:00-18:00; We,Fr 08:30-12:30; \"on appointment\""
+  },
+  {
+   "id": "osm:node/9082406735",
+   "name": "Dr. A. Maier-Wyschka",
+   "type": "DOCTOR",
+   "lat": 48.075817,
+   "lon": 11.663495,
+   "address": "Hauptstraße 14, 85579 Neubiberg",
+   "phone": null,
+   "openingHours": "Mo,We 08:30-14:00; Tu,Th 14:00-18:00; Fr 08:00-11:00"
   },
   {
    "id": "osm:way/191037862",
@@ -1845,6 +2155,16 @@
    "address": "Andréestraße 3, 80634 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/8929296891",
+   "name": "Dr. Andrea Bötsch",
+   "type": "DOCTOR",
+   "lat": 48.062767,
+   "lon": 11.660259,
+   "address": "Falkenstraße 11, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "\"Sprechzeiten nach Vereinbarung\""
   },
   {
    "id": "osm:node/6251105217",
@@ -1907,6 +2227,26 @@
    "openingHours": "Mo-Fr 09:00-11:00"
   },
   {
+   "id": "osm:node/5027654222",
+   "name": "Dr. Apelt",
+   "type": "DOCTOR",
+   "lat": 48.075974,
+   "lon": 11.662504,
+   "address": "Hauptstraße 8, 85579 Neubiberg",
+   "phone": null,
+   "openingHours": "Mo-Fr 10:00-12:00, Mo,Th 16:00-18:00"
+  },
+  {
+   "id": "osm:node/982852505",
+   "name": "Dr. Armin Schulze-Berge",
+   "type": "DOCTOR",
+   "lat": 48.046491,
+   "lon": 11.616011,
+   "address": "Köglweg 4, 82024 Taufkirchen",
+   "phone": null,
+   "openingHours": "\"nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/7704618086",
    "name": "Dr. Arnold",
    "type": "DOCTOR",
@@ -1965,6 +2305,16 @@
    "address": "Donnersbergerstraße 4, 80634 München",
    "phone": null,
    "openingHours": "Mo,We,Fr 08:00-11:00; Tu,Th 08:00-11:00,15:00-18:00"
+  },
+  {
+   "id": "osm:node/3226901990",
+   "name": "Dr. Becker",
+   "type": "DOCTOR",
+   "lat": 48.104208,
+   "lon": 11.728648,
+   "address": "Waldluststraße 40, 85540 Haar",
+   "phone": "+49 89 46 50 04",
+   "openingHours": "Mo-Fr 09:00-11:30, Mo-We 14:30-17:00"
   },
   {
    "id": "osm:node/3514157799",
@@ -2027,6 +2377,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/2763437866",
+   "name": "Dr. Boris Kornetzky, Dr. Florian Bodrogi",
+   "type": "DOCTOR",
+   "lat": 48.064328,
+   "lon": 11.66303,
+   "address": "Naupliaallee 8, 85521 Ottobrunn",
+   "phone": "+49 89 6097064",
+   "openingHours": "Mo-Th 08:00-12:00,14:00-18:00; Fr 08:00-13:00, \"nach Vereinbarung\"; Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/13144476606",
    "name": "Dr. Bresser",
    "type": "DOCTOR",
@@ -2047,6 +2407,16 @@
    "openingHours": "Mo-Th 08:00-11:30,15:00-17:30; We 08:00-11:30; Fr 08:00-15:00"
   },
   {
+   "id": "osm:node/3226535759",
+   "name": "Dr. Bräuer",
+   "type": "DOCTOR",
+   "lat": 48.107597,
+   "lon": 11.727406,
+   "address": "Waldluststraße 1, 85540 Haar",
+   "phone": "+49 89 456 78 788",
+   "openingHours": "Mo-We 08:00-16:00; Fr 08:00-13:00; Th 15:00-20:00"
+  },
+  {
    "id": "osm:node/1382001796",
    "name": "Dr. Butenberg",
    "type": "DOCTOR",
@@ -2054,6 +2424,16 @@
    "lon": 11.58648,
    "address": "Ingolstädter Straße 166, 80939 München",
    "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4601883689",
+   "name": "Dr. Börner-Souidi",
+   "type": "DOCTOR",
+   "lat": 48.251324,
+   "lon": 11.552561,
+   "address": "Dachauer Straße 15a, 85764",
+   "phone": "+49 89 3150393",
    "openingHours": null
   },
   {
@@ -2115,6 +2495,16 @@
    "address": null,
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/1576083261",
+   "name": "Dr. Christian Frye",
+   "type": "DOCTOR",
+   "lat": 48.058965,
+   "lon": 11.662629,
+   "address": "Zaunkönigstraße 36, 85521 Ottobrunn",
+   "phone": "+49 89 6094111",
+   "openingHours": "Mo-Fr 08:00-11:30; Mo 16:00-18:00; Th 15:00-17:00; Sa,Su,PH off"
   },
   {
    "id": "osm:node/13974584496",
@@ -2227,6 +2617,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/10028126000",
+   "name": "Dr. Claudia Ertl",
+   "type": "DOCTOR",
+   "lat": 48.025262,
+   "lon": 11.596049,
+   "address": "Lanzenhaarer Straße 1, 82041 Oberhaching",
+   "phone": "+49 89 613 09 222",
+   "openingHours": "Mo,Th 08:30-12:00,15:00-17:00; Tu 08:30-12:00,16:00-18:00; We 08:30-13:00; Fr 10:00-13:00"
+  },
+  {
    "id": "osm:node/10801762912",
    "name": "Dr. Constantin von Mutzenbacher",
    "type": "DOCTOR",
@@ -2247,6 +2647,16 @@
    "openingHours": "\"Nach Vereinbarung\""
   },
   {
+   "id": "osm:node/497223782",
+   "name": "Dr. Daniel Pohl",
+   "type": "DOCTOR",
+   "lat": 48.16874,
+   "lon": 11.713252,
+   "address": "Merowingerstraße 9, 85609 Aschheim",
+   "phone": "+49 89 9031116",
+   "openingHours": "Mo,Fr 08:00-12:00; Tu 08:00-12:00,16:00-19:00; Th 08:00-12:00,16:00-19:00; PH off"
+  },
+  {
    "id": "osm:node/3463270293",
    "name": "Dr. Deindl",
    "type": "DOCTOR",
@@ -2257,6 +2667,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/9017801261",
+   "name": "Dr. Dieter Ruland u. Dr. Eszter Czopf-Danz",
+   "type": "DOCTOR",
+   "lat": 48.063523,
+   "lon": 11.679417,
+   "address": "Roseggerstraße 34, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo 07:00-12:00,15:00-18:00; Tu 08:00-12:00,17:00-18:00; We 08:00-12:00,17:00-20:00; Th 07:00-12:00; Fr 08:00-12:00,16:00-18:00; Sa 10:00-11:00"
+  },
+  {
    "id": "osm:node/3731570820",
    "name": "Dr. Dr. Bernd Kemmerich",
    "type": "DOCTOR",
@@ -2265,6 +2685,26 @@
    "address": "Leopoldstraße 87, 80802 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/3226901991",
+   "name": "Dr. Drechsel",
+   "type": "DOCTOR",
+   "lat": 48.11077,
+   "lon": 11.730418,
+   "address": "Bahnhofplatz 4a, 85540 Haar",
+   "phone": "+49 89 46 05 59-0",
+   "openingHours": "Mo 09:00-12:00,14:00-18:30; Tu 09:00-15:00; We 10:00-15:00; Th 11:00-19:00; Fr 09:00-13:00"
+  },
+  {
+   "id": "osm:node/6647286950",
+   "name": "Dr. Edmund Schmidt",
+   "type": "DOCTOR",
+   "lat": 48.062076,
+   "lon": 11.663775,
+   "address": "Hubertusstraße 2, 85521 Ottobrunn",
+   "phone": "+49 89 62987120",
+   "openingHours": "Mo,We,Th 08:20-12:30,16:00-19:00; Tu 08:30-13:00; Fr 08:30-13:30; Sa,Su,PH off"
   },
   {
    "id": "osm:node/10846610063",
@@ -2307,6 +2747,16 @@
    "openingHours": "\"nach Vereinbarung\""
   },
   {
+   "id": "osm:node/8829886263",
+   "name": "Dr. Ferdinand Simon",
+   "type": "DOCTOR",
+   "lat": 48.066015,
+   "lon": 11.612925,
+   "address": "Bahnhofsweg 8",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:30-11:30, Mo,We,Th 13:00-17:30, Fr 13:00-15:00"
+  },
+  {
    "id": "osm:node/4939875889",
    "name": "Dr. Fink",
    "type": "DOCTOR",
@@ -2315,6 +2765,36 @@
    "address": "Gänselieselstraße 41, 81739 München",
    "phone": "+49 89 603151",
    "openingHours": "Mo,Tu,Th 09:00-11:30,17:00-18:30; Fr 09:00-11:30"
+  },
+  {
+   "id": "osm:node/9354039131",
+   "name": "Dr. Fiona Adler, Fachzahnärztin für Kieferorthopädie",
+   "type": "DOCTOR",
+   "lat": 48.057178,
+   "lon": 11.523793,
+   "address": "Kirchplatz 9, 82049 Pullach",
+   "phone": "+49 89 793 45 76",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8768629650",
+   "name": "Dr. Florian Deissenrieder",
+   "type": "DOCTOR",
+   "lat": 48.224544,
+   "lon": 11.675023,
+   "address": "Bahnhofstraße 13, 85737 Ismaning",
+   "phone": "+4996207370",
+   "openingHours": "Mo-Tu 08:00-15:00; We 13:00-19:00; Th 13:00-15:00; Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/4007918033",
+   "name": "Dr. Florian Meereis",
+   "type": "DOCTOR",
+   "lat": 48.059183,
+   "lon": 11.665627,
+   "address": null,
+   "phone": "+49 89 60850560",
+   "openingHours": "\"nach Vereinbarung\""
   },
   {
    "id": "osm:node/9221784720",
@@ -2335,6 +2815,26 @@
    "address": "Wolfratshauser Straße 206",
    "phone": "+49 89 794245",
    "openingHours": "Mo 08:45-12:30,14:00-17:00, Tu 08:45-12:30,14:00-19:00, We 07:45-12:30, Fr 08:45-12:30, Th,Sa \"Nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/8960340334",
+   "name": "Dr. Francesca Pflüger, Christian Holzer",
+   "type": "DOCTOR",
+   "lat": 48.062957,
+   "lon": 11.678469,
+   "address": "Ottostraße 69a, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4618730572",
+   "name": "Dr. Franz J. Albers",
+   "type": "DOCTOR",
+   "lat": 48.06726,
+   "lon": 11.666154,
+   "address": "Putzbrunner Straße 29, 85521 Ottobrunn",
+   "phone": "+49 89 6099169",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,17:00-18:30; We,Fr 08:00-12:00; Sa,Su,PH off"
   },
   {
    "id": "osm:node/2290634907",
@@ -2377,6 +2877,16 @@
    "openingHours": "Mo-Fr 08:00-18:00"
   },
   {
+   "id": "osm:node/3226901993",
+   "name": "Dr. Groß",
+   "type": "DOCTOR",
+   "lat": 48.111498,
+   "lon": 11.727319,
+   "address": "Ladehofstraße 12, 85540 Haar",
+   "phone": "+49 89 46 04 194",
+   "openingHours": "Mo-Th 08:30-12:15; Mo, Tu 15:00-17:30; Fr 08:30-12:00"
+  },
+  {
    "id": "osm:node/9891610082",
    "name": "Dr. Gröninger F.A.",
    "type": "DOCTOR",
@@ -2385,6 +2895,26 @@
    "address": "Bauerstraße 15, 80796 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/3226901992",
+   "name": "Dr. Gundel und Dr. Schreiner",
+   "type": "DOCTOR",
+   "lat": 48.109912,
+   "lon": 11.720501,
+   "address": "Münchener Straße 17, 85540 Haar",
+   "phone": "+49 89 45 45 89 45",
+   "openingHours": "Mo,Tu,Th 08:00-18:00;We,Fr 08:00-13:00"
+  },
+  {
+   "id": "osm:node/3226901994",
+   "name": "Dr. Göttl",
+   "type": "DOCTOR",
+   "lat": 48.108119,
+   "lon": 11.722216,
+   "address": "Am See 11, 85540 Haar",
+   "phone": "+49 89 688 36 00",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Th 16:00-18:00, Tu 15:00-18:00"
   },
   {
    "id": "osm:node/1752461199",
@@ -2437,6 +2967,26 @@
    "openingHours": "Mo,Tu 08:30-14:00, We-Fr 08:30-12:30, Th 16:00-17:30"
   },
   {
+   "id": "osm:node/3822454313",
+   "name": "Dr. Heidi Stark",
+   "type": "DOCTOR",
+   "lat": 48.071604,
+   "lon": 11.532808,
+   "address": null,
+   "phone": "+49 89 7912507",
+   "openingHours": "Mo 09:00-15:00"
+  },
+  {
+   "id": "osm:node/8963867705",
+   "name": "Dr. Heike und Dr. Mario von Pigenot",
+   "type": "DOCTOR",
+   "lat": 48.063303,
+   "lon": 11.666503,
+   "address": "Pestalozzistraße 23, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "\"Sprechzeiten nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/2240049042",
    "name": "Dr. Henrike Südkamp & Beate Brungsberg",
    "type": "DOCTOR",
@@ -2467,6 +3017,16 @@
    "openingHours": "Mo,Tu,Th 08:00-12:30, We 07:30-14:00, Fr 08:00-13:00, Tu,Th 14:00-18:00, Mo 14:00-19:00"
   },
   {
+   "id": "osm:node/748764017",
+   "name": "Dr. Hildegard Faust-Albrecht",
+   "type": "DOCTOR",
+   "lat": 48.064501,
+   "lon": 11.613003,
+   "address": "Hauptstraße 10, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "Mo 09:00-15:00; Tu 09:00-12:00; We,Th 09:00-12:00,14:00-18:00; Fr 09:00-12:00"
+  },
+  {
    "id": "osm:node/9932027516",
    "name": "Dr. Hiller",
    "type": "DOCTOR",
@@ -2487,6 +3047,16 @@
    "openingHours": "Mo,Tu,Th 09:00-13:00,15:00-18:00; We,Fr 09:00-13:00; Sa,Su,PH off"
   },
   {
+   "id": "osm:node/2090875239",
+   "name": "Dr. Horst Badersbach",
+   "type": "DOCTOR",
+   "lat": 48.044066,
+   "lon": 11.618682,
+   "address": "Postweg 2, 82024 Taufkirchen",
+   "phone": "+49 89 612 17 42",
+   "openingHours": "Mo,Th 08:00-11:00,16:00-18:00; Tu,Fr 08:00-11:00; We,Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/2278533331",
    "name": "Dr. Ingo Scheunemann",
    "type": "DOCTOR",
@@ -2495,6 +3065,16 @@
    "address": "Aidenbachstraße 30, 81379 München",
    "phone": "+49 89 78 95 78",
    "openingHours": "Mo-Fr 08:00-12:00, Mo,Th 15:00-18:00; PH off"
+  },
+  {
+   "id": "osm:node/9074219267",
+   "name": "Dr. Ingrid Kramer-Zilz",
+   "type": "DOCTOR",
+   "lat": 48.064336,
+   "lon": 11.673996,
+   "address": "Ganghoferstraße 7, 85521 Ottobrunn",
+   "phone": "+49 89 6090833",
+   "openingHours": "Mo 09:00-12:00,16:00-17:30; Tu,We 09:00-12:00; Th 08:00-12:00,16:00-17:30; Fr 09:00-12:00"
   },
   {
    "id": "osm:node/6497302431",
@@ -2525,6 +3105,36 @@
    "address": "Kaiserstraße 26, 80801 München",
    "phone": "+49 89 344116",
    "openingHours": "Mo-Tu,Th 08:00-13:00,15:00-18:00; We,Fr 08:00-13:00"
+  },
+  {
+   "id": "osm:node/11079231269",
+   "name": "Dr. Jutta Mudra-Becker, Dr. Rita Schmitt-Kitzlinger",
+   "type": "DOCTOR",
+   "lat": 48.065845,
+   "lon": 11.613988,
+   "address": "Hauptstraße 2, 82008 Unterhaching",
+   "phone": "+49 89 6 11 85 45",
+   "openingHours": "Mo-Th 08:00-11:30, Mo 14:00-19:00, Tu,We 14:00-17:00, Th 14:00-18:00, Fr 08:00-12:30"
+  },
+  {
+   "id": "osm:node/9021177907",
+   "name": "Dr. Kajetan Kramer",
+   "type": "DOCTOR",
+   "lat": 48.069109,
+   "lon": 11.675692,
+   "address": "Putzbrunner Straße 87, 85521 Ottobrunn",
+   "phone": "+49 89 6061111",
+   "openingHours": "Mo-Fr 09:00-11:30, Mo,We,Fr 16:00-18:00, Th 17:00-19:00"
+  },
+  {
+   "id": "osm:node/3472115798",
+   "name": "Dr. Kalteis / Dr. Müller-Ilic",
+   "type": "DOCTOR",
+   "lat": 48.04839,
+   "lon": 11.532441,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo 08:30-14:00; Tu,Th 08:30-12:30,15:00-17:00; We,Fr 08:30-12:30"
   },
   {
    "id": "osm:node/9281207046",
@@ -2565,6 +3175,16 @@
    "address": "Kaiserplatz 12, 80803 München",
    "phone": "+49 89 452 378 28",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/9082430620",
+   "name": "Dr. Katja Albrich-Köhler",
+   "type": "DOCTOR",
+   "lat": 48.075512,
+   "lon": 11.664943,
+   "address": "Hauptstraße 26, 85579 Neubiberg",
+   "phone": null,
+   "openingHours": "\"Termine nach Vereinbarung\""
   },
   {
    "id": "osm:node/4728053323",
@@ -2667,6 +3287,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8323794672",
+   "name": "Dr. Lankes",
+   "type": "DOCTOR",
+   "lat": 48.225575,
+   "lon": 11.671885,
+   "address": "Schloßgartenweg 3, 85737 Ismaning",
+   "phone": "+49 89 967745",
+   "openingHours": "Mo-Fr 08:30-12:30; Mo, Th 15:00-19:00; Tu 15:00-18:00"
+  },
+  {
+   "id": "osm:node/8822039794",
+   "name": "Dr. Laszlo u. Dr. Maria Simeni",
+   "type": "DOCTOR",
+   "lat": 48.065678,
+   "lon": 11.613259,
+   "address": "Hauptstraße 4, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "Mo 08:00-12:00,15:00-19:00; Tu 09:00-12:00,14:00-18:00; We 08:00-13:00; Th 08:00-12:00,14:00-18:00; Fr 08:00-13:00"
+  },
+  {
    "id": "osm:node/4778684924",
    "name": "Dr. Lehner / Orthopäde",
    "type": "DOCTOR",
@@ -2697,6 +3337,26 @@
    "openingHours": "Mo-Fr 08:00-12:00; Mo,We 14:00-18:00; Su,PH off"
   },
   {
+   "id": "osm:node/3215720117",
+   "name": "Dr. Ludwig Ertl",
+   "type": "DOCTOR",
+   "lat": 48.025237,
+   "lon": 11.596169,
+   "address": "Lanzenhaarer Straße 1, 82041 Oberhaching",
+   "phone": "+49 89 613 09 222",
+   "openingHours": "Mo,Tu,Th 09:30-11:00,15:00-17:00; We 09:30-12:00; Fr 10:00-12:00"
+  },
+  {
+   "id": "osm:node/3226535755",
+   "name": "Dr. Lütgert / Hopf",
+   "type": "DOCTOR",
+   "lat": 48.110795,
+   "lon": 11.730324,
+   "address": "Bahnhofplatz 4a, 85540 Haar",
+   "phone": "+49 89 46 94 98",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,We 15:00-18:00, Tu 15:00-19:00"
+  },
+  {
    "id": "osm:node/7555831740",
    "name": "Dr. M. Bonakdar",
    "type": "DOCTOR",
@@ -2705,6 +3365,26 @@
    "address": "Wasserburger Landstraße 274b, 81827 München",
    "phone": "+49 89 4304556",
    "openingHours": "Mo,Th 09:00-14:00, Tu,Fr 08:00-13:00, Mo 14:30-18:00, Tu 14:30-17:30, Th 14:30-19:30"
+  },
+  {
+   "id": "osm:node/3226901996",
+   "name": "Dr. Maier",
+   "type": "DOCTOR",
+   "lat": 48.106387,
+   "lon": 11.731314,
+   "address": "Ludwig-van-Beethoven-Straße 5, 85540 Haar",
+   "phone": "+49 89 46 2 02",
+   "openingHours": "Mo,Tu,Th 09:00-12:00,16:00-18:00; We,Fr 09:00-12:00"
+  },
+  {
+   "id": "osm:node/7919967041",
+   "name": "Dr. Marion Richter",
+   "type": "DOCTOR",
+   "lat": 48.064351,
+   "lon": 11.662944,
+   "address": "Naupliaallee 8, 85521 Ottobrunn",
+   "phone": "+49 1590 1185586",
+   "openingHours": "\"nach Vereinbarung\""
   },
   {
    "id": "osm:node/6985030628",
@@ -2737,6 +3417,26 @@
    "openingHours": "Mo,Th 08:00-13:00,15:00-18:00; Tu 08:00-13:00,16:00-19:00; We 08:00-13:00; Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/8777524207",
+   "name": "Dr. Max Geishauser",
+   "type": "DOCTOR",
+   "lat": 48.043687,
+   "lon": 11.527719,
+   "address": "Südliche Münchner Straße 20, 82031 Grünwald",
+   "phone": "+49 89 3090 5290",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4575180650",
+   "name": "Dr. Med. Christiane Fischer",
+   "type": "DOCTOR",
+   "lat": 48.040724,
+   "lon": 11.525151,
+   "address": "Südliche Münchner Straße 6b, 82031 Grünwald",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/13540489601",
    "name": "Dr. Med. Christina Smith - Hautarzt",
    "type": "DOCTOR",
@@ -2755,6 +3455,36 @@
    "address": null,
    "phone": null,
    "openingHours": "Mo-Th 07:30-12:00,15:00-18:00; Fr 07:30-12:00"
+  },
+  {
+   "id": "osm:node/4575180651",
+   "name": "Dr. Med. Markus Kreil",
+   "type": "DOCTOR",
+   "lat": 48.040755,
+   "lon": 11.525196,
+   "address": "Südliche Münchner Straße 6b, 82031 Grünwald",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4180305996",
+   "name": "Dr. Med. Reiner Benz",
+   "type": "DOCTOR",
+   "lat": 48.041077,
+   "lon": 11.523638,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4575180649",
+   "name": "Dr. Med. Susanne Kreil",
+   "type": "DOCTOR",
+   "lat": 48.040787,
+   "lon": 11.525241,
+   "address": "Südliche Münchner Straße 6b, 82031 Grünwald",
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/703294126",
@@ -2817,6 +3547,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/3022977253",
+   "name": "Dr. Muharrem Akyol",
+   "type": "DOCTOR",
+   "lat": 48.063186,
+   "lon": 11.680147,
+   "address": "Karl-Stieler-Straße 6, 85521 Ottobrunn",
+   "phone": "+49 89 603803",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,16:00-18:00; We,Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/13471833023",
+   "name": "Dr. Mänhardt, Dr. Ernst",
+   "type": "DOCTOR",
+   "lat": 48.051274,
+   "lon": 11.607887,
+   "address": "Eschenstraße 34",
+   "phone": "+49 89 61418030",
+   "openingHours": "Mo-We 08:15-11:30,15:00-17:30; Th 08:15-11:30; Fr 14:00-16:00"
+  },
+  {
    "id": "osm:node/9817800410",
    "name": "Dr. Möller",
    "type": "DOCTOR",
@@ -2825,6 +3575,26 @@
    "address": "Karlsplatz 4, 80335 München",
    "phone": "+49 89 555 434",
    "openingHours": "Mo 12:00-18:00; Tu 08:00-14:00; We 12:00-18:00; Th 08:00-14:00; Fr 08:00-13:00"
+  },
+  {
+   "id": "osm:node/2481806968",
+   "name": "Dr. Nadja Eisenberg",
+   "type": "DOCTOR",
+   "lat": 48.043307,
+   "lon": 11.618654,
+   "address": "Tölzer Straße 2, 82024 Taufkirchen",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:30-12:30, Mo,Th 16:00-18:30"
+  },
+  {
+   "id": "osm:node/2983291153",
+   "name": "Dr. Oliver Henrich",
+   "type": "DOCTOR",
+   "lat": 48.063279,
+   "lon": 11.680051,
+   "address": "Karl-Stieler-Straße 6, 85521 Ottobrunn",
+   "phone": "+49 89 6010333",
+   "openingHours": "Mo 09:00-12:00,16:00-18:00; Tu 09:00-12:00,16:00-18:00; We 16:00-18:00; Th 09:00-14:00; Fr 09:00-12:00"
   },
   {
    "id": "osm:node/13824752130",
@@ -2857,6 +3627,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/9108140753",
+   "name": "Dr. Peter Conradi",
+   "type": "DOCTOR",
+   "lat": 48.075937,
+   "lon": 11.66486,
+   "address": "Hauptstraße 23, 85579 Neubiberg",
+   "phone": "+49 89 604091",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,We 14:00-18:00; \"und nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/12840317350",
    "name": "Dr. Peters",
    "type": "DOCTOR",
@@ -2875,6 +3655,16 @@
    "address": "Berchtesgadener Straße 1, 81547 München",
    "phone": "+49 89 6913537",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/3226901997",
+   "name": "Dr. Rafferzeder",
+   "type": "DOCTOR",
+   "lat": 48.109062,
+   "lon": 11.722926,
+   "address": "Münchener Straße 13, 85540 Haar",
+   "phone": "+49 89 46 78 18",
+   "openingHours": "Mo-Fr 09:00-12:00, Mo,Tu 15:00-17:00, We 15:00-19:00"
   },
   {
    "id": "osm:node/13144475004",
@@ -2897,6 +3687,16 @@
    "openingHours": "Mo-Th 08:30-12:30,15:00-18:00; Fr 08:30-12:30"
   },
   {
+   "id": "osm:node/4007918034",
+   "name": "Dr. Rita Söltl-Biess, Ilka Straßburger-Lochow",
+   "type": "DOCTOR",
+   "lat": 48.059271,
+   "lon": 11.665965,
+   "address": "Ottostraße 4, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo 08:30-13:00,16:00-20:00; Tu 08:30-13:00,15:30-19:30; We 08:30-13:00,14:00-17:00; Th 08:30-12:30,14:00-17:30; Fr 07:30-13:00"
+  },
+  {
    "id": "osm:node/5380061772",
    "name": "Dr. Rolf Werner",
    "type": "DOCTOR",
@@ -2905,6 +3705,36 @@
    "address": null,
    "phone": "+49 89 7595656",
    "openingHours": "Mo-Fr 09:00-12:00; Mo,Tu,Th 15:00-17:00; Su,PH off"
+  },
+  {
+   "id": "osm:node/8822039792",
+   "name": "Dr. Roman Winkler",
+   "type": "DOCTOR",
+   "lat": 48.066018,
+   "lon": 11.613349,
+   "address": "Bahnhofsweg 10, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:30-12:30"
+  },
+  {
+   "id": "osm:node/11079231268",
+   "name": "Dr. Roman Winkler",
+   "type": "DOCTOR",
+   "lat": 48.066019,
+   "lon": 11.613836,
+   "address": "Bahnhofsweg 10, 82008 Unterhaching",
+   "phone": "+49 89 230 77 150",
+   "openingHours": "\"Nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/3226535756",
+   "name": "Dr. Rosemarie Pust",
+   "type": "DOCTOR",
+   "lat": 48.122327,
+   "lon": 11.698172,
+   "address": "Zugspitzstraße 27, 85540 Haar",
+   "phone": "+49 89 430 65 56",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,16:00-19:00; We,Fr 08:00-12:00"
   },
   {
    "id": "osm:node/5174201954",
@@ -2927,6 +3757,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/853161792",
+   "name": "Dr. Röntzsch",
+   "type": "DOCTOR",
+   "lat": 48.249454,
+   "lon": 11.647243,
+   "address": "Schleißheimer Straße 17, 85748 Garching bei München",
+   "phone": "+49 89 3291262",
+   "openingHours": "Mo-Fr 08:30-12:00, Mo,Tu,Th 15:00-18:00"
+  },
+  {
+   "id": "osm:node/8905046325",
+   "name": "Dr. Rüger & Cetin",
+   "type": "DOCTOR",
+   "lat": 48.051396,
+   "lon": 11.606379,
+   "address": "Eschenstraße 64, 82024 Taufkirchen",
+   "phone": null,
+   "openingHours": "Mo-Fr 09:00-12:00, Mo,Tu,Th 15:00-18:00"
+  },
+  {
    "id": "osm:node/331170599",
    "name": "Dr. San Nicolò Overbeck",
    "type": "DOCTOR",
@@ -2947,6 +3797,16 @@
    "openingHours": "Mo-Tu,Th 08:30-12:00,14:00-18:00; We,Fr 08:30-12:00"
   },
   {
+   "id": "osm:node/3226535757",
+   "name": "Dr. Schröder",
+   "type": "DOCTOR",
+   "lat": 48.110415,
+   "lon": 11.73196,
+   "address": "Bahnhofplatz 8, 85540 Haar",
+   "phone": "+49 89 46 90 40",
+   "openingHours": "Mo-Fr 08:00-12:00, Tu 17:00-19:00, Mo,Th 15:00-18:00"
+  },
+  {
    "id": "osm:node/6749338502",
    "name": "Dr. Schuch",
    "type": "DOCTOR",
@@ -2957,6 +3817,16 @@
    "openingHours": "Mo 07:00-11:00,15:00-18:00; Tu 09:00-12:00,16:00-19:00; We 09:00-13:00; Th 07:00-11:00,16:00-19:00; Fr 09:00-12:00"
   },
   {
+   "id": "osm:node/9329508356",
+   "name": "Dr. Seibert & Dr. Schraut",
+   "type": "DOCTOR",
+   "lat": 48.171645,
+   "lon": 11.718078,
+   "address": "Sonnenstraße 3, 85609 Aschheim",
+   "phone": "+49 89 9039755",
+   "openingHours": "Mo,Th 08:00-13:00,16:00-19:00; Tu 08:00-13:00; We 08:00-12:00,16:00-19:00; Fr 08:00-12:00,16:00-18:00; PH off"
+  },
+  {
    "id": "osm:node/10223875392",
    "name": "Dr. Seidt/Dr. Fischer-Trüstedt/Dr. Breitfeld",
    "type": "DOCTOR",
@@ -2965,6 +3835,16 @@
    "address": "Tegernseer Landstraße 44a, 81541 München",
    "phone": null,
    "openingHours": "Mo-Th 08:30-12:00,14:00-17:00; Fr 08:30-12:00"
+  },
+  {
+   "id": "osm:node/3797152958",
+   "name": "Dr. Simon",
+   "type": "DOCTOR",
+   "lat": 48.175346,
+   "lon": 11.755279,
+   "address": "Heimstettner Straße 4b, 85551 Kirchheim bei München",
+   "phone": "+49 89 9039047",
+   "openingHours": null
   },
   {
    "id": "osm:node/7835533524",
@@ -2985,6 +3865,46 @@
    "address": "Garatshausener Straße 15, 81479 München",
    "phone": "+49 89 74 84 69 80",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/3226535758",
+   "name": "Dr. Speth",
+   "type": "DOCTOR",
+   "lat": 48.104284,
+   "lon": 11.728642,
+   "address": "Waldluststraße 40, 85540 Haar",
+   "phone": "+49 89 46 90 75",
+   "openingHours": "Mo-Fr 07:30-12:00, Mo,We 15:30-18:00, Tu-Th 13:00-18:00"
+  },
+  {
+   "id": "osm:node/8905046326",
+   "name": "Dr. Spitzner",
+   "type": "DOCTOR",
+   "lat": 48.051412,
+   "lon": 11.606294,
+   "address": "Eschenstraße 64, 82024 Taufkirchen",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:30-12:30, We 14:00-17:30"
+  },
+  {
+   "id": "osm:node/3734277369",
+   "name": "Dr. Stefanie Hess",
+   "type": "DOCTOR",
+   "lat": 48.056997,
+   "lon": 11.523026,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4706898426",
+   "name": "Dr. Steffi Bössner",
+   "type": "DOCTOR",
+   "lat": 48.06345,
+   "lon": 11.67875,
+   "address": "Roseggerstraße 53, 85521 Ottobrunn",
+   "phone": "+49 89 68890608",
+   "openingHours": "\"Sprechzeiten nach Vereinbarung\""
   },
   {
    "id": "osm:node/10299103237",
@@ -3025,6 +3945,16 @@
    "address": "Augustenstraße 1, 80333 München",
    "phone": "+49 89 555 340",
    "openingHours": "Mo-Th 08:00-13:00; Fr 08:00-13:00"
+  },
+  {
+   "id": "osm:node/4618730573",
+   "name": "Dr. Sylvia Albers",
+   "type": "DOCTOR",
+   "lat": 48.067237,
+   "lon": 11.666113,
+   "address": "Putzbrunner Straße 29, 85521 Ottobrunn",
+   "phone": "+49 89 6099169",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,17:00-18:30; We,Fr 08:00-12:00; Sa,Su,PH off"
   },
   {
    "id": "osm:node/4728053325",
@@ -3137,6 +4067,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/5511967239",
+   "name": "Dr. Tobias Lütgert",
+   "type": "DOCTOR",
+   "lat": 48.110726,
+   "lon": 11.730407,
+   "address": "Bahnhofplatz 4a, 85540 Haar",
+   "phone": "+49 89 46 94 98",
+   "openingHours": "Mo,We 08:00-12:00,15:00-18:00; Tu 08:00-12:00,15:00-19:00; Th,Fr 08:00-12:00"
+  },
+  {
    "id": "osm:node/2290634908",
    "name": "Dr. Udo Hesse;Dr. med. Ariadne Kritikos",
    "type": "DOCTOR",
@@ -3157,6 +4097,16 @@
    "openingHours": "Mo-Fr 09:00-12:00, Mo-Th 15:00-18:00"
   },
   {
+   "id": "osm:node/8323828460",
+   "name": "Dr. Unrath",
+   "type": "DOCTOR",
+   "lat": 48.225568,
+   "lon": 11.671956,
+   "address": "Schloßgartenweg 3, 85737 Ismaning",
+   "phone": "+49 89 99979400",
+   "openingHours": "Mo, Tu 08:30-13:00, 15:00-18:00; We, Th 08:00-13:00"
+  },
+  {
    "id": "osm:node/4178580729",
    "name": "Dr. Ursula Jacob",
    "type": "DOCTOR",
@@ -3167,6 +4117,46 @@
    "openingHours": "\"Nach Vereinbarung\""
   },
   {
+   "id": "osm:node/8974752020",
+   "name": "Dr. Ursula Keicher",
+   "type": "DOCTOR",
+   "lat": 48.066042,
+   "lon": 11.66185,
+   "address": "Gartenstraße 20c, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "\"nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/14190419201",
+   "name": "Dr. Ursula Wirth-Giacomelli",
+   "type": "DOCTOR",
+   "lat": 48.046479,
+   "lon": 11.702163,
+   "address": "Dorfstraße 10a, 85662",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3233283625",
+   "name": "Dr. V. Khorsand",
+   "type": "DOCTOR",
+   "lat": 48.05973,
+   "lon": 11.667785,
+   "address": "Friedrich-Ebert-Platz 2, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo,We,Th 08:00-12:00,15:00-18:00; Tu 08:00-12:00,14:30-17:30; Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/11079231266",
+   "name": "Dr. Veronika Hollenrieder",
+   "type": "DOCTOR",
+   "lat": 48.064038,
+   "lon": 11.613348,
+   "address": "Hauptstraße 14, 82008 Unterhaching",
+   "phone": "+49 89 611 01 30",
+   "openingHours": "Mo,Tu,Th 09:00-12:00; We 14:00-16:00"
+  },
+  {
    "id": "osm:node/1061619197",
    "name": "Dr. Vogel",
    "type": "DOCTOR",
@@ -3175,6 +4165,16 @@
    "address": "Rosenheimer Straße 2, 81669 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/2379198347",
+   "name": "Dr. Vorderwülbecke",
+   "type": "DOCTOR",
+   "lat": 48.019204,
+   "lon": 11.585631,
+   "address": "Bahnhofstraße 41, 82041 Oberhaching",
+   "phone": "+49 89 613 23 67",
+   "openingHours": "Mo,We,Fr 08:30-12:00,15:30-18:00; Tu 08:30-12:00; Th 15:30-20:00"
   },
   {
    "id": "osm:node/5557520724",
@@ -3195,6 +4195,46 @@
    "address": "Winthirstraße 7, 80639 München",
    "phone": null,
    "openingHours": "\"nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/8323802996",
+   "name": "Dr. Wambsganz",
+   "type": "DOCTOR",
+   "lat": 48.225537,
+   "lon": 11.672247,
+   "address": "Schloßgartenweg 2, 85737 Ismaning",
+   "phone": "+49 89 969342",
+   "openingHours": "Mo, We-Fr 08:00-12:00; Tu 10:00-12:00; Tu, Th 17:00-19:00"
+  },
+  {
+   "id": "osm:node/1513972962",
+   "name": "Dr. Weimbs-Fartmann, gynecologist",
+   "type": "DOCTOR",
+   "lat": 48.250534,
+   "lon": 11.646655,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo,Th 14:00-18:00; Tu,Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/8822039791",
+   "name": "Dr. Yvonne Lauen, Dr. Constanze Niemeyer",
+   "type": "DOCTOR",
+   "lat": 48.065987,
+   "lon": 11.613192,
+   "address": null,
+   "phone": "+49 89 6113988",
+   "openingHours": "\"nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/3822455694",
+   "name": "Dr. med Antonia Thiel",
+   "type": "DOCTOR",
+   "lat": 48.071577,
+   "lon": 11.532806,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/1751083467",
@@ -3317,6 +4357,16 @@
    "openingHours": "Mo-Tu 08:00-12:00,16:00-18:00; We,Fr 08:00-12:00; Th 08:00-12:00,17:00-19:00; Sa-Su,PH off"
   },
   {
+   "id": "osm:node/11027604324",
+   "name": "Dr. med Stefanie Friedrich",
+   "type": "DOCTOR",
+   "lat": 48.049185,
+   "lon": 11.536091,
+   "address": "Eichleite 77, 82031 Grünwald",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/13243161132",
    "name": "Dr. med Tatsch",
    "type": "DOCTOR",
@@ -3407,6 +4457,16 @@
    "openingHours": "Mo,Fr 15:00-18:00; Tu,Th 09:00-12:00"
   },
   {
+   "id": "osm:node/1139202894",
+   "name": "Dr. med. Andrea Dornaus",
+   "type": "DOCTOR",
+   "lat": 48.063873,
+   "lon": 11.662766,
+   "address": "Margreider Platz 4, 85521 Ottobrunn",
+   "phone": "+49 89 6106676",
+   "openingHours": "Mo,We,Fr 08:30-12:30; Th 08:30-12:30,15:00-18:30; \"nach Vereinbarung\"; Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/10674192767",
    "name": "Dr. med. Andreas Beck",
    "type": "DOCTOR",
@@ -3447,6 +4507,16 @@
    "openingHours": "Mo 08:00-12:00,16:00-18:30; Tu-We,Fr 08:00-12:00; Th 08:00-12:00,15:30-18:00"
   },
   {
+   "id": "osm:node/9354007512",
+   "name": "Dr. med. Angelica Torster, Fachärztin für Augenheilkunde",
+   "type": "DOCTOR",
+   "lat": 48.057152,
+   "lon": 11.523793,
+   "address": "Kirchplatz 9, 82049 Pullach",
+   "phone": "+49 89 750763950",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/5319822990",
    "name": "Dr. med. Angelika Erdkönig",
    "type": "DOCTOR",
@@ -3477,6 +4547,16 @@
    "openingHours": "Mo,Tu,Th 08:00-13:00,16:00-19:00; We,Fr 08:00-12:30"
   },
   {
+   "id": "osm:node/4162583692",
+   "name": "Dr. med. Axel Trammer, Dr. med. Roland Greber",
+   "type": "DOCTOR",
+   "lat": 48.105104,
+   "lon": 11.415213,
+   "address": "Bahnhofstraße 42, 82152 Planegg",
+   "phone": "+49 89 85699383",
+   "openingHours": "Mo-Tu 09:00-12:00,15:00-17:00; Fr 09:00-14:00; PH off"
+  },
+  {
    "id": "osm:node/11133474748",
    "name": "Dr. med. Axel-J. Potempa",
    "type": "DOCTOR",
@@ -3485,6 +4565,26 @@
    "address": "Karl-Theodor-Straße 72, 80803 München",
    "phone": "+49 89 228 800 00",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/9108140754",
+   "name": "Dr. med. B. Kowalski",
+   "type": "DOCTOR",
+   "lat": 48.075936,
+   "lon": 11.664828,
+   "address": "Hauptstraße 23, 85579 Neubiberg",
+   "phone": "+49 89 604091",
+   "openingHours": "\"Montag - Mittwoch nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/4706898400",
+   "name": "Dr. med. Barbara Murken",
+   "type": "DOCTOR",
+   "lat": 48.06649,
+   "lon": 11.677377,
+   "address": "Ludwig-Thoma-Straße 13, 85521 Ottobrunn",
+   "phone": "+49 89 604151",
+   "openingHours": "\"Sprechstunden nach Vereinbarung\""
   },
   {
    "id": "osm:node/8238563466",
@@ -3717,6 +4817,16 @@
    "openingHours": "Mo,We 08:00-12:00; Tu,Th 08:00-12:00,14:00-17:00; Fr 08:00-13:00"
   },
   {
+   "id": "osm:node/4602307255",
+   "name": "Dr. med. Dirk Tschauder",
+   "type": "DOCTOR",
+   "lat": 48.063442,
+   "lon": 11.678811,
+   "address": "Roseggerstraße 53, 85521 Ottobrunn",
+   "phone": "+49 89 12475377",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/9047713110",
    "name": "Dr. med. Dorette Poland",
    "type": "DOCTOR",
@@ -3847,6 +4957,16 @@
    "openingHours": "Mo-We 09:00-12:00,14:00-17:00; Th 09:00-12:00; Fr 09:00-14:00"
   },
   {
+   "id": "osm:node/13984819501",
+   "name": "Dr. med. Ferdinand Simon - Kinderarzt in Unterhaching",
+   "type": "DOCTOR",
+   "lat": 48.066063,
+   "lon": 11.612928,
+   "address": "Bahnhofsweg 8, 82008",
+   "phone": "+49 89 6114411",
+   "openingHours": "Mo-Fr 08:30-11:30, Mo,We,Th 13:00-17:30, Fr 13:00-15:00"
+  },
+  {
    "id": "osm:node/1516062988",
    "name": "Dr. med. Florian Vogel",
    "type": "DOCTOR",
@@ -3877,6 +4997,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/6539420683",
+   "name": "Dr. med. Fred W.-D. Springer, Dr. med. Sabine Neuhauser",
+   "type": "DOCTOR",
+   "lat": 48.064374,
+   "lon": 11.662992,
+   "address": "Naupliaallee 8, 85521 Ottobrunn",
+   "phone": "+49 89 6099088",
+   "openingHours": "Mo 09:00-12:00,15:00-17:00; Tu 0:00-12:00,\"nach Vereinbarung\"; We 09:00-12:00,14:00-17:00; Th \"nach Vereinbarung\",15:00-18:00; Fr 09:00-13:00; Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/13072780983",
    "name": "Dr. med. Frieder Brückner",
    "type": "DOCTOR",
@@ -3885,6 +5015,16 @@
    "address": "Mechthildenstraße 42, 80639 München",
    "phone": "+49 89 173300",
    "openingHours": "Mo 08:30-12:30, Tu 08:30-12:00, Th 08:30-12:00, Mo,Th,Fr 15:30-18:30"
+  },
+  {
+   "id": "osm:node/10934942417",
+   "name": "Dr. med. Friederike Stalf / Dr. med. Michael Knoop",
+   "type": "DOCTOR",
+   "lat": 48.103001,
+   "lon": 11.419104,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/654252804",
@@ -4007,6 +5147,36 @@
    "openingHours": "Mo,Th 08:00-12:00,13:30-19:00; Tu 13:30-18:00; Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/4189863891",
+   "name": "Dr. med. Hans-Joachim Wild",
+   "type": "DOCTOR",
+   "lat": 48.056984,
+   "lon": 11.667476,
+   "address": "Rosenheimer Landstraße 107, 85521 Hohenbrunn",
+   "phone": "+49 89 6096523",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1139202922",
+   "name": "Dr. med. Harald K. Müller",
+   "type": "DOCTOR",
+   "lat": 48.063843,
+   "lon": 11.662776,
+   "address": "Margreider Platz 4, 85521 Ottobrunn",
+   "phone": "+49 89 6106676",
+   "openingHours": "Mo,Th 08:00-12:00,15:00-17:00; Tu,Fr 08:00-12:00; \"nach Vereinbarung\"; Sa,Su,PH off"
+  },
+  {
+   "id": "osm:node/8579775440",
+   "name": "Dr. med. Harald Kissel, Dr. med. Christo Minov",
+   "type": "DOCTOR",
+   "lat": 48.062025,
+   "lon": 11.67364,
+   "address": "Ottostraße 47, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "\"Sprechstunde nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/3353748259",
    "name": "Dr. med. Heidrun Malze",
    "type": "DOCTOR",
@@ -4015,6 +5185,16 @@
    "address": "Sollner Straße 39, 81479 München",
    "phone": "+49 89 792285",
    "openingHours": "We,Fr 08:00-12:00; Tu 16:00-18:00"
+  },
+  {
+   "id": "osm:node/6088335565",
+   "name": "Dr. med. Heike Stenzel",
+   "type": "DOCTOR",
+   "lat": 48.018823,
+   "lon": 11.590907,
+   "address": "Tisinstraße 56a, 82041 Oberhaching",
+   "phone": "+49 89 6133513",
+   "openingHours": "Mo,Tu 08:00-11:00,14:00-17:00; We 08:00-11:00; Th 08:00-11:00,14:30-17:30; Fr 08:00-11:00 || \"nach Vereinbarung\""
   },
   {
    "id": "osm:node/11020553591",
@@ -4137,6 +5317,16 @@
    "openingHours": "Mo-Tu,Th 08:00-12:00,15:00-18:00; We,Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/4195936733",
+   "name": "Dr. med. Julia Hiller und Dr. med. Yumiko Leuchten",
+   "type": "DOCTOR",
+   "lat": 48.102966,
+   "lon": 11.421974,
+   "address": "Bräuhausstraße 4a, 82152 Planegg",
+   "phone": "+49 89 86379613",
+   "openingHours": "Mo 09:00-13:00,14:00-18:00; Tu 08:30-13:00,14:00-17:30; We 08:30-14:30; Th 09:00-13:00,14:00-17:00; Fr 08:00-13:00; PH off"
+  },
+  {
    "id": "osm:node/6506747931",
    "name": "Dr. med. Julia Schmölz",
    "type": "DOCTOR",
@@ -4145,6 +5335,16 @@
    "address": "Ungererstraße 118, 80805 München",
    "phone": "+49 89 36037711",
    "openingHours": "Mo-Fr 08:30-12:30; Mo,Th 14:30-17:30; PH off"
+  },
+  {
+   "id": "osm:node/3271178490",
+   "name": "Dr. med. Julia Stegmaier / Stefan Böll",
+   "type": "DOCTOR",
+   "lat": 48.075224,
+   "lon": 11.666135,
+   "address": null,
+   "phone": "+49 89 60088888",
+   "openingHours": "\"only after registration\""
   },
   {
    "id": "osm:node/14101274901",
@@ -4195,6 +5395,16 @@
    "address": "Entenbachstraße 10, 81541 München",
    "phone": "+49 89 65 35 98",
    "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 15:00-18:00"
+  },
+  {
+   "id": "osm:node/8579775441",
+   "name": "Dr. med. Karin Tust, Dr. med. Sabrina Brandl",
+   "type": "DOCTOR",
+   "lat": 48.062061,
+   "lon": 11.673796,
+   "address": "Ottostraße 47, 85521 Ottobrunn",
+   "phone": "+49 89 6090222",
+   "openingHours": "Mo-Fr 08:00-11:00, Mo,Th 14:00-17:00"
   },
   {
    "id": "osm:node/13801020735",
@@ -4357,6 +5567,16 @@
    "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 15:00-18:00"
   },
   {
+   "id": "osm:node/869949987",
+   "name": "Dr. med. Maresa Schicker",
+   "type": "DOCTOR",
+   "lat": 48.064323,
+   "lon": 11.662861,
+   "address": "Naupliaallee 8, 85521 Ottobrunn",
+   "phone": "+49 89 6097066",
+   "openingHours": "Mo,We 08:00-12:00,14:00-16:30; Tu 07:30-11:30,15:00-19:00; Th 08:00-12:00; Fr 08:00-13:00; Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/888984218",
    "name": "Dr. med. Margit Süßmann",
    "type": "DOCTOR",
@@ -4375,6 +5595,16 @@
    "address": "Aldegreverstraße 32, 80687 München",
    "phone": "+49 89 563864",
    "openingHours": "Mo, Tu, Th 08:00-13:00, 14:00-17:00; We, Fr 08:00-13:00; PH off"
+  },
+  {
+   "id": "osm:node/9613117218",
+   "name": "Dr. med. Markus Heyenbrock",
+   "type": "DOCTOR",
+   "lat": 48.161197,
+   "lon": 11.753752,
+   "address": "Hauptstraße 20a, 85551 Kirchheim",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Th 15:00-18:00"
   },
   {
    "id": "osm:node/14047853182",
@@ -4397,6 +5627,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/5218978612",
+   "name": "Dr. med. Markus Schöpflin",
+   "type": "DOCTOR",
+   "lat": 48.075918,
+   "lon": 11.664846,
+   "address": "Hauptstraße 23, 85579 Neubiberg",
+   "phone": "+49 89 604091",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo-We 14:00-17:00; \"und nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/14122753502",
    "name": "Dr. med. Martin Liebau",
    "type": "DOCTOR",
@@ -4404,6 +5644,16 @@
    "lon": 11.561788,
    "address": "Maistraße 12, 80337",
    "phone": "+4989 534554",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5208085354",
+   "name": "Dr. med. Maru Bohdansky",
+   "type": "DOCTOR",
+   "lat": 48.03927,
+   "lon": 11.522247,
+   "address": "Marktplatz 5, 82031 Grünwald",
+   "phone": null,
    "openingHours": null
   },
   {
@@ -4517,6 +5767,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/957103151",
+   "name": "Dr. med. Nikola Seidel",
+   "type": "DOCTOR",
+   "lat": 48.069182,
+   "lon": 11.61172,
+   "address": "Fasanenstraße 8b",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/4408268888",
    "name": "Dr. med. Oksana Vovk-Debryckyi",
    "type": "DOCTOR",
@@ -4527,6 +5787,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8564359381",
+   "name": "Dr. med. Oliver Bunz",
+   "type": "DOCTOR",
+   "lat": 48.06196,
+   "lon": 11.673867,
+   "address": "Ottostraße 47, 85521 Ottobrunn",
+   "phone": "+49 89 6084400",
+   "openingHours": "Mo,Tu,Th 08:00-12:30,15:00-18:00; We,Fr 07:30-12:30"
+  },
+  {
    "id": "osm:node/1751083453",
    "name": "Dr. med. Opitz",
    "type": "DOCTOR",
@@ -4535,6 +5805,16 @@
    "address": "Truderinger Straße 272, 81825 München",
    "phone": "+49 89 45454601",
    "openingHours": "Mo,Fr 10:00-18:00; Tu-Th 08:00-16:00"
+  },
+  {
+   "id": "osm:node/4162564277",
+   "name": "Dr. med. Patricia Blecher",
+   "type": "DOCTOR",
+   "lat": 48.105069,
+   "lon": 11.415357,
+   "address": "Bahnhofstraße 42, 82152 Planegg",
+   "phone": "+49 89 8598596",
+   "openingHours": "Mo-Tu 09:00-12:00,15:00-18:00; We,Fr 09:00-13:00; Th 09:00-12:00,15:00-17:00; PH off"
   },
   {
    "id": "osm:node/4451767611",
@@ -4637,6 +5917,16 @@
    "openingHours": "Tu-Th 10:00-13:00,15:00-18:00"
   },
   {
+   "id": "osm:node/3884087800",
+   "name": "Dr. med. Rainer Gillessen",
+   "type": "DOCTOR",
+   "lat": 48.057048,
+   "lon": 11.667426,
+   "address": "Rosenheimer Landstraße 107, 85521 Hohenbrunn",
+   "phone": "+49 89 6091777",
+   "openingHours": "We 08:30-12:00; Mo,Tu,Th 08:30-12:00,14:30-17:00; Fr 08:30-14:00"
+  },
+  {
    "id": "osm:node/10281842110",
    "name": "Dr. med. Ralf Frönicke",
    "type": "DOCTOR",
@@ -4667,6 +5957,16 @@
    "openingHours": "Mo,Th 08:00-12:00, 14:00-19:00; Tu 08:00-12:00, 14:00-18:00; We,Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/3725331120",
+   "name": "Dr. med. Regina Maria Trammer",
+   "type": "DOCTOR",
+   "lat": 48.103324,
+   "lon": 11.420458,
+   "address": null,
+   "phone": "+49 89 8596440",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/11133474745",
    "name": "Dr. med. Reiner Röhl",
    "type": "DOCTOR",
@@ -4695,6 +5995,26 @@
    "address": "Müllerstraße 31, 80469 München",
    "phone": "+49 89 210 237 10",
    "openingHours": "Mo-Fr 10:00-12:00"
+  },
+  {
+   "id": "osm:node/3271178489",
+   "name": "Dr. med. Roland Kittner",
+   "type": "DOCTOR",
+   "lat": 48.075295,
+   "lon": 11.666152,
+   "address": null,
+   "phone": "+49 89 604206",
+   "openingHours": "Mo-Fr 07:30-11:30 || Mo,Tu,Th 16:00-18:00"
+  },
+  {
+   "id": "osm:node/9066977721",
+   "name": "Dr. med. Roman Steinhuber",
+   "type": "DOCTOR",
+   "lat": 48.069528,
+   "lon": 11.678115,
+   "address": "Am Brunneck 10, 85521 Ottobrunn",
+   "phone": "+49 89 605156",
+   "openingHours": "Mo 09:30-12:00,14:30-18:00; Tu 09:30-12:00,14:00-16:00; We 09:30-12:00; Th 09:30-12:00,14:30-18:00; Fr 09:30-12:00"
   },
   {
    "id": "osm:node/11881372752",
@@ -4735,6 +6055,16 @@
    "address": null,
    "phone": "+4989161805",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/8968939681",
+   "name": "Dr. med. Sabine Hörer",
+   "type": "DOCTOR",
+   "lat": 48.067336,
+   "lon": 11.6681,
+   "address": "Putzbrunner Straße 34, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:30-12:30"
   },
   {
    "id": "osm:node/6651519515",
@@ -4857,6 +6187,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/12086213993",
+   "name": "Dr. med. Thomas Heinik",
+   "type": "DOCTOR",
+   "lat": 48.177374,
+   "lon": 11.754311,
+   "address": "Estermannweg 1, 85551 Kirchheim bei München",
+   "phone": "+49 89 9044818",
+   "openingHours": "Mo-Fr 08:00-12:00, PH off"
+  },
+  {
    "id": "osm:node/5727904108",
    "name": "Dr. med. Thomas Nickel",
    "type": "DOCTOR",
@@ -4895,6 +6235,16 @@
    "address": "Wörthstraße 19, 81667 München",
    "phone": "+498944119911",
    "openingHours": "\"nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/956249024",
+   "name": "Dr. med. Tobias Lerner, Dr. med. Bastian Samkiewicz",
+   "type": "DOCTOR",
+   "lat": 48.071897,
+   "lon": 11.606554,
+   "address": "Münchner Straße 42, 82008 Unterhaching",
+   "phone": "+49 89 619588",
+   "openingHours": "Mo,Th 08:30-12:00,15:00-18:00; Tu,We 08:30-12:00; Fr 08:30-14:30"
   },
   {
    "id": "osm:node/12106112388",
@@ -4955,6 +6305,16 @@
    "address": null,
    "phone": null,
    "openingHours": "Mo 08:30-13:00,16:00-18:00; Tu 08:30-13:00; Th 08:30-13:00; Fr 08:00-12:00; We off"
+  },
+  {
+   "id": "osm:node/3822455693",
+   "name": "Dr. med. Ute Wahlländer",
+   "type": "DOCTOR",
+   "lat": 48.07163,
+   "lon": 11.53281,
+   "address": null,
+   "phone": "+49 89 7912507",
+   "openingHours": null
   },
   {
    "id": "osm:node/14180268801",
@@ -5137,6 +6497,16 @@
    "openingHours": "Mo-Th 09:00-12:00,15:00-18:00; We,Fr 09:00-12:00"
   },
   {
+   "id": "osm:node/3172446439",
+   "name": "Dr. med.Magnus Idzikowski",
+   "type": "DOCTOR",
+   "lat": 48.110617,
+   "lon": 11.731171,
+   "address": "Bahnhofplatz 4g, 85540 Haar",
+   "phone": "+49 89 4600920",
+   "openingHours": "Mo 08:30-13:00; Tu 08:30-13:00; We 09:00-12:00; Th 08:30-13:00; Fr 08:30-13:00; Sa,Su,PH off"
+  },
+  {
    "id": "osm:node/5963612974",
    "name": "Dr./IMF Buk. Michael Bake Vel Bakin",
    "type": "DOCTOR",
@@ -5145,6 +6515,16 @@
    "address": "Gnadenwaldplatz 9, 81825 München",
    "phone": "+49 89 422427",
    "openingHours": "Mo-Fr 09:30-12:30, Mo,Tu 17:00-19:00"
+  },
+  {
+   "id": "osm:node/11079231265",
+   "name": "Dr.Susanne Vedra",
+   "type": "DOCTOR",
+   "lat": 48.063994,
+   "lon": 11.613426,
+   "address": "Hauptstraße 14, 82008 Unterhaching",
+   "phone": "+49 89 611 73 70",
+   "openingHours": "Mo,Tu 08:00-12:00,15:00-18:30; We 08:00-12:00; Th 08:00-12:00,15:00-18:00; Fr 08:00-12:00"
   },
   {
    "id": "osm:node/6807584328",
@@ -5167,6 +6547,16 @@
    "openingHours": "\"nach Vereinbarung\""
   },
   {
+   "id": "osm:node/1008177088",
+   "name": "Dr.med. Karl Hans Joseph",
+   "type": "DOCTOR",
+   "lat": 48.062997,
+   "lon": 11.662861,
+   "address": null,
+   "phone": "+49 89 6096606",
+   "openingHours": "Mo-Th 10:00-12:00,15:00-17:00; We 10:00-12:00,15:00-19:00; Fr 10:00-12:00"
+  },
+  {
    "id": "osm:node/2649978012",
    "name": "Dr.med. Kumpermond",
    "type": "DOCTOR",
@@ -5185,6 +6575,16 @@
    "address": "Therese-Giehse-Allee 70, 81739 München",
    "phone": "+49 89 6731131",
    "openingHours": "Mo-We,Fr 08:30-12:00, Mo 14:30-17:30, Tu 14:30-18:00, We 14:00-16:00, Th 14:30-17:00"
+  },
+  {
+   "id": "osm:node/939378872",
+   "name": "Dr.med. Steffen Bössner & Kollegen",
+   "type": "DOCTOR",
+   "lat": 48.059493,
+   "lon": 11.666485,
+   "address": "Ottostraße 8, 85521 Ottobrunn",
+   "phone": "+49 89 6091444",
+   "openingHours": "Mo-Fr 08:30-12:30, Mo,Tu,Th 15:00-17:30"
   },
   {
    "id": "osm:node/14017591169",
@@ -5215,6 +6615,16 @@
    "address": null,
    "phone": "+49 89 88 55 77",
    "openingHours": "Mo 15:00-18:00, Mo-Fr 08:00-12:00, Tu 14:00-17:00, Th 16:00-19:00"
+  },
+  {
+   "id": "osm:node/6564646049",
+   "name": "Dres. Höfling und Stahl",
+   "type": "DOCTOR",
+   "lat": 48.07506,
+   "lon": 11.652299,
+   "address": "Alte Landstraße 25, 85521 Ottobrunn",
+   "phone": "+49 89 6093950",
+   "openingHours": "Mo,Tu,Th 08:00-11:30,14:00-18:00; We 08:00-11:30; Fr,Sa,Su,PH off"
   },
   {
    "id": "osm:node/12413154177",
@@ -5257,6 +6667,16 @@
    "openingHours": "\"Sprechzeiten nur nach Vereinbahrung\""
   },
   {
+   "id": "osm:node/3357981299",
+   "name": "Drs Abbushi",
+   "type": "DOCTOR",
+   "lat": 48.018936,
+   "lon": 11.587599,
+   "address": "Bahnhofstraße 21, 82041 Oberhaching",
+   "phone": "+49 89 613 28 85",
+   "openingHours": "Mo-Fr 08:30-11:30, Mo,Th 16:00-18:30, Tu 16:00-18:30"
+  },
+  {
    "id": "osm:node/383909161",
    "name": "Drs. med. Herold",
    "type": "DOCTOR",
@@ -5274,6 +6694,16 @@
    "lon": 11.62097,
    "address": null,
    "phone": "+49 89 92333940",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1601411448",
+   "name": "EUGNATH",
+   "type": "DOCTOR",
+   "lat": 48.07646,
+   "lon": 11.663277,
+   "address": "Hauptstraße 17a, 85579 Neubiberg",
+   "phone": "+49 89 602121",
    "openingHours": null
   },
   {
@@ -5477,6 +6907,16 @@
    "openingHours": "Mo 09:00-12:00,14:00-16:00; Tu,Th 09:00-12:00,15:00-17:00; We,Fr 09:00-12:00"
   },
   {
+   "id": "osm:node/8044472494",
+   "name": "Familienpraxis Bella Landa",
+   "type": "DOCTOR",
+   "lat": 48.091282,
+   "lon": 11.470529,
+   "address": "Ammerseestraße 2, 82061 Neuried",
+   "phone": "+49 89 758090",
+   "openingHours": "Mo 08:00-12:00,16:00-18:00; Tu 08:00-12:00; Th 08:00-12:00,16:00-19:00; Fr 08:00-13:00 \"nur nach Vereinbarung\"; PH off"
+  },
+  {
    "id": "osm:node/13371541207",
    "name": "Farid Raufi",
    "type": "DOCTOR",
@@ -5537,6 +6977,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/11750262272",
+   "name": "Frauenarztpraxis Dr. med. Naira Grigoryan",
+   "type": "DOCTOR",
+   "lat": 48.10457,
+   "lon": 11.416374,
+   "address": "Bahnhofstraße 41, 82152 Planegg",
+   "phone": "+49 89 8595559",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/11599428439",
    "name": "Frauenarztpraxis Julia Giesen",
    "type": "DOCTOR",
@@ -5587,6 +7037,16 @@
    "openingHours": "Mo,Tu 08:00-13:00, We-Fr 08:00-12:00, Mo,Th 14:00-18:00, Tu 14:00-16:00"
   },
   {
+   "id": "osm:node/3226901998",
+   "name": "Frauenärzte-Gemeinschaft",
+   "type": "DOCTOR",
+   "lat": 48.108142,
+   "lon": 11.722217,
+   "address": "Am See 11, 85540 Haar",
+   "phone": "+49 89 46 96 56",
+   "openingHours": "Mo,Th 07:00-19:00; Tu,We 07:00-18:00; Fr 08:00-17:00"
+  },
+  {
    "id": "osm:node/7415449592",
    "name": "Frauenärztin",
    "type": "DOCTOR",
@@ -5607,6 +7067,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/3331582462",
+   "name": "Frauenärztin Oberhaching",
+   "type": "DOCTOR",
+   "lat": 48.025765,
+   "lon": 11.596329,
+   "address": "Kirchplatz 8, 82041 Oberhaching",
+   "phone": "+49 89 6135556",
+   "openingHours": "Mo 08:30-13:00,14:00-18:00; Tu 08:00-12:30,15:00-19:00; We 08:00-13:00; Th 08:00-13:00,14:00-18:00; Fr 08:00-13:00"
+  },
+  {
    "id": "osm:node/13108859318",
    "name": "Frauenärztin Wimbauer-Müller",
    "type": "DOCTOR",
@@ -5625,6 +7095,16 @@
    "address": "Leopoldstraße 58, 80802 München",
    "phone": "+49 89 347127",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/3226901995",
+   "name": "Frederike Zanzinger",
+   "type": "DOCTOR",
+   "lat": 48.108071,
+   "lon": 11.722215,
+   "address": "Am See 11, 85540 Haar",
+   "phone": "+49 89 46 70 00",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,We,Th 14:00-17:00"
   },
   {
    "id": "osm:node/3325533552",
@@ -5675,6 +7155,16 @@
    "address": "Hahnenstraße 10, 80539 München",
    "phone": "+49 89 2881420",
    "openingHours": "Mo-Th 08:00-17:00; Fr 08:00-14:00; PH closed"
+  },
+  {
+   "id": "osm:node/3472115799",
+   "name": "Gastroenterologie Ärztehaus Grünwald",
+   "type": "DOCTOR",
+   "lat": 48.048376,
+   "lon": 11.53257,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/11012961224",
@@ -5737,6 +7227,16 @@
    "openingHours": "Mo-Th 08:15-17:15; Fr 08:15-12:00"
   },
   {
+   "id": "osm:node/4433818537",
+   "name": "Gemeinschaftspraxis Andrea Meißner & Dr. Roland Widmer",
+   "type": "DOCTOR",
+   "lat": 48.248143,
+   "lon": 11.651138,
+   "address": "Münchener Straße 17a, 85748 Garching bei München",
+   "phone": "+49 89 30 666 277",
+   "openingHours": "Mo,Th 08:00-12:00,14:00-17:00; Tu 08:00-12:00,14:00-19:00; We,Fr 08:00-12:00"
+  },
+  {
    "id": "osm:node/2786527475",
    "name": "Gemeinschaftspraxis Blankenfeld & Völkl",
    "type": "DOCTOR",
@@ -5745,6 +7245,16 @@
    "address": "Winzererstraße 142, 80797 München",
    "phone": "+49 89 304421",
    "openingHours": "Mo,Th 15:00-18:00, Mo-Fr 08:15-12:00, Tu 16:00-19:00"
+  },
+  {
+   "id": "osm:node/3128060486",
+   "name": "Gemeinschaftspraxis Dr. Beier",
+   "type": "DOCTOR",
+   "lat": 48.020943,
+   "lon": 11.48656,
+   "address": "82065",
+   "phone": "+49 89 7933343",
+   "openingHours": "Mo,Th 08:00-11:00,16:00-19:00; Tu 16:00-19:00; We 08:00-11:00; Fr 08:00-12:00; PH off"
   },
   {
    "id": "osm:node/6472161092",
@@ -5765,6 +7275,16 @@
    "address": "Nymphenburger Straße 87, 80636 München",
    "phone": "+49 89 129 60 22",
    "openingHours": "Mo,Tu,Th 08:00-13:00,15:00-18:00; We 08:00-13:00; Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/9192527953",
+   "name": "Gemeinschaftspraxis Dr. Hildegard und Bernhard Schub",
+   "type": "DOCTOR",
+   "lat": 48.183912,
+   "lon": 11.633378,
+   "address": "Münchner Straße 21c, 85774 Unterföhring",
+   "phone": "+49 89 95 82 19 64",
+   "openingHours": "Mo,Fr 08:00-10:00,15:00-18:00; Tu 09:00-12:00,14:00-17:00; We 15:00-18:00; Th 09:00-12:00; PH off"
   },
   {
    "id": "osm:node/4515797695",
@@ -5797,6 +7317,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/3719261493",
+   "name": "Gemeinschaftspraxis Dr. med C. Huber und H. Silbernagl",
+   "type": "DOCTOR",
+   "lat": 48.040657,
+   "lon": 11.521239,
+   "address": "Rathausplatz 1, 82031 Grünwald",
+   "phone": "+49 89 6411781",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,15:30-18:00; We 08:00-12:00; Fr 08:00-14:00 || \"nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/343175393",
+   "name": "Gemeinschaftspraxis Dr. med. I. Fechner, Dr. med. B. Geier",
+   "type": "DOCTOR",
+   "lat": 48.060848,
+   "lon": 11.66445,
+   "address": "Rosenheimer Landstraße 75, 85521 Ottobrunn",
+   "phone": "+49 89 6091074",
+   "openingHours": "Mo-Fr 08:00-13:00, Mo,Th 15:00-18:00"
+  },
+  {
    "id": "osm:node/11947142269",
    "name": "Gemeinschaftspraxis Dr. med. Walter Krebs, Lukas Krebs",
    "type": "DOCTOR",
@@ -5805,6 +7345,26 @@
    "address": "81669",
    "phone": "+4989401789",
    "openingHours": "Mo, Th 08:00-11:30, 15:30-18:00; We, Fr 08:00-11:30; Tu \"Nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/869949981",
+   "name": "Gemeinschaftspraxis Dres. Oversohl",
+   "type": "DOCTOR",
+   "lat": 48.061903,
+   "lon": 11.662965,
+   "address": "Rosenheimer Landstraße 70, 85521 Ottobrunn",
+   "phone": "+49 89 6095333",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10761940184",
+   "name": "Gemeinschaftspraxis Dres. Westermeier und Siegmund",
+   "type": "DOCTOR",
+   "lat": 48.103656,
+   "lon": 11.419377,
+   "address": "Bahnhofstraße 19, 82152 Planegg",
+   "phone": "+49 89 8598230",
+   "openingHours": "Mo 08:00-14:00,15:00-18:00; Tu 07:30-13:00,14:00-18:00; We 08:00-13:00,14:00-16:00; Th 08:00-13:00,14:00-18:00; Fr 07:30-13:00; Sa,Su,PH off"
   },
   {
    "id": "osm:node/8904829385",
@@ -5835,6 +7395,16 @@
    "address": "Augsburgerstraße 4, 80337 München",
    "phone": null,
    "openingHours": "Mo,Th 08:00-13:00,15:00-18:00; Tu 08:00-16:30; We,Fr 08:00-13:00"
+  },
+  {
+   "id": "osm:node/957266451",
+   "name": "Gemeinschaftspraxis Straßburg & Frisch",
+   "type": "DOCTOR",
+   "lat": 48.079555,
+   "lon": 11.606663,
+   "address": "Parkstraße 19, 82008 Unterhaching",
+   "phone": "+49 89 6113580",
+   "openingHours": "Mo 08:00-15:30; Tu 08:00-12:00,15:30-19:00; We 08:00-15:00; Th 08:00-12:00,15:30-18:00; Fr 08:00-12:00"
   },
   {
    "id": "osm:node/7028059603",
@@ -5887,6 +7457,16 @@
    "openingHours": "Mo,We,Th 08:00-13:00,14:00-18:00; Tu 08:00-13:00,14:00-17:00; Fr 08:00-12:00,13:00-16:00; PH off"
   },
   {
+   "id": "osm:node/5511967238",
+   "name": "Georg Endisch",
+   "type": "DOCTOR",
+   "lat": 48.109873,
+   "lon": 11.720466,
+   "address": "Münchener Straße 17, 85540 Haar",
+   "phone": "+49 89 46 52 70",
+   "openingHours": "Mo,We-Fr 08:00-12:00, Mo 16:00-18:00, Th 16:00-18:30; Tu 07:30-12:00, Tu 14:00-16:30"
+  },
+  {
    "id": "osm:node/12549200188",
    "name": "Gesundheitsdienst",
    "type": "DOCTOR",
@@ -5905,6 +7485,16 @@
    "address": null,
    "phone": "+49 89 294445",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/5466362222",
+   "name": "Gottinger",
+   "type": "DOCTOR",
+   "lat": 48.075312,
+   "lon": 11.672691,
+   "address": "Hauptstraße 63a, 85579 Neubiberg",
+   "phone": "+49 89 18922836",
+   "openingHours": "Mo,Th 08:30-12:00; Tu,We,Fr 08:30-12:30; Sa,Su,PH off"
   },
   {
    "id": "osm:node/6985070979",
@@ -6037,6 +7627,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/10297094439",
+   "name": "HNO Praxis & Ästhetik",
+   "type": "DOCTOR",
+   "lat": 48.020133,
+   "lon": 11.584861,
+   "address": "Bahnhofstraße 36, 82041 Oberhaching",
+   "phone": "+49 89 609 65 24",
+   "openingHours": "Mo- Th 08:00-13:00,15:00-18:00; Fr 08:00-13:00"
+  },
+  {
    "id": "osm:node/9399173218",
    "name": "HNO Praxis Fürstenried, Neuried, Solln, Planegg",
    "type": "DOCTOR",
@@ -6087,6 +7687,16 @@
    "openingHours": "Mo-Fr 08:30-13:00, Mo,Tu,Th 14:00-18:00"
   },
   {
+   "id": "osm:node/12871215365",
+   "name": "HNO Zentrum Oberschleißheim",
+   "type": "DOCTOR",
+   "lat": 48.263714,
+   "lon": 11.55529,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/8690855449",
    "name": "HNO am Rotkreuzplatz",
    "type": "DOCTOR",
@@ -6105,6 +7715,26 @@
    "address": "Hotterstraße 3",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/4116613589",
+   "name": "HNO im Isartal, Dr. Theda Balzer, Dr. Susanne Kraus",
+   "type": "DOCTOR",
+   "lat": 48.056958,
+   "lon": 11.523361,
+   "address": "Kirchplatz 8, 82049",
+   "phone": "+4989890540540",
+   "openingHours": "Mo 08:30-12:00,13:00-16:00; Tu 08:30-12:00,15:00-19:00; We 08:30-12:00; Th 08:30-12:00,15:00-18:00; Fr 08:30-12:00"
+  },
+  {
+   "id": "osm:node/3226901999",
+   "name": "HNO, Wolfram Müller",
+   "type": "DOCTOR",
+   "lat": 48.107105,
+   "lon": 11.721074,
+   "address": "Am See 18, 85540 Haar",
+   "phone": "+49 89 46 98 20",
+   "openingHours": "Mo,Tu,Th,Fr 09:00-12:00, Mo,Tu,Th 15:00-18:00"
   },
   {
    "id": "osm:node/6651462717",
@@ -6237,6 +7867,16 @@
    "openingHours": "Mo-Fr 08:30-11:30, Mo,We,Fr 15:30-18:00"
   },
   {
+   "id": "osm:node/8493479417",
+   "name": "Hausarzt Praxis Dr. Daum",
+   "type": "DOCTOR",
+   "lat": 48.249165,
+   "lon": 11.652904,
+   "address": "Bürgermeister-Amon-Straße 2, 85748 Garching b. München",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 14:00-18:00"
+  },
+  {
    "id": "osm:node/10098408726",
    "name": "Hausarzt Praxis am Wettersteinplatz",
    "type": "DOCTOR",
@@ -6297,6 +7937,16 @@
    "openingHours": "Mo 08:30-12:00,15:30-19:00; Tu-Th 08:30-12:00,15:30-18:00; Fr 08:30-12:00"
   },
   {
+   "id": "osm:node/3215720118",
+   "name": "Hausarztpraxis Deisenhofen",
+   "type": "DOCTOR",
+   "lat": 48.016829,
+   "lon": 11.585521,
+   "address": "Gleißentalstraße 5a, 82041 Oberhaching",
+   "phone": "+49 89 613 16 47",
+   "openingHours": "Mo,Tu,Th 08:00-12:30,16:00-19:00; We,Fr 08:00-12:30"
+  },
+  {
    "id": "osm:node/14130896002",
    "name": "Hausarztpraxis Dr. Davodyfar",
    "type": "DOCTOR",
@@ -6325,6 +7975,16 @@
    "address": "Waldtruderinger Straße 58, 81827 München",
    "phone": "+49 89 4304126",
    "openingHours": "Mo-Tu 08:00-12:00, 14:00-17:00; We 08:00-12:00; Th 08:00-12:00, 14:00-17:00; Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/3233283624",
+   "name": "Hausarztpraxis Dr. Zeuner",
+   "type": "DOCTOR",
+   "lat": 48.060977,
+   "lon": 11.669787,
+   "address": "Ottostraße 29, 85521 Ottobrunn",
+   "phone": "+49 89 6090266",
+   "openingHours": "Mo,Th 08:00-12:00,17:00-19:00; Tu 08:00-13:00; We 08:00-13:00; Fr 08:00-13:00"
   },
   {
    "id": "osm:node/7762573216",
@@ -6365,6 +8025,16 @@
    "address": "Feldmochinger Straße 230",
    "phone": "+49 89 1502695",
    "openingHours": "Mo-Fr 09:00-13:00, Mo,Tu 16:00-18:00"
+  },
+  {
+   "id": "osm:node/8768629651",
+   "name": "Hausarztpraxis Florian Deissenrieder",
+   "type": "DOCTOR",
+   "lat": 48.224548,
+   "lon": 11.675123,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/8837084346",
@@ -6507,6 +8177,16 @@
    "openingHours": "Mo-Tu,Th 08:30-12:00,14:00-18:00; We 08:30-12:00,14:00-19:00; Fr 08:30-12:00"
   },
   {
+   "id": "osm:node/4225155378",
+   "name": "Hausarztzentrum Stockdorf",
+   "type": "DOCTOR",
+   "lat": 48.091861,
+   "lon": 11.407244,
+   "address": "Bahnstraße 3, 82131 Gauting",
+   "phone": "+49 89 85661010",
+   "openingHours": "Mo-Fr 08:00-12:00; Mo,Th 16:00-18:00; PH off || \"und nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/13141185895",
    "name": "Hausärtzlich-internistische Gemeinschaftspraxis Dr. med. Ralph von Steinburg und Thomas Feldmer",
    "type": "DOCTOR",
@@ -6515,6 +8195,26 @@
    "address": "Candidplatz 13, 81543 München",
    "phone": "+49 89 653620",
    "openingHours": "Mo,Th 08:00-12:00,15:00-18:00; Tu 08:00-12:00,15:00-19:00; We,Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/1834969903",
+   "name": "Hausärzte Garching",
+   "type": "DOCTOR",
+   "lat": 48.249699,
+   "lon": 11.651652,
+   "address": "Bürgerplatz 6, 85748 Garching bei München",
+   "phone": "+49 89 329 15 38",
+   "openingHours": "Mo,Tu 08:00-18:00; We-Fr 08:00-16:00; PH off"
+  },
+  {
+   "id": "osm:node/12087622548",
+   "name": "Hausärzte Germering",
+   "type": "DOCTOR",
+   "lat": 48.134257,
+   "lon": 11.382826,
+   "address": "Krokusstraße 20, 82110 Germering",
+   "phone": "+49 89 54042024",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 16:00-18:00"
   },
   {
    "id": "osm:node/3675265091",
@@ -6637,6 +8337,16 @@
    "openingHours": "Mo 08:00-13:00,15:00-18:00; Tu-We 08:00-13:00; Th 15:00-18:00; Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/11664472269",
+   "name": "Hausärztliche Gemeinschaftspraxis Dr. Maier und Dr. Neef",
+   "type": "DOCTOR",
+   "lat": 48.105285,
+   "lon": 11.766134,
+   "address": "85591",
+   "phone": "+49 8106 378880",
+   "openingHours": "Mo-Fr 07:30-13:30, 14:45-18:00"
+  },
+  {
    "id": "osm:node/13610227501",
    "name": "Hausärztliche Gemeinschaftspraxis Dr. Westphal und Dr. Sailer",
    "type": "DOCTOR",
@@ -6707,6 +8417,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/13270796146",
+   "name": "Hautarztpraxis - Dr. med. Schuster-Grussler",
+   "type": "DOCTOR",
+   "lat": 48.27083,
+   "lon": 11.563986,
+   "address": null,
+   "phone": "+49 89 3102101",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/2714935601",
    "name": "Hautarztpraxis Dr. med. Juliane Habig",
    "type": "DOCTOR",
@@ -6714,6 +8434,16 @@
    "lon": 11.571728,
    "address": "Promenadeplatz 12, 80333 München",
    "phone": "+49 89 228801-02",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/956240504",
+   "name": "Hautarztpraxis Unterhaching",
+   "type": "DOCTOR",
+   "lat": 48.072591,
+   "lon": 11.605854,
+   "address": "Münchner Straße 48, 82008 Unterhaching",
+   "phone": "+49 89 6113849",
    "openingHours": null
   },
   {
@@ -6917,6 +8647,16 @@
    "openingHours": "Mo-Fr 08:30-12:00, Mo,Tu,Th 15:00-18:00; Sa,Su,PH off"
   },
   {
+   "id": "osm:node/2683136809",
+   "name": "Internisten München Ost",
+   "type": "DOCTOR",
+   "lat": 48.110266,
+   "lon": 11.718764,
+   "address": "Münchner Straße 25, 85540 München",
+   "phone": "+49 89 4306 100",
+   "openingHours": "Mo-Fr 08:00-12:00; Mo,Tu,Th 14:00-17:00; \"nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/3814731368",
    "name": "Internistische Gemeinschaftspraxis",
    "type": "DOCTOR",
@@ -6925,6 +8665,16 @@
    "address": "Plinganserstraße 33, 81369 München",
    "phone": "+49 89 774638",
    "openingHours": "Mo, We, Fr 09:00-12:00; Tu, Th 15:00-18:00 || \"Nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/246782553",
+   "name": "Internistische Gemeinschaftspraxis Germering",
+   "type": "DOCTOR",
+   "lat": 48.12822,
+   "lon": 11.376403,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/13147776037",
@@ -6977,6 +8727,36 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/3215720119",
+   "name": "Internistische Hausarztpraxis am Kirchplatz",
+   "type": "DOCTOR",
+   "lat": 48.025734,
+   "lon": 11.596399,
+   "address": "Kirchplatz 8, 82041 Oberhaching",
+   "phone": "+49 89 613 30 85",
+   "openingHours": "Mo 07:00-13:00,15:00-18:00; Tu 08:00-13:00,15:00-19:00; We 07:00-13:00; Th 08:00-13:00,15:00-18:00; Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/6936643753",
+   "name": "Internistische Praxis Gräfelfing",
+   "type": "DOCTOR",
+   "lat": 48.118945,
+   "lon": 11.429227,
+   "address": "Bahnhofstraße 98, 82166 Gräfelfing",
+   "phone": "+49 89 855280",
+   "openingHours": "Mo-Th 09:00-12:00, 15:00-17:00; Fr 09:00-12:00; PH off"
+  },
+  {
+   "id": "osm:node/8602091253",
+   "name": "Internistischen Hausarztpraxis Unterhaching",
+   "type": "DOCTOR",
+   "lat": 48.065875,
+   "lon": 11.612926,
+   "address": "Bahnhofsweg 8, 82008 Unterhaching",
+   "phone": "+49 89 611 99 179",
+   "openingHours": "Mo,Th 08:00-12:00,15:00-18:00; Tu 08:00-12:00,17:00-20:00; We,Fr 08:00-13:00"
+  },
+  {
    "id": "osm:node/13371522868",
    "name": "Internistisches Zentrum",
    "type": "DOCTOR",
@@ -6987,6 +8767,16 @@
    "openingHours": "Mo-Fr 09:00-12:00, Mo-Th 15:00-18:00"
   },
   {
+   "id": "osm:node/3226902002",
+   "name": "Internistisches Zentrum Kardiologie",
+   "type": "DOCTOR",
+   "lat": 48.109952,
+   "lon": 11.720536,
+   "address": "Münchener Straße 17, 85540 Haar",
+   "phone": "+49 89 45 68 95 53",
+   "openingHours": "Mo-Fr 08:00-13:00"
+  },
+  {
    "id": "osm:node/13084792560",
    "name": "Irena Feldmann",
    "type": "DOCTOR",
@@ -6995,6 +8785,16 @@
    "address": null,
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/9008386510",
+   "name": "Iris Philippsen",
+   "type": "DOCTOR",
+   "lat": 48.063855,
+   "lon": 11.690126,
+   "address": null,
+   "phone": null,
+   "openingHours": "\"Termine nach Vereinbarung\""
   },
   {
    "id": "osm:node/6984984307",
@@ -7045,6 +8845,16 @@
    "address": "Schleißheimer Straße 415, 80935 München",
    "phone": "+49 89 3148 014",
    "openingHours": "Mo-Fr 08:00-12:00; Mo,Th 14:00-18:00"
+  },
+  {
+   "id": "osm:node/1799679054",
+   "name": "Juri Gewitsch",
+   "type": "DOCTOR",
+   "lat": 48.104077,
+   "lon": 11.416784,
+   "address": "Poststraße 4, 82152 Planegg",
+   "phone": null,
+   "openingHours": "Mo,We 08:00-12:00,15:00-18:00; Tu,Fr 08:00-12:00; Th 08:00-12:00,16:00-19:00"
   },
   {
    "id": "osm:node/1648934586",
@@ -7117,6 +8927,16 @@
    "openingHours": "Mo,Tu,Th 08:00-12:00,15:00-17:00; We,Fr 08:00-13:00"
   },
   {
+   "id": "osm:node/956244059",
+   "name": "Kardiologie Unterhaching",
+   "type": "DOCTOR",
+   "lat": 48.07251,
+   "lon": 11.605909,
+   "address": "Münchner Straße 48, 82008 Unterhaching",
+   "phone": "+49 89 61 89 89",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Tu,Th 14:30-18:00"
+  },
+  {
    "id": "osm:node/13660723601",
    "name": "Kardiologie Zentrum München Bogenhausen",
    "type": "DOCTOR",
@@ -7127,6 +8947,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8228256177",
+   "name": "Kardiologische Praxis Dr. Vallbracht-Israng",
+   "type": "DOCTOR",
+   "lat": 48.062493,
+   "lon": 11.676119,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 09:00-12:00, Tu,Th 15:00-18:00"
+  },
+  {
+   "id": "osm:node/8228256175",
+   "name": "Kardiologische Privatpraxis Dr. Jänker",
+   "type": "DOCTOR",
+   "lat": 48.061708,
+   "lon": 11.674603,
+   "address": null,
+   "phone": null,
+   "openingHours": "\"Termine nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/4796565988",
    "name": "Karin Kolb Krankengymnastik-Praxis",
    "type": "DOCTOR",
@@ -7135,6 +8975,36 @@
    "address": "Friedrich-Eckart-Straße 50, 81929 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/996804516",
+   "name": "Karolin Diergarten",
+   "type": "DOCTOR",
+   "lat": 48.135187,
+   "lon": 11.376524,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10944236020",
+   "name": "Kernspintomagraphie München Ost",
+   "type": "DOCTOR",
+   "lat": 48.108879,
+   "lon": 11.723556,
+   "address": "Münchener Straße 11, 85540 Haar",
+   "phone": "+49 89 99 57 92 58",
+   "openingHours": "Mo-Fr 08:00-18:00"
+  },
+  {
+   "id": "osm:node/11079231270",
+   "name": "KfH Nierenzentrum",
+   "type": "DOCTOR",
+   "lat": 48.065901,
+   "lon": 11.613996,
+   "address": "Hauptstraße 2, 82008 Unterhaching",
+   "phone": "+49 89 64 27 53 33",
+   "openingHours": "Mo 08:00-12:30, Tu-Fr 08:00-12:00, Mo,We 15:00-18:00"
   },
   {
    "id": "osm:node/1363204217",
@@ -7175,6 +9045,16 @@
    "address": "Herzogstraße 39",
    "phone": null,
    "openingHours": "Mo,Th 08:00-12:00,15:00-17:00; Tu 08:00-12:00,14:00-17:00; We 08:00-12:00; Fr 09:00-12:00"
+  },
+  {
+   "id": "osm:node/13506992302",
+   "name": "Kinder- und Jugendarztpraxis Dr. Nestler",
+   "type": "DOCTOR",
+   "lat": 48.226041,
+   "lon": 11.467471,
+   "address": "Münchner Straße 159",
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/2409121683",
@@ -7267,6 +9147,16 @@
    "openingHours": "Mo 08:15-13:00, Mo 14:00-17:30, Tu 08:15-13:00, Tu 14:00-17:30, We 09:30-14:30, Th 08:15-13:00, Th 14:00-17:30, Fr 08:15-13:00"
   },
   {
+   "id": "osm:node/9219070841",
+   "name": "Kinderarztpraxis Dr. Johannes Tenbörg",
+   "type": "DOCTOR",
+   "lat": 48.251751,
+   "lon": 11.647292,
+   "address": "Maier-Leibnitz-Straße 1",
+   "phone": "+49 89 3202001",
+   "openingHours": "Mo,Tu 08:30-12:30,14:00-17:00; We,Fr 08:30-12:30; Th 08:30-12:30,15:30-18:30"
+  },
+  {
    "id": "osm:node/14232439592",
    "name": "Kinderarztpraxis Dr. Sebelefsky",
    "type": "DOCTOR",
@@ -7317,6 +9207,16 @@
    "openingHours": "Mo, We-Th 08:00-13:00, 14:00-17:00; Tu 08:00-14:00; Fr 08:00-13:30"
   },
   {
+   "id": "osm:node/2714942015",
+   "name": "Kinderarztpraxis Pullach",
+   "type": "DOCTOR",
+   "lat": 48.056998,
+   "lon": 11.523048,
+   "address": "Kirchplatz 7, 82049 Pullach im Isartal",
+   "phone": "+49 89 7937127",
+   "openingHours": "Mo-Th 08:30-13:00,14:00-17:00; Fr 08:30-13:00,14:00-16:00"
+  },
+  {
    "id": "osm:node/9214347686",
    "name": "Kinderarztpraxis Soulis",
    "type": "DOCTOR",
@@ -7335,6 +9235,26 @@
    "address": "Englschalkinger Straße 14, 81925 München",
    "phone": null,
    "openingHours": "Mo-Th 09:00-12:00; Mo-Th 14:00-17:00; Fr 09:00-12:00"
+  },
+  {
+   "id": "osm:node/9066977722",
+   "name": "Kinderarztpraxis am Brunneck",
+   "type": "DOCTOR",
+   "lat": 48.069518,
+   "lon": 11.67816,
+   "address": "Am Brunneck 10, 85521 Ottobrunn",
+   "phone": "+49 89 602224",
+   "openingHours": "Mo-Fr 08:00-12:00; Mo,Tu,Th 14:00-17:00"
+  },
+  {
+   "id": "osm:node/8379960117",
+   "name": "Kinderpsychiatrie Garching",
+   "type": "DOCTOR",
+   "lat": 48.248447,
+   "lon": 11.650879,
+   "address": "Münchener Straße 14, 85748 Garching",
+   "phone": "+49 89 326 2100",
+   "openingHours": "Mo-Th 09:00-13:00,14:00-17:00; Fr 09:00-13:00"
   },
   {
    "id": "osm:node/10121812183",
@@ -7557,6 +9477,16 @@
    "openingHours": "Mo-Fr 07:30-18:00"
   },
   {
+   "id": "osm:node/11079231271",
+   "name": "MVZ Radiologisches Zentrum Unterhaching GmbH",
+   "type": "DOCTOR",
+   "lat": 48.066004,
+   "lon": 11.614,
+   "address": "Hauptstraße 2, 82008 Unterhaching",
+   "phone": "+49 89 64 27 53 33",
+   "openingHours": "\"Nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/4217486893",
    "name": "MVZ Sonnen-Gesundheitszentrum",
    "type": "DOCTOR",
@@ -7617,6 +9547,16 @@
    "openingHours": "Mo-Fr 07:00-20:00; PH off"
   },
   {
+   "id": "osm:node/3734267420",
+   "name": "Martin Schuster",
+   "type": "DOCTOR",
+   "lat": 48.056977,
+   "lon": 11.523023,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/3547847153",
    "name": "Max-Planck-Tagklinik für Psychiatrie und Psychotherapie",
    "type": "DOCTOR",
@@ -7645,6 +9585,16 @@
    "address": "Elisabethstraße 9, 80796 München",
    "phone": "+49 89 271 55 66",
    "openingHours": "Mo,Th 08:00-12:30,15:00-18:00; Tu-We,Fr 08:00-12:30"
+  },
+  {
+   "id": "osm:node/14267966101",
+   "name": "MediCenterGermering",
+   "type": "DOCTOR",
+   "lat": 48.128223,
+   "lon": 11.376448,
+   "address": "Hartstraße 52-54, 82110",
+   "phone": "+49 89 80070790",
+   "openingHours": "Mo 08:00-12:00, 15:00-19:00; Tu 08:00-12:00, 15:00-18:00; We, Fr 08:00-13:00; Th 08:00-13:00, 15:00-18:00"
   },
   {
    "id": "osm:node/6347649373",
@@ -7767,6 +9717,16 @@
    "openingHours": "Mo-Tu 08:30-12:00, 14:00-17:00; Th 08:30-11:30, 13:30-17:00; We, Fr 08:30-12:00"
   },
   {
+   "id": "osm:node/3730321692",
+   "name": "Michaela Wagner",
+   "type": "DOCTOR",
+   "lat": 48.022797,
+   "lon": 11.485004,
+   "address": null,
+   "phone": null,
+   "openingHours": "\"by appointment\""
+  },
+  {
    "id": "osm:node/12601712464",
    "name": "Moni Peer - Praxis für Neurochirurgie",
    "type": "DOCTOR",
@@ -7887,6 +9847,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8904960302",
+   "name": "Neurologie Psychiatrie München Süd+Ost",
+   "type": "DOCTOR",
+   "lat": 48.052006,
+   "lon": 11.605186,
+   "address": "Eichenstraße 36, 82024 Taufkirchen",
+   "phone": "+49 89 61440005",
+   "openingHours": "Mo,Tu,Th 09:00-18:00; We,Fr 09:00-13:00"
+  },
+  {
    "id": "osm:node/12431442901",
    "name": "Neurologie am Prinzregentenplatz - neuromuenchen",
    "type": "DOCTOR",
@@ -7955,6 +9925,16 @@
    "address": "Gleichmannstraße 16, 81241 München",
    "phone": null,
    "openingHours": "Mo,Tu,Th 08:00-18:00; We,Fr 08:00-14:00"
+  },
+  {
+   "id": "osm:node/10933816135",
+   "name": "Nordbeck & Hübschmann",
+   "type": "DOCTOR",
+   "lat": 48.107052,
+   "lon": 11.416691,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/10710052356",
@@ -8027,6 +10007,16 @@
    "openingHours": "Mo-Fr 08:00-18:00"
   },
   {
+   "id": "osm:node/11985461275",
+   "name": "Ortho Praxis Oberhaching",
+   "type": "DOCTOR",
+   "lat": 48.02063,
+   "lon": 11.585038,
+   "address": "Bahnhofstraße 40, 82041 Oberhaching",
+   "phone": "+49 89 613 59 39",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,14:00-18:00; We,Fr 08:00-12:00"
+  },
+  {
    "id": "osm:node/14362843201",
    "name": "Ortho-M - Orthopädische Gemeinschaftspraxis - Dres. Noe, Kettler, von Wehren, Klein",
    "type": "DOCTOR",
@@ -8065,6 +10055,16 @@
    "address": "Martiusstraße 3, 80802 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/5465457224",
+   "name": "Orthopraxis Gräfelfing - Dr. Scheuerer, Dr. Bader",
+   "type": "DOCTOR",
+   "lat": 48.116619,
+   "lon": 11.433482,
+   "address": null,
+   "phone": "+49 89 898202055",
+   "openingHours": "Mo-We 08:30-13:00,14:00-18:00; Th 08:30-13:00,14:00-20:00; Fr 08:30-13:00,14:00-17:00; PH off"
   },
   {
    "id": "osm:way/173168629",
@@ -8137,6 +10137,16 @@
    "openingHours": "Mo-Tu 08:00-18:00, Th 08:00-19:00, We 08:00-12:00, Fr 08:00-12:00"
   },
   {
+   "id": "osm:node/3226902003",
+   "name": "Orthopädie Haar",
+   "type": "DOCTOR",
+   "lat": 48.110745,
+   "lon": 11.730489,
+   "address": "Bahnhofplatz 4a, 85540 Haar",
+   "phone": "+49 89 46 06 001",
+   "openingHours": "Mo-Fr 07:30-12:00, Mo,Tu,Th 15:00-18:00"
+  },
+  {
    "id": "osm:node/13882758520",
    "name": "Orthopädie Hohenzollernplatz",
    "type": "DOCTOR",
@@ -8207,6 +10217,16 @@
    "openingHours": "Mo 08:00-12:00,14:00-17:00; Tu 08:00-12:00,14:00-19:00; We 08:00-12:00,14:00-17:00; Th 08:00-12:00,14:00-19:00; Fr 08:00-13:00"
   },
   {
+   "id": "osm:node/3729139180",
+   "name": "Orthopädie Zentrum Isartal Pullach",
+   "type": "DOCTOR",
+   "lat": 48.070156,
+   "lon": 11.534181,
+   "address": "Kastanienallee 9, 82049 Pullach i. Isartal",
+   "phone": "+49 89 453536 0",
+   "openingHours": "Mo-Th 08:00-13:00, 14:00-18:00; Fr 08:00-14:00"
+  },
+  {
    "id": "osm:node/3672109656",
    "name": "Orthopädie am Gasteig",
    "type": "DOCTOR",
@@ -8267,6 +10287,16 @@
    "openingHours": "\"nach Vereinbarung\""
   },
   {
+   "id": "osm:way/217478193",
+   "name": "Orthopädiezentrum München-Ost",
+   "type": "DOCTOR",
+   "lat": 48.108279,
+   "lon": 11.723182,
+   "address": "Münchener Straße 14, 85540 Haar",
+   "phone": "+49 89 45 45 45 14",
+   "openingHours": "Mo,Tu,Th 08:00-18:00; We 08:00-14:00; Fr 08:00-15:00"
+  },
+  {
    "id": "osm:node/5561324469",
    "name": "Orthopädische Praxis",
    "type": "DOCTOR",
@@ -8275,6 +10305,16 @@
    "address": null,
    "phone": "+49 89 188560",
    "openingHours": "Mo,We,Fr 08:00-14:00; Tu,Th 13:00-18:00"
+  },
+  {
+   "id": "osm:node/12146080899",
+   "name": "Orthopädische Praxis",
+   "type": "DOCTOR",
+   "lat": 48.10457,
+   "lon": 11.4164,
+   "address": "Bahnhofstraße 41, 82152 Planegg",
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/11599428437",
@@ -8307,6 +10347,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/11902136655",
+   "name": "Orthopädische Praxis Feldkirchen",
+   "type": "DOCTOR",
+   "lat": 48.151029,
+   "lon": 11.732442,
+   "address": "Sonnenstraße 26b, 85622 Feldkirchen",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5465457223",
+   "name": "Orthopädische Praxis Gräfelfing - Dr. Pfleghar, Dr. Wurster",
+   "type": "DOCTOR",
+   "lat": 48.116575,
+   "lon": 11.433454,
+   "address": null,
+   "phone": "+49 89 898202030",
+   "openingHours": "Mo-We 08:30-13:00,14:00-18:00; Th 08:30-13:00,14:00-20:00; Fr 08:30-13:00,14:00-17:00; PH off"
+  },
+  {
    "id": "osm:node/12078135157",
    "name": "Orthopädische Praxis München-Waldtrudering",
    "type": "DOCTOR",
@@ -8315,6 +10375,16 @@
    "address": "Usambarastraße 11, 81827 München",
    "phone": "+49 89 4626 1313",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/2763437870",
+   "name": "Orthopädische Praxis Ottobrunn",
+   "type": "DOCTOR",
+   "lat": 48.062029,
+   "lon": 11.66383,
+   "address": "Hubertusstraße 2, 85521 Ottobrunn",
+   "phone": "+49 89 6095142",
+   "openingHours": "Mo-Th 08:00-12:00,14:00-18:00; Fr 08:00-13:00"
   },
   {
    "id": "osm:node/7416896533",
@@ -8457,6 +10527,16 @@
    "openingHours": "Mo-Fr 08:00-12:30; Mo,Tu,Th 14:00-17:00"
   },
   {
+   "id": "osm:node/8857179247",
+   "name": "Paul Albert u. Dr. Nicola Seinsch",
+   "type": "DOCTOR",
+   "lat": 48.062024,
+   "lon": 11.627058,
+   "address": "Finsinger Weg 14, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "Tu-Th 07:30-11:30; Mo,Fr 13:00-18:30"
+  },
+  {
    "id": "osm:node/14234770967",
    "name": "People Reading",
    "type": "DOCTOR",
@@ -8497,6 +10577,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/3718621328",
+   "name": "Prakt. Ärztin Dr. Kerstin Lauer",
+   "type": "DOCTOR",
+   "lat": 48.118541,
+   "lon": 11.428949,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/7415449589",
    "name": "Praktische Ärztin",
    "type": "DOCTOR",
@@ -8525,6 +10615,16 @@
    "address": "Schumacherring 19, 81737 München",
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/10246677012",
+   "name": "Praxis Dr. Bräuer",
+   "type": "DOCTOR",
+   "lat": 48.076881,
+   "lon": 11.714695,
+   "address": "Glonner Straße 8, 85640 Putzbrunn",
+   "phone": "+49 89 460 40 66",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,15:00-18:00; We,Fr 08:00-12:00; Sa,Su,PH off"
   },
   {
    "id": "osm:node/12086913290",
@@ -8557,6 +10657,16 @@
    "openingHours": "We, Fr 08:00-13:30; Mo-Tu, Th 08:00-13:30, 15:00-18:00"
   },
   {
+   "id": "osm:node/1757282583",
+   "name": "Praxis Dr. Kasper/Dr. Schilling",
+   "type": "DOCTOR",
+   "lat": 48.251188,
+   "lon": 11.557718,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo,Tu,We,Fr 08:30-12:00,15:00-18:00; Th 08:30-12:00,16:00-19:00"
+  },
+  {
    "id": "osm:node/14038548901",
    "name": "Praxis Dr. Lorenz",
    "type": "DOCTOR",
@@ -8587,6 +10697,16 @@
    "openingHours": "Mo-Tu 08:00-12:00,15:00-18:00; We 08:00-12:00; Th 08:00-12:00,15:00-18:00; Fr 08:00-12:00; Sa-Su off || \"nach Vereinbarung\""
   },
   {
+   "id": "osm:node/8044333605",
+   "name": "Praxis Dr. Rainer Wöhrle",
+   "type": "DOCTOR",
+   "lat": 48.092756,
+   "lon": 11.466157,
+   "address": "Forstenrieder Straße 4a, 82061 Neuried",
+   "phone": "+49 89 89 74 50 44",
+   "openingHours": "Mo 08:00-12:00,16:00-19:00; Tu-Fr 08:00-13:00; We 16:00-19:00"
+  },
+  {
    "id": "osm:node/11918044951",
    "name": "Praxis Dr. Rohde",
    "type": "DOCTOR",
@@ -8604,6 +10724,26 @@
    "lon": 11.611318,
    "address": null,
    "phone": "+49 89 93939865",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6616061358",
+   "name": "Praxis Dr. Spiekermann-Krebs",
+   "type": "DOCTOR",
+   "lat": 48.06215,
+   "lon": 11.673718,
+   "address": "Ottostraße 47, 85521 Ottobrunn",
+   "phone": "+49 89 609 78 97",
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,Th 15:00-17:00, Tu 15:00-18:00"
+  },
+  {
+   "id": "osm:node/14190417102",
+   "name": "Praxis Dr. Steinmann",
+   "type": "DOCTOR",
+   "lat": 48.04867,
+   "lon": 11.701664,
+   "address": "Jäger-von-Fall-Straße 5, 85662",
+   "phone": null,
    "openingHours": null
   },
   {
@@ -8707,6 +10847,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/9061056573",
+   "name": "Praxis M. Thalhammer",
+   "type": "DOCTOR",
+   "lat": 48.073715,
+   "lon": 11.688412,
+   "address": "Waldstraße 8, 85579 Neubiberg",
+   "phone": "+49 89 680919-0",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,15:00-18:00; We,Fr 08:00-12:00"
+  },
+  {
    "id": "osm:node/14339181610",
    "name": "Praxis MU Dr. Dana Szurmant",
    "type": "DOCTOR",
@@ -8715,6 +10865,16 @@
    "address": "Schumannstraße 2, 81679 München",
    "phone": "+49 89 41600330",
    "openingHours": "Mo-Fr 09:00-12:00; Mo,Th 16:00-18:00"
+  },
+  {
+   "id": "osm:node/9454694197",
+   "name": "Praxis Schmehl",
+   "type": "DOCTOR",
+   "lat": 48.176424,
+   "lon": 11.754846,
+   "address": "Münchner Straße 1, 85551 Kirchheim",
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/3915088251",
@@ -8735,6 +10895,16 @@
    "address": "Schwanseestraße 8, 81539 München",
    "phone": "+49 89 6971858",
    "openingHours": "Mo-Fr 08:30-12:00; Mo,Tu,Th 15:00-18:00; Sa,Su,PH off"
+  },
+  {
+   "id": "osm:node/14316518114",
+   "name": "Praxis am Brunneck",
+   "type": "DOCTOR",
+   "lat": 48.069517,
+   "lon": 11.678109,
+   "address": "Am Brunneck 10, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo 08:30-12:30, 15:00-17:30; Tu 08:30-14:30; We 08:30-12:00; Th 08:30-12:30, 15:00-17:30; Fr 08:30-12:00; PH off"
   },
   {
    "id": "osm:node/10812425228",
@@ -8837,6 +11007,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/11079231272",
+   "name": "Praxis für Neurologie und Psychiatrie",
+   "type": "DOCTOR",
+   "lat": 48.066066,
+   "lon": 11.614008,
+   "address": "Hauptstraße 2, 82008 Unterhaching",
+   "phone": "+49 89 45 22 43 60",
+   "openingHours": "Mo-Th 08:00-12:00,14:00-18:00; Fr 08:00-12:00"
+  },
+  {
    "id": "osm:node/5171956931",
    "name": "Praxis für Orthopädie",
    "type": "DOCTOR",
@@ -8894,6 +11074,16 @@
    "lon": 11.640144,
    "address": "Friedrich-Eckart-Straße 50, 81929 München",
    "phone": "+49 89 930 31 30",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4189863892",
+   "name": "Praxis für Psychotherapie, Dipl. Psych. Jessica Hepp",
+   "type": "DOCTOR",
+   "lat": 48.056959,
+   "lon": 11.667371,
+   "address": "Rosenheimer Landstraße 107, 85521 Hohenbrunn",
+   "phone": "+49 89 6084843",
    "openingHours": null
   },
   {
@@ -9207,6 +11397,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/3718591725",
+   "name": "Privatsprechstunde Dr. med. Robert Kipping",
+   "type": "DOCTOR",
+   "lat": 48.116803,
+   "lon": 11.43346,
+   "address": null,
+   "phone": "+49 89 89558707",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/6555216885",
    "name": "ProSomno",
    "type": "DOCTOR",
@@ -9235,6 +11435,16 @@
    "address": "Luise-Kiesselbach-Platz 35",
    "phone": "+49 89 713939",
    "openingHours": "\"Nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/11079231267",
+   "name": "Prof. Dr. Maximilian Reiter, Dr. Simona Reiter",
+   "type": "DOCTOR",
+   "lat": 48.064074,
+   "lon": 11.613371,
+   "address": "Hauptstraße 14, 82008 Unterhaching",
+   "phone": "+49 89 611 3030",
+   "openingHours": "Mo 08:00-12:00,15:00-18:00; Tu-Th 08:00-12:00,15:00-18:00; Fr 08:00-12:00,13:00-15:00"
   },
   {
    "id": "osm:node/13092324540",
@@ -9357,6 +11567,26 @@
    "openingHours": "\"Termine nach Vereinbarung\""
   },
   {
+   "id": "osm:node/13681468276",
+   "name": "REALEYES MVZ Augenpraxis Garching",
+   "type": "DOCTOR",
+   "lat": 48.249586,
+   "lon": 11.64961,
+   "address": null,
+   "phone": "+49 8928 673460",
+   "openingHours": "Mo 09:00-13:30; Tu 09:00-13:00, 14:00-17:30; We 09:00-13:30, 14:00-16:30; Th 09:00-14:00; Fr-Su off; PH off"
+  },
+  {
+   "id": "osm:node/14334858594",
+   "name": "ROC Regeneratives Centrum",
+   "type": "DOCTOR",
+   "lat": 48.168721,
+   "lon": 11.716385,
+   "address": "Sankt-Emmeram-Straße 28, 85609 Aschheim",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/11746020819",
    "name": "RZM",
    "type": "DOCTOR",
@@ -9447,6 +11677,16 @@
    "openingHours": "Mo-Th 07:30-18:00; Fr 07:30-14:00"
   },
   {
+   "id": "osm:node/321226884",
+   "name": "Radiologie Ottobrunn",
+   "type": "DOCTOR",
+   "lat": 48.074159,
+   "lon": 11.652459,
+   "address": "Haidgraben 2, 85521 Ottobrunn",
+   "phone": "+49 89 6659090",
+   "openingHours": "Mo-Th 08:00-18:00; Fr 08:00-16:00"
+  },
+  {
    "id": "osm:node/5988938486",
    "name": "Radiologie Schwabing",
    "type": "DOCTOR",
@@ -9455,6 +11695,16 @@
    "address": "Leopoldstraße 82, 80802 München",
    "phone": "+49 89 5505960",
    "openingHours": "Mo-Fr 07:00-19:30; Su,PH off || \"Sa nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/5554816862",
+   "name": "Radiologie Zentrum München Ost",
+   "type": "DOCTOR",
+   "lat": 48.107873,
+   "lon": 11.723093,
+   "address": "Jagdfeldring 91, 85540 Haar",
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/13380653922",
@@ -9585,6 +11835,16 @@
    "address": "Bauerstraße 10, 80796 München",
    "phone": "+49 89 271 88 86",
    "openingHours": "Mo 08:00-11:00,14:00-16:00; Tu-Fr 08:00-11:00"
+  },
+  {
+   "id": "osm:node/8929338634",
+   "name": "Sabine Böhm-Vogt",
+   "type": "DOCTOR",
+   "lat": 48.0618,
+   "lon": 11.662996,
+   "address": "Rosenheimer Landstraße 72, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo,Tu 08:00-12:00,14:30-17:00; We 09:00-16:00; Th 08:00-12:00,14:00-16:00; Fr 08:00-12:00"
   },
   {
    "id": "osm:node/10782180554",
@@ -9737,6 +11997,16 @@
    "openingHours": "Mo 08:00-12:00, 14:00-18:00; Tu 08:00-12:00, 13:00-17:00; We 08:00-12:00, 14:00-18:00; Th 08:00-12:00, 13:00-17:00; Fr 08:00-15:00"
   },
   {
+   "id": "osm:node/3226536962",
+   "name": "Sportmedizin Georg Endisch",
+   "type": "DOCTOR",
+   "lat": 48.108095,
+   "lon": 11.722216,
+   "address": "Am See 11, 85540 Haar",
+   "phone": "+49 89 46 52 70",
+   "openingHours": "Mo, We-Fr 08:00-12:30; Tu 07:00-12:30; Mo 16:00-18:30; Tu 14:00-16:30; Th 16:00-20:00"
+  },
+  {
    "id": "osm:node/8911742361",
    "name": "Sportmedizin München",
    "type": "DOCTOR",
@@ -9807,6 +12077,16 @@
    "openingHours": "Mo,Tu,Th 09:00-12:00,15:00-17:00; Fr 09:00-12:00; Sa,Su,PH off"
   },
   {
+   "id": "osm:node/12439516547",
+   "name": "Susanne von Maydell, Praxis für Ganzheitliche Medizin",
+   "type": "DOCTOR",
+   "lat": 48.056995,
+   "lon": 11.667376,
+   "address": "Rosenheimer Landstraße 107, 85521 Hohenbrunn",
+   "phone": "+49 151 56043999",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/6774743542",
    "name": "Sylvia Wigand",
    "type": "DOCTOR",
@@ -9847,6 +12127,26 @@
    "openingHours": "\"nach Vereinbarung\""
   },
   {
+   "id": "osm:node/14380518253",
+   "name": "Tanja Holzmann",
+   "type": "DOCTOR",
+   "lat": 48.122027,
+   "lon": 11.706996,
+   "address": "Peter-Wolfram-Straße, 85540 Haar",
+   "phone": "+49 151 62 66 40 48",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8914587553",
+   "name": "Tanja Poenitsch",
+   "type": "DOCTOR",
+   "lat": 48.054548,
+   "lon": 11.666593,
+   "address": "Robert-Koch-Straße 6, 85521 Ottobrunn",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-12:00, Mo,We,Th 15:30-18:30"
+  },
+  {
    "id": "osm:node/6985047163",
    "name": "Therasport",
    "type": "DOCTOR",
@@ -9885,6 +12185,16 @@
    "address": null,
    "phone": null,
    "openingHours": null
+  },
+  {
+   "id": "osm:node/11932792415",
+   "name": "Upright MRT München, Dr. med. Andreas Förg",
+   "type": "DOCTOR",
+   "lat": 48.147893,
+   "lon": 11.686123,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-18:00"
   },
   {
    "id": "osm:node/13508522401",
@@ -9937,6 +12247,16 @@
    "openingHours": "Mo,We,Fr 08:00-12:00; Tu,Th 15:00-18:00; Sa-Su off"
   },
   {
+   "id": "osm:node/8829886262",
+   "name": "Urologie Unterhaching, Dr. S. Trurnit u. Prof. Dr. O. Reich",
+   "type": "DOCTOR",
+   "lat": 48.066025,
+   "lon": 11.612919,
+   "address": "Bahnhofsweg 8, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "\"nach Vereinbarung\""
+  },
+  {
    "id": "osm:node/12241196752",
    "name": "Urologie am Pasinger Markt",
    "type": "DOCTOR",
@@ -9987,6 +12307,26 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8853969068",
+   "name": "Uwe Krämer-Hoenes",
+   "type": "DOCTOR",
+   "lat": 48.0606,
+   "lon": 11.619673,
+   "address": "Ottobrunner Straße 1a, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "\"nach Vereinbarung\""
+  },
+  {
+   "id": "osm:node/8777524206",
+   "name": "V. Vlachou-Vaterrodt, Augenärztin",
+   "type": "DOCTOR",
+   "lat": 48.043729,
+   "lon": 11.527668,
+   "address": "Südliche Münchner Straße 20, 82031 Grünwald",
+   "phone": "+49 89 649 29 69",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/6875385585",
    "name": "Vaia Potolidu - Moukriotis",
    "type": "DOCTOR",
@@ -10015,6 +12355,16 @@
    "address": "Pelkovenstraße 74, 80992 München",
    "phone": "+49 89 142919",
    "openingHours": null
+  },
+  {
+   "id": "osm:node/8845997352",
+   "name": "Verena Sautermeister",
+   "type": "DOCTOR",
+   "lat": 48.066932,
+   "lon": 11.614247,
+   "address": "Prager Straße 11, 82008 Unterhaching",
+   "phone": null,
+   "openingHours": "Mo 08:00-12:00,14:00-18:00; Tu 08:00-12:00,14:00-17:00; We 08:00-12:00; Th 14:00-18:00; Fr 08:00-12:00"
   },
   {
    "id": "osm:node/5636019326",
@@ -10057,6 +12407,16 @@
    "openingHours": "Mo-Fr 08:00-19:00; Sa 08:00-12:00; Su,PH off"
   },
   {
+   "id": "osm:node/8734386500",
+   "name": "ZFOS – Zentrum für Orthopädie & Sportmedizin",
+   "type": "DOCTOR",
+   "lat": 48.036058,
+   "lon": 11.589438,
+   "address": "Im Loh 1, 82041 Oberhaching",
+   "phone": "+49 89 1292033",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/12872638801",
    "name": "Zahnarztpraxis Dr. Faradjli",
    "type": "DOCTOR",
@@ -10087,6 +12447,16 @@
    "openingHours": "Mo,Tu,Th 08:00-12:00,13:00-17:30; We 08:00-14:00; Fr 08:00-13:00"
   },
   {
+   "id": "osm:node/9403327155",
+   "name": "Zentrum für Orthopädie und Unfallchirurgie München Süd",
+   "type": "DOCTOR",
+   "lat": 48.066783,
+   "lon": 11.613033,
+   "address": "Prager Straße 1, 82008 Unterhaching",
+   "phone": "+49 89 618783",
+   "openingHours": "Mo-Th 08:00-12:00, 14:00-17:00; Fr 08:00-14:00"
+  },
+  {
    "id": "osm:node/12817839851",
    "name": "Zoom - Orthopädie",
    "type": "DOCTOR",
@@ -10107,6 +12477,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/248941486",
+   "name": "be.Physio",
+   "type": "DOCTOR",
+   "lat": 48.051609,
+   "lon": 11.655379,
+   "address": "Willy-Messerschmitt-Straße 6, 82024 Taufkirchen",
+   "phone": "+498945456710",
+   "openingHours": "Mo-Th 08:00-19:00; Fr 08:00-14:00"
+  },
+  {
    "id": "osm:node/12657184583",
    "name": "dermatologie a-z",
    "type": "DOCTOR",
@@ -10125,6 +12505,16 @@
    "address": "Verdistraße 76, 81247 München",
    "phone": "+49 89 97313969",
    "openingHours": "Mo 13:00-19:00; Tu,Fr 09:00-12:30,13:30-17:00; We,Th 08:00-12:30,13:30-18:00; Sa 09:00-13:00"
+  },
+  {
+   "id": "osm:node/10543815304",
+   "name": "longevitymed Zentrum für regenerative Medizin",
+   "type": "DOCTOR",
+   "lat": 48.082146,
+   "lon": 11.630503,
+   "address": "Zwergerstraße 23, 85579 Neubiberg",
+   "phone": null,
+   "openingHours": "\"nach Vereinbarung\""
   },
   {
    "id": "osm:node/8603332261",
@@ -10207,6 +12597,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/8849045671",
+   "name": "Ärztehaus",
+   "type": "DOCTOR",
+   "lat": 48.064096,
+   "lon": 11.613412,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/4247994230",
    "name": "Ärztehaus 77",
    "type": "DOCTOR",
@@ -10225,6 +12625,16 @@
    "address": null,
    "phone": null,
    "openingHours": "Mo-Th 08:00-13:00,14:00-20:00; Fr 14:00-18:00; Sa 09:00-12:00"
+  },
+  {
+   "id": "osm:node/11214220303",
+   "name": "Ärztehaus Oberschleißheim",
+   "type": "DOCTOR",
+   "lat": 48.257487,
+   "lon": 11.556936,
+   "address": null,
+   "phone": null,
+   "openingHours": null
   },
   {
    "id": "osm:node/13818527307",
@@ -10265,6 +12675,16 @@
    "address": "Hanauer Straße 56, 80992 München",
    "phone": null,
    "openingHours": "Mo,Tu 09:00-12:00,14:00-18:00; We-Fr 09:00-12:00"
+  },
+  {
+   "id": "osm:node/8960341359",
+   "name": "Ärztliche Bereitschaftspraxis",
+   "type": "DOCTOR",
+   "lat": 48.063309,
+   "lon": 11.680038,
+   "address": "Karl-Stieler-Straße 6, 85521 Ottobrunn",
+   "phone": "+498960019600",
+   "openingHours": "Sa,Su,PH 09:00-13:00"
   },
   {
    "id": "osm:node/13380578591",
@@ -10374,6 +12794,16 @@
    "lon": 11.596049,
    "address": "Hirschauer Straße 6, 80538 München",
    "phone": "+49 89 38310",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/41956564",
+   "name": "Gebäude 34: Sanitätszentrum Neubiberg",
+   "type": "HOSPITAL",
+   "lat": 48.082201,
+   "lon": 11.640628,
+   "address": "Werner-Heisenberg-Weg 134, 85579 Neubiberg",
+   "phone": null,
    "openingHours": null
   },
   {
@@ -10707,6 +13137,36 @@
    "openingHours": null
   },
   {
+   "id": "osm:way/415528251",
+   "name": "Urologische Klinik München-Planegg",
+   "type": "HOSPITAL",
+   "lat": 48.108782,
+   "lon": 11.415201,
+   "address": "Germeringer Straße 32, 82152 Planegg",
+   "phone": "+49 89 85693-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/269510209",
+   "name": "Wolfartklinik",
+   "type": "HOSPITAL",
+   "lat": 48.117981,
+   "lon": 11.421919,
+   "address": "Waldstraße 7, 82166 Gräfelfing",
+   "phone": "+49 89 8587-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/98318219",
+   "name": "Würmtalklinik",
+   "type": "HOSPITAL",
+   "lat": 48.127103,
+   "lon": 11.418871,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:node/5447630249",
    "name": "Zahnarztpraxis Feichtner",
    "type": "HOSPITAL",
@@ -10724,6 +13184,16 @@
    "lon": 11.582798,
    "address": "Deisenhofener Straße 28, 81539 München",
    "phone": "+49 89 9999-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/204282271",
+   "name": "kbo-Isar-Amper-Klinikum München-Ost",
+   "type": "HOSPITAL",
+   "lat": 48.117248,
+   "lon": 11.74914,
+   "address": null,
+   "phone": null,
    "openingHours": null
   },
   {
@@ -10767,6 +13237,16 @@
    "openingHours": "Mo-Fr 06:30-19:00"
   },
   {
+   "id": "osm:node/10736546156",
+   "name": "Facharztzentrum München Martinsried",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.109055,
+   "lon": 11.451457,
+   "address": "Röntgenstraße 2, 82152 Planegg",
+   "phone": "+49 89 2441002",
+   "openingHours": "Mo,We 08:00-17:00; Tu 08:00-18:00; Th 08:00-15:00; Fr 08:00-13:00; Sa,Su;PH off"
+  },
+  {
    "id": "osm:way/258124377",
    "name": "Facharztzentrum Nymphenburg/Neuhausen",
    "type": "MEDICAL_CENTRE",
@@ -10777,6 +13257,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:way/232152579",
+   "name": "GZK - Gesundheitszentrum Karlsfeld",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.223773,
+   "lon": 11.471074,
+   "address": "Münchner Straße 187, 85757 Karlsfeld",
+   "phone": null,
+   "openingHours": "\"diverse\""
+  },
+  {
    "id": "osm:node/6269909676",
    "name": "Gesundheitszentrum Fürstenried",
    "type": "MEDICAL_CENTRE",
@@ -10784,6 +13274,26 @@
    "lon": 11.495735,
    "address": "Züricher Straße 92, 81476 München",
    "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5297470709",
+   "name": "Radiologisches Zentrum München-Pasing - Computertomographie",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.118257,
+   "lon": 11.422506,
+   "address": null,
+   "phone": "+49 89 8960000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5297470707",
+   "name": "Radiologisches Zentrum München-Pasing - Kernspintomographie",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.118466,
+   "lon": 11.423061,
+   "address": null,
+   "phone": "+49 89 8960000",
    "openingHours": null
   },
   {
@@ -10827,6 +13337,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/414178361",
+   "name": "Ärztehaus",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.065952,
+   "lon": 11.613996,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:way/218437145",
    "name": "Ärztehaus Harlaching",
    "type": "MEDICAL_CENTRE",
@@ -10837,12 +13357,32 @@
    "openingHours": null
   },
   {
+   "id": "osm:way/51297129",
+   "name": "Ärztehaus Südost",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.056986,
+   "lon": 11.667346,
+   "address": "Rosenheimer Landstraße 107, 85521 Hohenbrunn",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:way/97960318",
    "name": "Ärztehaus am Guardinipark",
    "type": "MEDICAL_CENTRE",
    "lat": 48.119358,
    "lon": 11.483376,
    "address": "Guardinistraße 186, München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6419070938",
+   "name": "Ärztehaus im REZ",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.163653,
+   "lon": 11.756577,
+   "address": null,
    "phone": null,
    "openingHours": null
   },
@@ -10897,12 +13437,32 @@
    "openingHours": null
   },
   {
+   "id": "osm:way/4532391",
+   "name": "Bundespolizei-Fliegerstaffel Oberschleißheim",
+   "type": "POLICE",
+   "lat": 48.231376,
+   "lon": 11.565602,
+   "address": "Jägerstraße 5, 85764 Oberschleißheim",
+   "phone": null,
+   "openingHours": null
+  },
+  {
    "id": "osm:way/35590357",
    "name": "Bundespolizeidirektion München",
    "type": "POLICE",
    "lat": 48.158411,
    "lon": 11.558394,
    "address": "Infanteriestraße 6, 80797 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4111957489",
+   "name": "Bundespolizeidirektion München - Diensthundeausbildungsanlage Ottobrunn",
+   "type": "POLICE",
+   "lat": 48.069891,
+   "lon": 11.650114,
+   "address": "Finsinger Feld 4, 85521 Ottobrunn",
    "phone": null,
    "openingHours": null
   },
@@ -10973,6 +13533,16 @@
    "lat": 48.190492,
    "lon": 11.481589,
    "address": "Angerlohstraße 111, 80997 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/37754202",
+   "name": "Polizeiinspektion Germering",
+   "type": "POLICE",
+   "lat": 48.124962,
+   "lon": 11.377264,
+   "address": "Waldstraße 32, 82110 Germering",
    "phone": null,
    "openingHours": null
   },
@@ -11087,6 +13657,36 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/82504558",
+   "name": "Polizeiinspektion München 26 (Ismaning)",
+   "type": "POLICE",
+   "lat": 48.228774,
+   "lon": 11.670995,
+   "address": "Leuchtenbergstraße 1, 85737 Ismaning",
+   "phone": "+49 89 9624310",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/115994633",
+   "name": "Polizeiinspektion München 27 (Haar)",
+   "type": "POLICE",
+   "lat": 48.106496,
+   "lon": 11.741416,
+   "address": "Rechnerstraße 11z, 85540 Haar",
+   "phone": "+49 89 46 23 05-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/142809096",
+   "name": "Polizeiinspektion München 28 (Ottobrunn)",
+   "type": "POLICE",
+   "lat": 48.072306,
+   "lon": 11.652838,
+   "address": "Haidgraben 1b, 85521 Ottobrunn",
+   "phone": "+49 89 6298-0",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/6498825436",
    "name": "Polizeiinspektion München 29 (Forstenried)",
    "type": "POLICE",
@@ -11094,6 +13694,26 @@
    "lon": 11.506093,
    "address": "Meglingerstraße 20, 81477 München",
    "phone": "+49 89 78501-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/452741827",
+   "name": "Polizeiinspektion München 31 (Unterhaching)",
+   "type": "POLICE",
+   "lat": 48.06077,
+   "lon": 11.621576,
+   "address": "Ottobrunner Straße 7, 82008 Unterhaching",
+   "phone": "+49 89 61562 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/238252421",
+   "name": "Polizeiinspektion München 32 (Grünwald)",
+   "type": "POLICE",
+   "lat": 48.032487,
+   "lon": 11.520145,
+   "address": "Tölzer Straße 34, 82031 Grünwald",
+   "phone": "+49 89 641440",
    "openingHours": null
   },
   {
@@ -11147,6 +13767,16 @@
    "openingHours": null
   },
   {
+   "id": "osm:way/198359747",
+   "name": "Polizeiinspektion München 46 (Planegg)",
+   "type": "POLICE",
+   "lat": 48.104364,
+   "lon": 11.424018,
+   "address": "Josef-von-Hirsch-Straße 1, 82152 Planegg",
+   "phone": "+49 89 899250",
+   "openingHours": null
+  },
+  {
    "id": "osm:node/342343152",
    "name": "Polizeiinspektion München 47 (Milbertshofen)",
    "type": "POLICE",
@@ -11167,12 +13797,32 @@
    "openingHours": null
   },
   {
+   "id": "osm:node/266317492",
+   "name": "Polizeiwache Oberschleißheim",
+   "type": "POLICE",
+   "lat": 48.25246,
+   "lon": 11.561357,
+   "address": "Hofkurat-Diehl-Straße 9, 85764 Oberschleißheim",
+   "phone": "+49 89 31564 0",
+   "openingHours": null
+  },
+  {
    "id": "osm:way/35372536",
    "name": "Verkehrspolizeiinspektion FFB Dienstsitz München",
    "type": "POLICE",
    "lat": 48.165718,
    "lon": 11.452992,
    "address": "Bergsonstraße 20, 81245 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/32073834",
+   "name": "Verkehrspolizeiinspektion Hohenbrunn",
+   "type": "POLICE",
+   "lat": 48.059329,
+   "lon": 11.708004,
+   "address": "Putzbrunner Straße 100, 85662 Hohenbrunn",
    "phone": null,
    "openingHours": null
   },
