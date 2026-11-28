@@ -115,10 +115,11 @@
     <string name="place_title">Place</string>
     <string name="place_choose_title">Choose a place</string>
     <string name="place_choose_body">The rules about recordings and evidence are different in each place. Pick yours.</string>
-    <string name="place_change">Change</string>
     <string name="place_current">Place: %1$s</string>
     <string name="place_not_chosen">No place chosen</string>
     <string name="place_selected">Currently selected</string>
+    <string name="settings_place_label">Place: %1$s</string>
+    <string name="settings_change_place">Change place</string>
 
     <string name="card_what_to_know">What should I know?</string>
     <string name="card_source">Open source</string>

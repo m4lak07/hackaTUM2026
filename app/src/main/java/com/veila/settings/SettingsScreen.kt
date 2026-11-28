@@ -36,10 +36,12 @@ data class PinFormState(
 fun SettingsScreen(
     hasPin: Boolean,
     form: PinFormState,
+    placeName: String?,
     onNewPin: (String) -> Unit,
     onConfirmPin: (String) -> Unit,
     onSavePin: () -> Unit,
     onRemovePin: () -> Unit,
+    onChangePlace: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
@@ -80,6 +82,13 @@ fun SettingsScreen(
                 OutlinedButton(onClick = onRemovePin, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.pin_remove))
                 }
+            }
+            Text(
+                stringResource(R.string.settings_place_label, placeName ?: stringResource(R.string.place_not_chosen)),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            OutlinedButton(onClick = onChangePlace, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.settings_change_place))
             }
         }
     }

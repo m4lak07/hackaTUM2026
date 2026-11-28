@@ -69,14 +69,17 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         }
 
         Screen.SETTINGS -> {
+            val region: RegionViewModel = viewModel()
             BackHandler(onBack = home)
             SettingsScreen(
                 hasPin = vm.hasPin,
                 form = vm.pinForm,
+                placeName = region.guide?.name,
                 onNewPin = vm::onNewPin,
                 onConfirmPin = vm::onConfirmPin,
                 onSavePin = vm::savePin,
                 onRemovePin = vm::removePin,
+                onChangePlace = { vm.goRegionPicker(Screen.SETTINGS) },
                 onBack = home,
                 onQuickExit = onQuickExit,
             )
