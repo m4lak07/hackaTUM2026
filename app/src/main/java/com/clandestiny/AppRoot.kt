@@ -10,6 +10,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.clandestiny.core.Disguise
 import com.clandestiny.core.LOCATION_PERMISSIONS
 import com.clandestiny.decoy.CalculatorLanding
+import com.clandestiny.emergency.ContactChannel
+import com.clandestiny.emergency.ContactEditScreen
+import com.clandestiny.emergency.EmergencyScreen
+import com.clandestiny.emergency.EmergencyViewModel
 import com.clandestiny.decoy.CalculatorViewModel
 import com.clandestiny.home.ClandestinyLanding
 import com.clandestiny.home.HomeTile
@@ -19,6 +23,7 @@ import com.clandestiny.journal.NewEntryScreen
 import com.clandestiny.lock.PinScreen
 import com.clandestiny.settings.SettingsScreen
 import com.clandestiny.setup.SetupScreen
+import com.clandestiny.ui.rememberIntentLauncher
 
 /**
  * Glue between state and screens: picks the screen for [AppViewModel.screen] and wires
@@ -55,6 +60,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             if (vm.disguise != Disguise.CLANDESTINY) BackHandler(onBack = onQuickExit)
             ClandestinyLanding(
                 tiles = listOf(
+                    HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
                     HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
                     HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
                 ),
@@ -106,6 +112,41 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 },
                 onSave = { journal.save(onSaved = toList) },
                 onBack = toList,
+                onQuickExit = onQuickExit,
+            )
+        }
+    
+        Screen.EMERGENCY -> {
+            val em: EmergencyViewModel = viewModel()
+            val launch = rememberIntentLauncher()
+            BackHandler(onBack = home)
+            EmergencyScreen(
+                contact = em.contact,
+                preparing = em.preparing,
+                onDial = { launch(em.dial(it)) },
+                onSms = { em.messageContact(ContactChannel.SMS, launch) },
+                onEmail = { em.messageContact(ContactChannel.EMAIL, launch) },
+                onEditContact = { em.startEdit(); vm.go(Screen.CONTACT) },
+                onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.CONTACT -> {
+            val em: EmergencyViewModel = viewModel()
+            val toEmergency = { vm.go(Screen.EMERGENCY) }
+            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
+            BackHandler(onBack = toEmergency)
+            ContactEditScreen(
+                draft = em.draft,
+                defaultMessage = em.defaultMessage,
+                onChange = em::editDraft,
+                onToggleLocation = { on ->
+                    em.editDraft(em.draft.copy(includeLocation = on))
+                    if (on && !em.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
+                },
+                onSave = { em.saveDraft(); toEmergency() },
+                onBack = toEmergency,
                 onQuickExit = onQuickExit,
             )
         }

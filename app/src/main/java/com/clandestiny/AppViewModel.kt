@@ -10,7 +10,7 @@ import com.clandestiny.core.Settings
 import com.clandestiny.lock.PinController
 import com.clandestiny.lock.PinMode
 
-enum class Screen { SETUP, DECOY, UNLOCK, CREATE_PIN, HOME, SETTINGS, JOURNAL, JOURNAL_NEW }
+enum class Screen { SETUP, DECOY, UNLOCK, CREATE_PIN, HOME, SETTINGS, JOURNAL, JOURNAL_NEW, EMERGENCY, CONTACT }
 
 /** Navigation, lock state, disguise and PIN. Feature state lives in each feature's own ViewModel. */
 class AppViewModel(app: Application) : AndroidViewModel(app) {

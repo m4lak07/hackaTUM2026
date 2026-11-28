@@ -39,4 +39,28 @@
     <string name="journal_save">Save entry</string>
     <string name="journal_saving">Saving…</string>
     <string name="journal_location_value">Location: %1$.5f, %2$.5f</string>
+
+    <string name="save">Save</string>
+    <string name="no_app_found">No app on this phone can do this.</string>
+
+    <string name="emergency">Emergency</string>
+    <string name="emergency_call_110">Call police: 110</string>
+    <string name="emergency_110_hint">Police in Germany</string>
+    <string name="emergency_call_112">Call emergency: 112</string>
+    <string name="emergency_112_hint">Ambulance and fire, works across the EU</string>
+    <string name="emergency_contact">Trusted contact</string>
+    <string name="emergency_sms">Text %1$s</string>
+    <string name="emergency_email">Email %1$s</string>
+    <string name="emergency_preparing">Preparing message…</string>
+    <string name="emergency_contact_note">Opens your messaging app with the message ready. You press send.</string>
+    <string name="emergency_set_contact">Set up a trusted contact</string>
+    <string name="emergency_edit_contact">Edit trusted contact</string>
+    <string name="emergency_default_message">I need help. Please contact me or call the police.</string>
+    <string name="emergency_location_label">My location:</string>
+    <string name="emergency_email_subject">I need help</string>
+    <string name="contact_name">Name</string>
+    <string name="contact_phone">Phone number (for SMS)</string>
+    <string name="contact_email">Email (optional)</string>
+    <string name="contact_message">Message</string>
+    <string name="contact_include_location">Add my location if available</string>
 </resources>
