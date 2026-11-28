@@ -21,12 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.CardTopic
-import com.veila.region.HelpNumber
-import com.veila.region.RegionGuide
+import com.veila.region.Region
 import com.veila.region.RegionHeader
+import com.veila.region.RegionNumber
 import com.veila.region.SafetyNoticeCard
-import com.veila.region.WhatShouldIKnowPanel
 import com.veila.ui.BigChoiceButton
 import com.veila.ui.AppScaffold
 
@@ -41,11 +39,12 @@ fun PhotoEntryScreen(
     hasCloseup: Boolean,
     saving: Boolean,
     canSave: Boolean,
-    regionGuide: RegionGuide?,
+    region: Region?,
+    helpNumbers: List<RegionNumber>,
     onConfirmAdult: (Boolean) -> Unit,
     onAddOverview: () -> Unit,
     onAddCloseup: () -> Unit,
-    onOpenSource: (String) -> Unit,
+    onOpenLegalInfo: () -> Unit,
     onCallNumber: (String) -> Unit,
     onOpenHelp: () -> Unit,
     onSave: () -> Unit,
@@ -58,7 +57,7 @@ fun PhotoEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide)
+            RegionHeader(region)
             if (!adultConfirmed) {
                 if (!answeredNo) {
                     Text(stringResource(R.string.age_gate_question), style = MaterialTheme.typography.titleMedium)
@@ -69,7 +68,7 @@ fun PhotoEntryScreen(
                         Text(stringResource(R.string.age_gate_no))
                     }
                 } else {
-                    Under18Panel(regionGuide?.help.orEmpty(), onCallNumber, onOpenHelp)
+                    Under18Panel(helpNumbers, onCallNumber, onOpenHelp)
                 }
             } else {
                 SafetyNoticeCard()
@@ -88,7 +87,7 @@ fun PhotoEntryScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                WhatShouldIKnowPanel(regionGuide?.card(CardTopic.PHOTOS), onOpenSource)
+                TextButton(onClick = onOpenLegalInfo) { Text(stringResource(R.string.legal_info_link)) }
                 TextButton(onClick = { onConfirmAdult(false) }) { Text(stringResource(R.string.age_gate_change)) }
                 Button(onClick = onSave, enabled = canSave, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(if (saving) R.string.journal_saving else R.string.journal_save))
@@ -99,10 +98,10 @@ fun PhotoEntryScreen(
 }
 
 @Composable
-private fun Under18Panel(help: List<HelpNumber>, onCallNumber: (String) -> Unit, onOpenHelp: () -> Unit) {
+private fun Under18Panel(numbers: List<RegionNumber>, onCallNumber: (String) -> Unit, onOpenHelp: () -> Unit) {
     Text(stringResource(R.string.age_under18_title), style = MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.age_under18_body))
-    help.forEach { number ->
+    numbers.forEach { number ->
         OutlinedButton(onClick = { onCallNumber(number.number) }, modifier = Modifier.fillMaxWidth()) {
             Text("${number.label}: ${number.number}")
         }

@@ -10,29 +10,28 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.CardTopic
-import com.veila.region.RegionGuide
+import com.veila.region.Region
 import com.veila.region.RegionHeader
 import com.veila.region.SafetyNoticeCard
-import com.veila.region.WhatShouldIKnowPanel
 import com.veila.ui.AppScaffold
 
-/** Log the date and place of a medical/forensic exam, with the place's medical LegalCard. */
+/** Log the date and place of a medical/forensic exam. */
 @Composable
 fun MedicalEntryScreen(
     whenText: String,
     whereText: String,
     saving: Boolean,
     canSave: Boolean,
-    regionGuide: RegionGuide?,
+    region: Region?,
     onWhenChange: (String) -> Unit,
     onWhereChange: (String) -> Unit,
-    onOpenSource: (String) -> Unit,
+    onOpenLegalInfo: () -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -42,10 +41,10 @@ fun MedicalEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide)
+            RegionHeader(region)
             SafetyNoticeCard()
             Text(stringResource(R.string.entry_medical_sub))
-            WhatShouldIKnowPanel(regionGuide?.card(CardTopic.MEDICAL), onOpenSource)
+            TextButton(onClick = onOpenLegalInfo) { Text(stringResource(R.string.legal_info_link)) }
             OutlinedTextField(
                 value = whenText,
                 onValueChange = onWhenChange,

@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.RegionGuide
+import com.veila.region.Region
 import com.veila.region.RegionHeader
 import com.veila.region.SafetyNoticeCard
 import com.veila.ui.AppScaffold
@@ -29,7 +29,7 @@ fun ImportEntryScreen(
     added: Boolean,
     saving: Boolean,
     canSave: Boolean,
-    regionGuide: RegionGuide?,
+    region: Region?,
     onSenderChange: (String) -> Unit,
     onImport: () -> Unit,
     onSave: () -> Unit,
@@ -41,7 +41,7 @@ fun ImportEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide)
+            RegionHeader(region)
             SafetyNoticeCard()
             Text(stringResource(R.string.entry_import_sub))
             OutlinedTextField(

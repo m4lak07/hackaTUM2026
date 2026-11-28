@@ -1,6 +1,5 @@
 package com.veila.help
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.math.asin
@@ -22,25 +21,6 @@ enum class HelpCategory(val showsPlaces: Boolean) {
 
 val PlaceType.category: HelpCategory
     get() = if (this == PlaceType.POLICE) HelpCategory.POLICE else HelpCategory.MEDICAL
-
-/** A verified phone or web contact. Must cite the page it was read from and when. */
-@Serializable
-data class HelpContact(
-    val id: String,
-    val categories: List<HelpCategory>,
-    val name: String,
-    val phone: String? = null,
-    val url: String? = null,
-    @SerialName("hours_en") val hoursEn: String? = null,
-    @SerialName("hours_de") val hoursDe: String? = null,
-    @SerialName("description_en") val descriptionEn: String,
-    @SerialName("description_de") val descriptionDe: String,
-    val source: String,
-    val checked: String,
-)
-
-@Serializable
-data class HelpContacts(val contacts: List<HelpContact>)
 
 /** One place from OpenStreetMap. Null means OpenStreetMap has no value; nothing is filled in. */
 @Serializable
@@ -68,7 +48,6 @@ data class HelpDataset(
 object HelpData {
     private val json = Json { ignoreUnknownKeys = true }
     fun parse(text: String): HelpDataset = json.decodeFromString(HelpDataset.serializer(), text)
-    fun parseContacts(text: String): HelpContacts = json.decodeFromString(HelpContacts.serializer(), text)
 }
 
 /** Great-circle distance in metres. */

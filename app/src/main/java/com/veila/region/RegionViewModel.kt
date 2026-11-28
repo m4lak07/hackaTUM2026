@@ -11,15 +11,13 @@ import com.veila.core.Settings
 class RegionViewModel(app: Application) : AndroidViewModel(app) {
     private val settings = Settings(app)
 
-    var region by mutableStateOf(regionOrNull(settings.regionName))
+    var region by mutableStateOf(regionOfCode(settings.regionName))
         private set
     var adultConfirmed by mutableStateOf(settings.adultConfirmed)
         private set
 
-    val guide: RegionGuide? get() = RegionGuides.of(region)
-
     fun choose(id: Region) {
-        settings.regionName = id.name
+        settings.regionName = id.code
         region = id
     }
 

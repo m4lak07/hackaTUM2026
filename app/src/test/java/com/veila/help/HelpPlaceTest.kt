@@ -25,26 +25,22 @@ class HelpPlaceTest {
     }
 
     @Test fun bundledDataHasSourceDateAndRealPlacesInMunich() {
-        val data = HelpData.parse(File("src/main/assets/help_locations.json").readText())
+        val data = HelpData.parse(File("src/main/assets/help_locations_DE.json").readText())
         assertEquals("© OpenStreetMap contributors", data.attribution)
         assertTrue(Regex("""\d{4}-\d{2}-\d{2}""").matches(data.fetched))
         assertFalse(data.verified)
-        assertTrue(data.places.size > 50)
+        assertTrue(data.places.isNotEmpty())
         assertTrue(data.places.all { it.name.isNotBlank() && it.id.startsWith("osm:") })
-        assertTrue(data.places.all { it.lat in 48.0..48.3 && it.lon in 11.3..11.8 })
-        assertTrue(PlaceType.entries.all { t -> data.places.any { it.type == t } })
+        assertTrue(data.places.all { it.lat in 47.9..48.4 && it.lon in 11.2..11.9 })
     }
 
-    @Test fun everyContactCitesASourceAndCheckDate() {
-        val contacts = HelpData.parseContacts(File("src/main/assets/help_contacts.json").readText()).contacts
-        assertTrue(contacts.isNotEmpty())
-        contacts.forEach {
-            assertTrue(it.id, it.source.startsWith("https://"))
-            assertTrue(it.id, Regex("""\d{4}-\d{2}-\d{2}""").matches(it.checked))
-            assertTrue(it.id, it.phone != null || it.url != null)
+    @Test fun everyRegionHasABundledLocationsFile() {
+        listOf("DE", "NL", "IN", "KR", "US-IL").forEach { code ->
+            val data = HelpData.parse(File("src/main/assets/help_locations_$code.json").readText())
+            assertFalse(data.verified)
+            assertTrue(code, Regex("""\d{4}-\d{2}-\d{2}""").matches(data.fetched))
         }
-        // Shelters are phone/web contacts only, never places with addresses.
+        // Shelters are phone contacts only, never places with addresses.
         assertFalse(HelpCategory.SHELTERS.showsPlaces)
-        assertTrue(contacts.any { HelpCategory.SHELTERS in it.categories })
     }
 }

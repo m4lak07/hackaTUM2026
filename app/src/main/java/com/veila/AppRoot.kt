@@ -5,9 +5,16 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.veila.core.LOCATION_PERMISSIONS
+import com.veila.core.LocationHelper
 import com.veila.decoy.CalculatorLanding
 import com.veila.emergency.ContactChannel
 import com.veila.emergency.ContactEditScreen
@@ -31,15 +38,19 @@ import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
+import com.veila.legal.LegalInfo
+import com.veila.legal.LegalInfoRepository
+import com.veila.legal.LegalInfoScreen
 import com.veila.onboarding.FirstRunNote
-import com.veila.region.CardTopic
-import com.veila.region.LegalInfoScreen
-import com.veila.region.RegionGuides
+import com.veila.region.Region
 import com.veila.region.RegionIntents
+import com.veila.region.RegionNumbers
 import com.veila.region.RegionPickerScreen
 import com.veila.region.RegionViewModel
+import com.veila.region.nearestRegion
 import com.veila.settings.SettingsScreen
 import com.veila.ui.rememberIntentLauncher
+import kotlinx.coroutines.launch
 
 /**
  * Glue between state and screens: picks the screen for [AppViewModel.screen] and wires
@@ -78,7 +89,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             SettingsScreen(
                 hasPin = vm.hasPin,
                 form = vm.pinForm,
-                placeName = region.guide?.name,
+                placeName = region.region?.displayName,
                 onNewPin = vm::onNewPin,
                 onConfirmPin = vm::onConfirmPin,
                 onSavePin = vm::savePin,
@@ -104,12 +115,23 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.REGION_PICKER -> {
             val region: RegionViewModel = viewModel()
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            var suggested by remember { mutableStateOf<Region?>(null) }
+            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+                if (grants.values.any { it }) scope.launch { suggested = suggestRegion(context) }
+            }
             // No sensible "back" out of the mandatory first pick; quick exit still works.
             val back = { if (region.region != null) vm.go(vm.regionReturn) }
             BackHandler(onBack = back)
             RegionPickerScreen(
-                guides = RegionGuides.all,
+                regions = Region.entries.toList(),
                 selected = region.region,
+                suggested = suggested,
+                onUseLocation = {
+                    if (LocationHelper.hasPermission(context)) scope.launch { suggested = suggestRegion(context) }
+                    else permission.launch(LOCATION_PERMISSIONS)
+                },
                 onChoose = { region.choose(it); vm.go(vm.regionReturn) },
                 onBack = back,
                 onQuickExit = onQuickExit,
@@ -118,10 +140,14 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.LEGAL_INFO -> {
             val region: RegionViewModel = viewModel()
+            val context = LocalContext.current
+            val info = remember(region.region) { loadLegalInfo(context, region.region) }
             val launch = rememberIntentLauncher(vm::markHandoff)
             BackHandler(onBack = home)
             LegalInfoScreen(
-                guide = region.guide,
+                region = region.region,
+                info = info,
+                numbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
                 onCallNumber = { launch(RegionIntents.dial(it)) },
                 onBack = home,
@@ -135,7 +161,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             val toList = { vm.go(Screen.JOURNAL) }
             BackHandler(onBack = toList)
             EntryTypeScreen(
-                guide = region.guide,
+                region = region.region,
                 onPick = { type ->
                     when (type) {
                         EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
@@ -153,11 +179,13 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.ENTRY_LEGAL_GATE -> {
             val region: RegionViewModel = viewModel()
+            val context = LocalContext.current
+            val info = remember(region.region) { loadLegalInfo(context, region.region) }
             val launch = rememberIntentLauncher(vm::markHandoff)
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
             LegalGateScreen(
-                card = vm.legalGateFor.legalTopic()?.let { region.guide?.card(it) },
+                info = info,
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
                 onContinue = { vm.go(vm.legalGateFor.captureScreen()) },
                 onBack = toTypes,
@@ -180,7 +208,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 withLocation = journal.withLocation,
                 saving = journal.saving,
                 canSave = journal.canSave,
-                regionGuide = region.guide,
+                region = region.region,
                 onTextChange = journal::onDraftChange,
                 onWhereChange = journal::onWhereChange,
                 onWhoChange = journal::onWhoChange,
@@ -188,7 +216,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     if (on && !journal.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
                     else journal.toggleLocation(on)
                 },
-                onSave = { journal.save(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onSave = { journal.save(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
@@ -204,10 +232,10 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 added = journal.importAdded,
                 saving = journal.saving,
                 canSave = journal.canSaveImport,
-                regionGuide = region.guide,
+                region = region.region,
                 onSenderChange = journal::onImportSenderChange,
                 onImport = journal::simulateImport,
-                onSave = { journal.saveImport(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onSave = { journal.saveImport(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
@@ -225,14 +253,15 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 hasCloseup = journal.hasCloseupPhoto,
                 saving = journal.saving,
                 canSave = journal.canSavePhoto,
-                regionGuide = region.guide,
+                region = region.region,
+                helpNumbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
                 onConfirmAdult = region::confirmAdult,
                 onAddOverview = journal::addOverviewPhoto,
                 onAddCloseup = journal::addCloseupPhoto,
-                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onCallNumber = { launch(RegionIntents.dial(it)) },
                 onOpenHelp = { vm.go(Screen.HELP) },
-                onSave = { journal.savePhoto(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onSave = { journal.savePhoto(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
@@ -241,7 +270,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         Screen.ENTRY_AUDIO -> {
             val journal: JournalViewModel = viewModel()
             val region: RegionViewModel = viewModel()
-            val launch = rememberIntentLauncher(vm::markHandoff)
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
             AudioEntryScreen(
@@ -249,13 +277,12 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 durationMs = journal.audioDurationMs,
                 saving = journal.saving,
                 canSave = journal.canSaveAudio,
-                regionGuide = region.guide,
-                offerWrittenNoteInstead = RegionGuides.offerWrittenAlternative(region.region),
+                region = region.region,
                 onStart = journal::startAudioRecording,
                 onStop = journal::stopAudioRecording,
-                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onWriteInstead = { vm.go(Screen.ENTRY_NOTE) },
-                onSave = { journal.saveAudio(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onSave = { journal.saveAudio(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
@@ -264,7 +291,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         Screen.ENTRY_MEDICAL -> {
             val journal: JournalViewModel = viewModel()
             val region: RegionViewModel = viewModel()
-            val launch = rememberIntentLauncher(vm::markHandoff)
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
             MedicalEntryScreen(
@@ -272,11 +298,11 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 whereText = journal.examWhere,
                 saving = journal.saving,
                 canSave = journal.canSaveMedical,
-                regionGuide = region.guide,
+                region = region.region,
                 onWhenChange = journal::onExamWhenChange,
                 onWhereChange = journal::onExamWhereChange,
-                onOpenSource = { launch(RegionIntents.webIntent(it)) },
-                onSave = { journal.saveMedical(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
+                onSave = { journal.saveMedical(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
@@ -288,7 +314,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             val launch = rememberIntentLauncher(vm::markHandoff)
             BackHandler(onBack = home)
             EmergencyScreen(
-                helpNumbers = region.guide?.help.orEmpty(),
+                helpNumbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
                 contact = em.contact,
                 preparing = em.preparing,
                 onDial = { launch(em.dial(it)) },
@@ -318,9 +344,11 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onQuickExit = onQuickExit,
             )
         }
-    
+
         Screen.HELP -> {
             val help: HelpViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
+            LaunchedEffect(region.region) { help.load(region.region) }
             BackHandler(onBack = home)
             HelpCategoriesScreen(
                 onCategory = { help.open(it); vm.go(Screen.HELP_CATEGORY) },
@@ -348,7 +376,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 locating = help.locating,
                 onAllCategories = toCategories,
                 onCallNumber = { launch(help.dialIntent(it)) },
-                onOpenWebsite = { launch(help.webIntent(it)) },
                 onUseLocation = {
                     if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
                 },
@@ -392,10 +419,10 @@ private fun EntryType.captureScreen(): Screen = when (this) {
     EntryType.MEDICAL -> Screen.ENTRY_MEDICAL
 }
 
-/** Note/Import have no legal card topic - they skip the legal gate entirely. */
-private fun EntryType.legalTopic(): CardTopic? = when (this) {
-    EntryType.PHOTO -> CardTopic.PHOTOS
-    EntryType.AUDIO -> CardTopic.AUDIO
-    EntryType.MEDICAL -> CardTopic.MEDICAL
-    EntryType.NOTE, EntryType.IMPORT -> null
-}
+private fun loadLegalInfo(context: android.content.Context, region: Region?): LegalInfo =
+    region?.let { LegalInfoRepository(context).load(it) } ?: LegalInfo()
+
+/** One-shot location fix, used only to suggest a region - never persisted, never overrides a
+ *  manual choice (see [com.veila.region.resolveRegion]). */
+private suspend fun suggestRegion(context: android.content.Context): Region? =
+    LocationHelper.current(context)?.let { nearestRegion(it.lat, it.lon) }

@@ -99,7 +99,6 @@ fun HelpCategoryScreen(
     locating: Boolean,
     onAllCategories: () -> Unit,
     onCallNumber: (String) -> Unit,
-    onOpenWebsite: (String) -> Unit,
     onUseLocation: () -> Unit,
     onOpenPlace: (HelpPlace) -> Unit,
     onShowMap: () -> Unit,
@@ -114,10 +113,7 @@ fun HelpCategoryScreen(
             if (category == HelpCategory.SHELTERS) {
                 item { InfoCard(stringResource(R.string.shelters_secret_note)) }
             }
-            items(contacts, key = { "c-" + it.id }) { ContactCard(it, onCallNumber, onOpenWebsite) }
-            if (contacts.any { it.url != null }) {
-                item { SmallNote(stringResource(R.string.help_browser_note)) }
-            }
+            items(contacts, key = { "c-" + it.id }) { ContactCard(it, onCallNumber) }
             if (category.showsPlaces) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -150,12 +146,11 @@ fun HelpCategoryScreen(
 }
 
 @Composable
-private fun ContactCard(c: ContactUi, onCall: (String) -> Unit, onWebsite: (String) -> Unit) {
+private fun ContactCard(c: ContactUi, onCall: (String) -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(c.name, style = MaterialTheme.typography.titleLarge)
-            c.hours?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
-            Text(c.description, style = MaterialTheme.typography.bodyMedium)
+            if (c.description.isNotBlank()) Text(c.description, style = MaterialTheme.typography.bodyMedium)
             c.phone?.let { phone ->
                 Button(
                     onClick = { onCall(phone) },
@@ -163,11 +158,6 @@ private fun ContactCard(c: ContactUi, onCall: (String) -> Unit, onWebsite: (Stri
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 ) { Text(stringResource(R.string.help_call, phone), style = AppText.homeTile) }
-            }
-            c.url?.let { url ->
-                OutlinedButton(onClick = { onWebsite(url) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.help_open_website))
-                }
             }
         }
     }

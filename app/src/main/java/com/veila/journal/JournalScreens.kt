@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.RegionGuide
+import com.veila.region.Region
 import com.veila.region.RegionHeader
 import com.veila.region.SafetyNoticeCard
 import com.veila.ui.AppScaffold
@@ -57,7 +57,7 @@ fun NewEntryScreen(
     withLocation: Boolean,
     saving: Boolean,
     canSave: Boolean,
-    regionGuide: RegionGuide?,
+    region: Region?,
     onTextChange: (String) -> Unit,
     onWhereChange: (String) -> Unit,
     onWhoChange: (String) -> Unit,
@@ -71,7 +71,7 @@ fun NewEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide)
+            RegionHeader(region)
             SafetyNoticeCard()
             Text(stringResource(R.string.entry_note_sub))
             OutlinedTextField(

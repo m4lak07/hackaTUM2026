@@ -1,4 +1,4 @@
-package com.veila.region
+package com.veila.legal
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
+import com.veila.region.Region
+import com.veila.region.RegionNumber
 import com.veila.ui.AppScaffold
 
 /**
@@ -25,7 +27,9 @@ import com.veila.ui.AppScaffold
  */
 @Composable
 fun LegalInfoScreen(
-    guide: RegionGuide?,
+    region: Region?,
+    info: LegalInfo,
+    numbers: List<RegionNumber>,
     onOpenSource: (String) -> Unit,
     onCallNumber: (String) -> Unit,
     onBack: () -> Unit,
@@ -37,29 +41,20 @@ fun LegalInfoScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                stringResource(R.string.place_current, guide?.name ?: stringResource(R.string.place_not_chosen)),
+                stringResource(R.string.place_current, region?.displayName ?: stringResource(R.string.place_not_chosen)),
                 style = MaterialTheme.typography.titleLarge,
             )
-            LegalTopicSection(stringResource(R.string.entry_audio), guide?.card(CardTopic.AUDIO), onOpenSource)
-            LegalTopicSection(stringResource(R.string.entry_photo), guide?.card(CardTopic.PHOTOS), onOpenSource)
-            LegalTopicSection(stringResource(R.string.entry_medical), guide?.card(CardTopic.MEDICAL), onOpenSource)
-            Text(stringResource(R.string.legal_info_help_title), style = MaterialTheme.typography.titleMedium)
-            guide?.help.orEmpty().forEach { n ->
-                OutlinedButton(onClick = { onCallNumber(n.number) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("${n.label}: ${n.number}")
-                }
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                Column(Modifier.padding(12.dp)) { LegalInfoBody(info, onOpenSource) }
             }
-        }
-    }
-}
-
-@Composable
-private fun LegalTopicSection(title: String, card: LegalCard?, onOpenSource: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (card == null) Text(stringResource(R.string.card_not_checked)) else LegalCardBody(card, onOpenSource)
+            Text(stringResource(R.string.legal_info_help_title), style = MaterialTheme.typography.titleMedium)
+            numbers.forEach { n ->
+                Column {
+                    OutlinedButton(onClick = { onCallNumber(n.number) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("${n.label}: ${n.number}")
+                    }
+                    n.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
             }
         }
     }

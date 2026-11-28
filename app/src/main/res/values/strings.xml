@@ -87,7 +87,7 @@
     <string name="cat_medical">Doctors &amp; hospitals</string>
     <string name="cat_medical_sub">Hospitals, clinics and doctors near you</string>
     <string name="cat_shelters">Women\'s shelters</string>
-    <string name="cat_shelters_sub">Frauenhäuser: a safe place to stay. Reached by phone</string>
+    <string name="cat_shelters_sub">A safe place to stay. Reached by phone</string>
     <string name="cat_support">Counselling &amp; support</string>
     <string name="cat_support_sub">Someone to talk to: hotlines and advice centres</string>
     <string name="help_all_categories">All categories</string>
@@ -95,7 +95,7 @@
     <string name="help_nearby">Near you</string>
     <string name="help_open_website">Open website</string>
     <string name="help_browser_note">Websites open in your browser and may show up in its history.</string>
-    <string name="shelters_secret_note">For your safety, women\'s shelter addresses are kept secret. Call the Hilfetelefon or use the shelter search to find a free place. They tell you where to go.</string>
+    <string name="shelters_secret_note">For your safety, women\'s shelter addresses are kept secret. Call one of the numbers below to find a free place. They tell you where to go.</string>
 
     <string name="register_title">Register your public organisation</string>
     <string name="register_who_title">Who can register</string>
@@ -121,13 +121,18 @@
     <string name="legal_info_help_title">Numbers that can help</string>
     <string name="legal_gate_continue">Continue</string>
 
-    <string name="card_what_to_know">What should I know?</string>
     <string name="card_source">Open source</string>
-    <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
-    <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
-    <string name="card_not_checked">Not checked for this place</string>
-    <string name="card_sample_warning">Sample text for testing. It may be wrong or incomplete and is not legal advice. Check with a lawyer or an advice service before you act on it.</string>
-    <string name="card_no_source">No official source yet.</string>
+
+    <string name="legal_not_yet_verified">Not yet verified. This is draft text, not checked by a lawyer - it may be wrong or incomplete.</string>
+    <string name="legal_no_content_warning">Nothing has been checked for this place yet. Audio recording may be illegal here - get advice first.</string>
+    <string name="legal_what_to_record">What you may record</string>
+    <string name="legal_admissibility">Whether it can be used as evidence</string>
+    <string name="legal_steps">What to do</string>
+    <string name="legal_caveats">Things to know</string>
+    <string name="legal_info_link">See legal information</string>
+
+    <string name="place_use_location">Use my location to suggest a place</string>
+    <string name="place_suggested_near_you">Suggested near you</string>
 
     <string name="safety_notice">If you are in danger, call the emergency number first. Calls can show in your phone\'s history. This is legal information, not legal advice.</string>
     <string name="share_warning">Sharing a recording can be a separate offence. Consider getting advice first.</string>

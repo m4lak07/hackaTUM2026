@@ -11,31 +11,32 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.CardTopic
-import com.veila.region.RegionGuide
+import com.veila.region.Region
 import com.veila.region.RegionHeader
 import com.veila.region.SafetyNoticeCard
-import com.veila.region.WhatShouldIKnowPanel
 import com.veila.ui.AppScaffold
 import java.util.Locale
 
-/** Audio recording. Starts only on a deliberate tap; never on opening the screen. */
+/**
+ * Audio recording. Starts only on a deliberate tap; never on opening the screen. "Write a note
+ * instead" is always offered - a safer alternative is never the wrong thing to offer.
+ */
 @Composable
 fun AudioEntryScreen(
     recording: Boolean,
     durationMs: Long,
     saving: Boolean,
     canSave: Boolean,
-    regionGuide: RegionGuide?,
-    offerWrittenNoteInstead: Boolean,
+    region: Region?,
     onStart: () -> Unit,
     onStop: () -> Unit,
-    onOpenSource: (String) -> Unit,
+    onOpenLegalInfo: () -> Unit,
     onWriteInstead: () -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
@@ -46,13 +47,11 @@ fun AudioEntryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RegionHeader(regionGuide)
+            RegionHeader(region)
             SafetyNoticeCard()
-            WhatShouldIKnowPanel(regionGuide?.card(CardTopic.AUDIO), onOpenSource)
-            if (offerWrittenNoteInstead) {
-                OutlinedButton(onClick = onWriteInstead, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.audio_write_instead))
-                }
+            TextButton(onClick = onOpenLegalInfo) { Text(stringResource(R.string.legal_info_link)) }
+            OutlinedButton(onClick = onWriteInstead, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.audio_write_instead))
             }
             if (recording) {
                 Text(stringResource(R.string.audio_length, formatDuration(durationMs)), style = MaterialTheme.typography.titleMedium)

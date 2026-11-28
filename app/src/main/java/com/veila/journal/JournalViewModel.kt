@@ -61,7 +61,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun seedSampleEntries() {
         val day = 24 * 60 * 60 * 1000L
         val now = System.currentTimeMillis()
-        val region = Region.GERMANY.name
+        val region = Region.DE.code
         store.add(
             JournalEntry(
                 createdAt = now - 4 * day,

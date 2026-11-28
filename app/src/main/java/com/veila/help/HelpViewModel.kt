@@ -10,15 +10,19 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.veila.core.Coordinates
 import com.veila.core.LocationHelper
+import com.veila.region.Region
+import com.veila.region.RegionNumber
+import com.veila.region.RegionNumbers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-/** A contact ready to show, in the user's language. */
-data class ContactUi(val id: String, val name: String, val phone: String?, val url: String?, val hours: String?, val description: String)
+/** A region number ready to show as a Help contact. */
+data class ContactUi(val id: String, val name: String, val phone: String?, val description: String)
 
-/** Help by category: bundled OpenStreetMap places plus verified contacts. Works fully offline. */
+/** Help by category: bundled OpenStreetMap places for the chosen region, plus its phone numbers.
+ *  Works fully offline. */
 class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
     var attribution by mutableStateOf("")
         private set
@@ -39,17 +43,19 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
 
     private var allPlaces: List<HelpPlace> = emptyList()
-    private var allContacts: List<HelpContact> = emptyList()
+    private var allNumbers: List<RegionNumber> = emptyList()
+    private var loadedRegion: Region? = null
 
-    init {
+    /** Loads this region's OSM places and phone numbers, once per region. */
+    fun load(region: Region?) {
+        if (region == null || region == loadedRegion) return
+        loadedRegion = region
         viewModelScope.launch {
-            val (data, contactData) = withContext(Dispatchers.IO) {
-                HelpData.parse(asset("help_locations.json")) to HelpData.parseContacts(asset("help_contacts.json"))
-            }
+            val data = withContext(Dispatchers.IO) { HelpData.parse(asset("help_locations_${region.code}.json")) }
             attribution = data.attribution
             fetched = data.fetched
             allPlaces = data.places
-            allContacts = contactData.contacts
+            allNumbers = RegionNumbers.of(region)
             refresh()
             refreshLocation()
         }
@@ -83,14 +89,7 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
         val c = category
         places = if (c.showsPlaces) sortPlaces(allPlaces.filter { it.type.category == c }, myLocation?.lat, myLocation?.lon)
         else emptyList()
-        val german = Locale.getDefault().language == "de"
-        contacts = allContacts.filter { c in it.categories }.map {
-            ContactUi(
-                it.id, it.name, it.phone, it.url,
-                if (german) it.hoursDe else it.hoursEn,
-                if (german) it.descriptionDe else it.descriptionEn,
-            )
-        }
+        contacts = allNumbers.filter { c in it.categories }.map { ContactUi(it.label, it.label, it.number, it.note ?: "") }
     }
 
     fun dialIntent(phone: String): Intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(phone)))

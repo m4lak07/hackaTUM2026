@@ -27,14 +27,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.HelpNumber
+import com.veila.region.RegionNumber
 import com.veila.ui.AppScaffold
 import com.veila.ui.theme.AppShape
 import com.veila.ui.theme.AppText
 
 @Composable
 fun EmergencyScreen(
-    helpNumbers: List<HelpNumber>,
+    helpNumbers: List<RegionNumber>,
     contact: EmergencyContact,
     preparing: Boolean,
     onDial: (String) -> Unit,
@@ -51,6 +51,9 @@ fun EmergencyScreen(
         ) {
             helpNumbers.forEach { n ->
                 BigButton(stringResource(R.string.emergency_call, n.label, n.number)) { onDial(n.number) }
+                n.note?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Text(stringResource(R.string.emergency_contact), style = MaterialTheme.typography.titleMedium)

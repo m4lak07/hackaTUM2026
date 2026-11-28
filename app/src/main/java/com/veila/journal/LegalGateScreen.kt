@@ -17,33 +17,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.region.LegalCard
-import com.veila.region.LegalCardBody
+import com.veila.legal.LegalInfo
+import com.veila.legal.LegalInfoBody
 import com.veila.region.SafetyNoticeCard
 import com.veila.ui.AppScaffold
 
 /**
  * Full-screen "what you're allowed to do" step, shown every time Photo/Audio/Medical is opened
  * from the entry-type list - the legal wording must be seen, not just available behind a tap.
+ * There is one legal blob per place (not per entry type), so all three types show the same gate.
  */
 @Composable
 fun LegalGateScreen(
-    card: LegalCard?,
+    info: LegalInfo,
     onOpenSource: (String) -> Unit,
     onContinue: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
-    AppScaffold(stringResource(R.string.card_what_to_know), onQuickExit, onBack) { padding ->
+    AppScaffold(stringResource(R.string.legal_info), onQuickExit, onBack) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SafetyNoticeCard()
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (card == null) Text(stringResource(R.string.card_not_checked)) else LegalCardBody(card, onOpenSource)
-                }
+                Column(Modifier.padding(16.dp)) { LegalInfoBody(info, onOpenSource) }
             }
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.legal_gate_continue))
