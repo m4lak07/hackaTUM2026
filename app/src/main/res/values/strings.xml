@@ -24,7 +24,7 @@
     <string name="pin_remove">Remove PIN</string>
 
     <string name="first_run_title">Welcome to Veila</string>
-    <string name="first_run_intro">Veila keeps a private journal and helps you reach emergency services and help nearby. No account. Your data stays on this phone.</string>
+    <string name="first_run_intro">Veila keeps a private journal and helps you reach emergency services and help nearby. No account. Your data stays on this phone, except the parts you choose to send for a legal assessment.</string>
     <string name="first_run_disguise_title">It looks like a calculator</string>
     <string name="first_run_disguise_body">On your home screen this app is called \"Calculator\" and opens as a working calculator, so others don\'t see what it is.</string>
     <string name="first_run_enter_title">How to open Veila</string>
@@ -235,4 +235,63 @@
     <string name="share_email_body">My journal is attached.</string>
     <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
     <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
+
+    <string name="legal_advice">Get legal advice</string>
+    <string name="legal_advice_demo_banner">DEMO: no lawyer receives this. Nothing is sent off this device.</string>
+
+    <string name="legal_advice_unavailable_title">Not available for this place yet</string>
+    <string name="legal_advice_unavailable_body">Getting legal advice through Veila is only available in Germany for now.</string>
+    <string name="legal_advice_unavailable_help">See help nearby</string>
+
+    <string name="legal_advice_intro_body1">A real, admitted lawyer can read the timeline entries you choose and send back a short written first assessment, free of charge. This is legal information about how it works, not legal advice itself.</string>
+    <string name="legal_advice_intro_body2">Only the lawyer who receives your entries can read them. Sending is always optional, and you choose exactly what to include.</string>
+    <string name="legal_advice_intro_body3">This is not an emergency service.</string>
+    <string name="legal_advice_intro_medical_note">Medical evidence can fade or disappear quickly. If you want a medical exam, don\'t wait for this answer first.</string>
+    <string name="legal_advice_intro_continue">Continue</string>
+    <string name="legal_advice_intro_emergency_link">Emergency numbers</string>
+
+    <string name="legal_advice_select_title">Choose what to send</string>
+    <string name="legal_advice_select_all">Select all</string>
+    <string name="legal_advice_select_empty">No timeline entries yet. Add one in your journal first.</string>
+    <string name="legal_advice_question_label">A question for the lawyer (optional)</string>
+    <string name="legal_advice_conflict_names_label">Names involved (optional)</string>
+    <string name="legal_advice_conflict_names_why">The lawyer needs these names to check they haven\'t already represented someone else involved in this case. They\'re used only for that check.</string>
+    <string name="legal_advice_review_button">Review what will be sent</string>
+    <string name="legal_advice_review_title">This is exactly what will be sent</string>
+    <string name="legal_advice_review_entries_count">%1$d timeline entries</string>
+    <string name="legal_advice_review_question">Your question: %1$s</string>
+    <string name="legal_advice_review_names">Names for conflict check: %1$s</string>
+    <string name="legal_advice_confidentiality_note">Only the lawyer who receives this can read it. It\'s encrypted on this phone before sending; the server only ever stores the encrypted version.</string>
+    <string name="legal_advice_consent_text">I choose to send this to a lawyer for a first assessment.</string>
+    <string name="legal_advice_consent_button">Send</string>
+    <string name="legal_advice_back_to_select">Back</string>
+
+    <string name="legal_advice_status_title">Legal advice: status</string>
+    <string name="legal_advice_status_sent">Sent</string>
+    <string name="legal_advice_status_opened">Opened by the lawyer</string>
+    <string name="legal_advice_status_answered">Answer ready</string>
+    <string name="legal_advice_status_withdrawn">Withdrawn</string>
+    <string name="legal_advice_withdraw_button">Withdraw</string>
+    <string name="legal_advice_withdraw_confirm_title">Withdraw this request?</string>
+    <string name="legal_advice_withdraw_before_opened">This removes it before the lawyer reads it.</string>
+    <string name="legal_advice_withdraw_after_opened">The lawyer has already opened this. They may be required to keep a record of it even if you withdraw now.</string>
+    <string name="legal_advice_withdraw_confirm_yes">Withdraw</string>
+    <string name="legal_advice_simulate_to_opened">DEMO: mark as opened by the lawyer</string>
+    <string name="legal_advice_simulate_to_answered">DEMO: generate the placeholder answer</string>
+
+    <string name="legal_advice_answer_placeholder_banner">PLACEHOLDER, not legal advice.</string>
+    <string name="legal_advice_answer_documents_well_label">What the timeline documents well</string>
+    <string name="legal_advice_answer_missing_label">What is missing or unclear</string>
+    <string name="legal_advice_answer_next_steps_label">Next steps, in order</string>
+    <string name="legal_advice_answer_outcome_label">What can realistically be expected</string>
+    <string name="legal_advice_answer_further_help_label">Where to get further free help</string>
+    <string name="legal_advice_answer_signature">%1$s, %2$s — %3$s</string>
+
+    <string name="legal_advice_sample_documents_well">PLACEHOLDER: not generated. A real lawyer would describe what this timeline documents well.</string>
+    <string name="legal_advice_sample_missing">PLACEHOLDER: not generated. A real lawyer would describe what\'s missing or unclear.</string>
+    <string name="legal_advice_sample_next_steps">PLACEHOLDER: not generated. A real lawyer would list next steps, in order, with any deadlines here.</string>
+    <string name="legal_advice_sample_outcome">PLACEHOLDER: not generated. A real lawyer would describe, in words, what can realistically be expected from proceedings.</string>
+    <string name="legal_advice_sample_further_help">PLACEHOLDER: not generated. A real lawyer would point to further free help here.</string>
+    <string name="legal_advice_sample_lawyer_name">[DEMO - no real lawyer assigned]</string>
+    <string name="legal_advice_sample_bar_chamber">[DEMO - no bar chamber]</string>
 </resources>
