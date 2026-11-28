@@ -2,24 +2,29 @@
 <!-- Calculator keys (+ - x =). The plus is also a heart: its top and left arms are the
      heart's two straight sides, the lobes curve round in the top-left corner, and the right
      and bottom arms carry on from the centre. Plus/heart in the primary colour, the other
-     keys in the dark accent. 108dp canvas; content stays inside the round launcher mask. -->
+     keys in the dark accent. The four symbols sit on a 2x2 grid centred on the canvas (cells at
+     39 and 69); each is centred on its cell by its visual centre, so the heart's extra weight
+     doesn't push the others off. 108dp canvas; content stays inside the round launcher mask. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
+  <!-- Shrunk around the centre so the heart's lobes clear round launcher masks. -->
+  <group android:pivotX="54" android:pivotY="54" android:scaleX="0.86" android:scaleY="0.86">
 
     <!-- plus + heart as one line: bottom arm up to the top of the heart, round both lobes
          (sharp notch between them) to the left arm's end, then straight through to the right arm -->
     <path android:strokeColor="#FFB01884" android:strokeWidth="4.5"
         android:strokeLineCap="round" android:strokeLineJoin="miter" android:strokeMiterLimit="4"
-        android:pathData="M44,53L44,31A5,5 0,1 0,36 36A5,5 0,1 0,31 44L53,44" />
+        android:pathData="M42,51L42,29A5,5 0,1 0,34 34A5,5 0,1 0,29 42L51,42" />
 
     <!-- minus -->
     <path android:strokeColor="#FF560450" android:strokeWidth="4.5" android:strokeLineCap="round"
-        android:pathData="M63,44H79" />
+        android:pathData="M61,39H77" />
     <!-- times -->
     <path android:strokeColor="#FF560450" android:strokeWidth="4.5" android:strokeLineCap="round"
-        android:pathData="M38,63L50,75M50,63L38,75" />
+        android:pathData="M32.5,62.5L45.5,75.5M45.5,62.5L32.5,75.5" />
     <!-- equals -->
     <path android:strokeColor="#FF560450" android:strokeWidth="4.5" android:strokeLineCap="round"
-        android:pathData="M63,66H79M63,74H79" />
+        android:pathData="M61,65H77M61,73H77" />
+  </group>
 </vector>
