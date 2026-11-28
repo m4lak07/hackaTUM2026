@@ -45,9 +45,7 @@ fun LegalInfoScreen(
                 stringResource(R.string.place_current, region?.displayName ?: stringResource(R.string.place_not_chosen)),
                 style = MaterialTheme.typography.titleLarge,
             )
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Column(Modifier.padding(12.dp)) { LegalInfoBody(info, onOpenSource) }
-            }
+            LegalInfoBody(info, onOpenSource)
             Text(stringResource(R.string.legal_info_help_title), style = MaterialTheme.typography.titleMedium)
             val own = info.numbers
             if (own != null) {
