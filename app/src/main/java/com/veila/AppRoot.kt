@@ -122,9 +122,15 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             BackHandler(onBack = home)
             JournalScreen(
                 entries = journal.entries,
+                chainEntries = journal.visibleChainEntries(),
+                chainStatus = journal.chainStatus,
+                timestampFor = journal::timestampFor,
+                isDeleted = journal::isDeleted,
+                readContent = journal::readContent,
                 // A place is always chosen by now - it's required right after the first-run note.
                 onNew = { journal.startNewEntry(); vm.go(Screen.ENTRY_TYPE) },
                 onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
+                onDelete = { journal.deleteChainEntry(it) },
                 onBack = home,
                 onQuickExit = onQuickExit,
             )

@@ -35,7 +35,7 @@
 
     <string name="journal">Journal</string>
     <string name="journal_new">New entry</string>
-    <string name="journal_note">Entries are encrypted on this phone. They can\'t be edited or deleted, so they keep a reliable record.</string>
+    <string name="journal_note">Entries are encrypted on this phone. There is no edit - a correction is a new entry. Deleting one removes its content but keeps a signed record that something was deleted.</string>
     <string name="journal_empty">No entries yet.</string>
     <string name="journal_text_label">What happened?</string>
     <string name="journal_keyboard_voice_note">Tip: you can dictate with the microphone on your keyboard. Keyboard voice typing may send your audio to the keyboard provider (for example Google or Samsung).</string>
@@ -43,6 +43,18 @@
     <string name="journal_save">Save entry</string>
     <string name="journal_saving">Saving…</string>
     <string name="journal_location_value">Location: %1$.5f, %2$.5f</string>
+
+    <string name="chain_meaning_note">"Time confirmed" shows this entry existed at the confirmed time and has not changed since. This is legal information, not legal advice - it does not prove what happened or who made it.</string>
+    <string name="chain_time_confirmed_at">Time confirmed: %1$s</string>
+    <string name="chain_time_waiting">Waiting for time confirmation…</string>
+    <string name="chain_legacy_notice">Legacy - saved before verification existed. Not part of the signed chain.</string>
+    <string name="chain_verify_failed_title">Verification failed</string>
+    <string name="chain_verify_failed">Entry %1$s failed verification: %2$s</string>
+    <string name="chain_delete_title">Delete this entry?</string>
+    <string name="chain_delete_warning">This removes the content. A signed record that this entry was deleted stays in the journal - it can\'t be hidden. This cannot be undone.</string>
+    <string name="chain_delete_confirm">Delete</string>
+    <string name="chain_delete_action">Delete…</string>
+    <string name="chain_content_removed">Content removed on request. A signed deletion record is kept.</string>
 
     <string name="save">Save</string>
     <string name="no_app_found">No app on this phone can do this.</string>

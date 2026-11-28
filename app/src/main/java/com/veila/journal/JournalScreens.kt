@@ -10,23 +10,32 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.veila.R
+import com.veila.journal.chain.ChainRecord
+import com.veila.journal.chain.ChainResult
+import com.veila.journal.chain.TimestampRecord
 import com.veila.region.Region
 import com.veila.region.RegionHeader
 import com.veila.region.SafetyNoticeCard
@@ -38,25 +47,68 @@ import java.util.Date
 @Composable
 fun JournalScreen(
     entries: List<JournalEntry>?,
+    chainEntries: List<ChainRecord>,
+    chainStatus: ChainResult?,
+    timestampFor: (String) -> TimestampRecord?,
+    isDeleted: (String) -> Boolean,
+    readContent: (String) -> ByteArray?,
     onNew: () -> Unit,
     onShare: () -> Unit,
+    onDelete: (String) -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
     val fmt = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
+    var confirmDeleteId by remember { mutableStateOf<String?>(null) }
+    val isEmpty = entries != null && entries.isEmpty() && chainEntries.isEmpty()
     AppScaffold(stringResource(R.string.journal), onQuickExit, onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = onNew, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.journal_new)) }
             NoteText(stringResource(R.string.journal_note))
-            if (!entries.isNullOrEmpty()) {
+            if (chainEntries.isNotEmpty()) NoteText(stringResource(R.string.chain_meaning_note))
+            if (chainStatus is ChainResult.Failed) {
+                ChainFailureBanner(chainStatus)
+            }
+            if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
                 OutlinedButton(onClick = onShare, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.share_title))
                 }
             }
-            if (entries != null && entries.isEmpty()) Text(stringResource(R.string.journal_empty))
+            if (isEmpty) Text(stringResource(R.string.journal_empty))
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(entries.orEmpty()) { e -> EntryCard(e, fmt) }
+                items(chainEntries, key = { "chain-" + it.id }) { r ->
+                    ChainEntryCard(
+                        record = r,
+                        fmt = fmt,
+                        timestamp = timestampFor(r.id),
+                        deleted = isDeleted(r.id),
+                        readContent = readContent,
+                        onDelete = { confirmDeleteId = r.id },
+                    )
+                }
+                items(entries.orEmpty(), key = { "legacy-" + it.createdAt }) { e -> LegacyEntryCard(e, fmt) }
             }
+        }
+    }
+    confirmDeleteId?.let { id ->
+        AlertDialog(
+            onDismissRequest = { confirmDeleteId = null },
+            title = { Text(stringResource(R.string.chain_delete_title)) },
+            text = { Text(stringResource(R.string.chain_delete_warning)) },
+            confirmButton = {
+                TextButton(onClick = { onDelete(id); confirmDeleteId = null }) { Text(stringResource(R.string.chain_delete_confirm)) }
+            },
+            dismissButton = { TextButton(onClick = { confirmDeleteId = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
+@Composable
+private fun ChainFailureBanner(failure: ChainResult.Failed) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.chain_verify_failed_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.chain_verify_failed, failure.entryId, failure.reason))
         }
     }
 }
@@ -127,9 +179,9 @@ private fun NoteText(text: String) = Text(
     color = MaterialTheme.colorScheme.onSurfaceVariant,
 )
 
-/** One timeline row: date, time, type, and whatever that type recorded. */
+/** One legacy timeline row - saved before the tamper-evident chain existed, read-only. */
 @Composable
-private fun EntryCard(e: JournalEntry, fmt: DateFormat) {
+private fun LegacyEntryCard(e: JournalEntry, fmt: DateFormat) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -139,6 +191,7 @@ private fun EntryCard(e: JournalEntry, fmt: DateFormat) {
                     Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
                 }
             }
+            Text(stringResource(R.string.chain_legacy_notice), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (e.text.isNotBlank()) Text(e.text)
             e.happenedAt?.let { SmallLine(it) }
             e.happenedWhere?.let { SmallLine(it) }
@@ -155,6 +208,59 @@ private fun EntryCard(e: JournalEntry, fmt: DateFormat) {
         }
     }
 }
+
+/** One tamper-evident timeline row: time (device + confirmed), type, content or its removal. */
+@Composable
+private fun ChainEntryCard(
+    record: ChainRecord,
+    fmt: DateFormat,
+    timestamp: TimestampRecord?,
+    deleted: Boolean,
+    readContent: (String) -> ByteArray?,
+    onDelete: () -> Unit,
+) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(formatDeviceTime(fmt, record.deviceTimeIso), style = MaterialTheme.typography.labelMedium)
+                Text(entryTypeLabel(record.type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                if (record.source == com.veila.journal.chain.EntrySource.IMPORTED) {
+                    Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                }
+            }
+            Text(
+                if (timestamp != null) stringResource(R.string.chain_time_confirmed_at, timestamp.genTimeIso)
+                else stringResource(R.string.chain_time_waiting),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            if (deleted) {
+                Text(stringResource(R.string.chain_content_removed), style = MaterialTheme.typography.bodySmall)
+            } else {
+                record.metadata["where"]?.let { SmallLine(it) }
+                record.metadata["who"]?.let { SmallLine(it) }
+                record.metadata["examWhen"]?.let { SmallLine(it) }
+                record.metadata["examPlace"]?.let { SmallLine(it) }
+                record.metadata["durationMs"]?.toLongOrNull()?.let { SmallLine(stringResource(R.string.audio_length, formatDuration(it))) }
+                if (record.type == EntryType.NOTE) {
+                    record.files.firstOrNull { it.label == "text" }
+                        ?.let { readContent(it.vaultRef) }
+                        ?.let { String(it, Charsets.UTF_8) }
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { Text(it) }
+                }
+                if (record.files.isNotEmpty()) {
+                    val labels = record.files.mapNotNull { it.label }
+                    SmallLine(if (labels.isNotEmpty()) labels.joinToString(", ") else record.files.size.toString())
+                }
+                TextButton(onClick = onDelete) { Text(stringResource(R.string.chain_delete_action)) }
+            }
+        }
+    }
+}
+
+private fun formatDeviceTime(fmt: DateFormat, deviceTimeIso: String): String =
+    runCatching { fmt.format(Date.from(java.time.OffsetDateTime.parse(deviceTimeIso).toInstant())) }.getOrDefault(deviceTimeIso)
 
 @Composable
 private fun SmallLine(text: String) = Text(text, style = MaterialTheme.typography.bodySmall)
