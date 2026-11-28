@@ -1,15 +1,10 @@
 package com.clandestiny
 
-import android.Manifest
-import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.clandestiny.core.LOCATION_PERMISSIONS
@@ -29,7 +24,6 @@ import com.clandestiny.home.HomeTile
 import com.clandestiny.journal.JournalScreen
 import com.clandestiny.journal.JournalViewModel
 import com.clandestiny.journal.NewEntryScreen
-import com.clandestiny.journal.VoiceUi
 import com.clandestiny.onboarding.FirstRunNote
 import com.clandestiny.settings.SettingsScreen
 import com.clandestiny.ui.rememberIntentLauncher
@@ -92,48 +86,22 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.JOURNAL_NEW -> {
             val journal: JournalViewModel = viewModel()
-            val toList = { journal.cancelVoice(); vm.go(Screen.JOURNAL) }
+            val toList = { vm.go(Screen.JOURNAL) }
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
                 journal.toggleLocation(true)
             }
-            val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-                if (granted) journal.startVoice()
-            }
-            val context = LocalContext.current
-            // Stop listening whenever this screen goes away (including quick exit and locking).
-            DisposableEffect(Unit) { onDispose { journal.cancelVoice() } }
             BackHandler(onBack = toList)
             NewEntryScreen(
                 text = journal.draft,
                 withLocation = journal.withLocation,
                 saving = journal.saving,
                 canSave = journal.canSave,
-                voice = VoiceUi(
-                    language = journal.voiceLanguage,
-                    listening = journal.listening,
-                    finishing = journal.finishing,
-                    error = journal.voiceError,
-                    unavailable = journal.voiceUnavailable,
-                    askOnlineConsent = journal.askOnlineConsent,
-                    languageMissing = journal.onDeviceLanguageMissing,
-                    canDownloadLanguage = journal.canDownloadLanguage,
-                ),
                 onTextChange = journal::onDraftChange,
                 onToggleLocation = { on ->
                     if (on && !journal.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
                     else journal.toggleLocation(on)
                 },
-                onLanguage = journal::selectVoiceLanguage,
-                onDictate = {
-                    val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                        PackageManager.PERMISSION_GRANTED
-                    if (granted) journal.startVoice() else micPermission.launch(Manifest.permission.RECORD_AUDIO)
-                },
-                onStopDictation = journal::stopVoice,
-                onOnlineConsent = journal::answerOnlineConsent,
-                onDownloadLanguage = journal::downloadLanguage,
-                onDismissVoiceMessage = journal::dismissVoiceMessage,
-                onSave = { journal.save(onSaved = { vm.go(Screen.JOURNAL) }) },
+                onSave = { journal.save(onSaved = toList) },
                 onBack = toList,
                 onQuickExit = onQuickExit,
             )

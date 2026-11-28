@@ -16,11 +16,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.TextButton
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -64,33 +59,14 @@ fun JournalScreen(entries: List<JournalEntry>?, onNew: () -> Unit, onBack: () ->
     }
 }
 
-/** Voice dictation state for the new-entry screen. */
-data class VoiceUi(
-    val language: VoiceLanguage,
-    val listening: Boolean,
-    val finishing: Boolean,
-    val error: VoiceFailure?,
-    val unavailable: Boolean,
-    val askOnlineConsent: Boolean,
-    val languageMissing: Boolean,
-    val canDownloadLanguage: Boolean,
-)
-
 @Composable
 fun NewEntryScreen(
     text: String,
     withLocation: Boolean,
     saving: Boolean,
     canSave: Boolean,
-    voice: VoiceUi,
     onTextChange: (String) -> Unit,
     onToggleLocation: (Boolean) -> Unit,
-    onLanguage: (VoiceLanguage) -> Unit,
-    onDictate: () -> Unit,
-    onStopDictation: () -> Unit,
-    onOnlineConsent: (Boolean) -> Unit,
-    onDownloadLanguage: () -> Unit,
-    onDismissVoiceMessage: () -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -103,12 +79,10 @@ fun NewEntryScreen(
             OutlinedTextField(
                 value = text,
                 onValueChange = onTextChange,
-                // While dictating, the recognizer writes into the box; edit once it has stopped.
-                readOnly = voice.listening,
                 label = { Text(stringResource(R.string.journal_text_label)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
             )
-            VoiceControls(voice, onLanguage, onDictate, onStopDictation)
+            NoteText(stringResource(R.string.journal_keyboard_voice_note))
             Row(
                 Modifier.fillMaxWidth().toggleable(value = withLocation, role = Role.Checkbox, onValueChange = onToggleLocation),
                 verticalAlignment = Alignment.CenterVertically,
@@ -122,92 +96,6 @@ fun NewEntryScreen(
             NoteText(stringResource(R.string.journal_note))
         }
     }
-
-    if (voice.askOnlineConsent) {
-        AlertDialog(
-            onDismissRequest = { onOnlineConsent(false) },
-            title = { Text(stringResource(R.string.voice_online_title)) },
-            text = {
-                Text(stringResource(if (voice.languageMissing) R.string.voice_online_body_language else R.string.voice_online_body))
-            },
-            confirmButton = { TextButton(onClick = { onOnlineConsent(true) }) { Text(stringResource(R.string.voice_online_yes)) } },
-            dismissButton = {
-                Row {
-                    if (voice.languageMissing && voice.canDownloadLanguage) {
-                        TextButton(onClick = onDownloadLanguage) { Text(stringResource(R.string.voice_download)) }
-                    }
-                    TextButton(onClick = { onOnlineConsent(false) }) { Text(stringResource(R.string.cancel)) }
-                }
-            },
-        )
-    }
-    if (voice.unavailable) {
-        AlertDialog(
-            onDismissRequest = onDismissVoiceMessage,
-            text = { Text(stringResource(R.string.voice_unavailable)) },
-            confirmButton = { TextButton(onClick = onDismissVoiceMessage) { Text(stringResource(R.string.ok)) } },
-        )
-    }
-}
-
-@Composable
-private fun VoiceControls(
-    voice: VoiceUi,
-    onLanguage: (VoiceLanguage) -> Unit,
-    onDictate: () -> Unit,
-    onStop: () -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            VoiceLanguage.entries.forEach { l ->
-                FilterChip(
-                    selected = voice.language == l,
-                    onClick = { onLanguage(l) },
-                    enabled = !voice.listening,
-                    label = {
-                        Text(stringResource(if (l == VoiceLanguage.ENGLISH) R.string.voice_lang_en else R.string.voice_lang_de))
-                    },
-                )
-            }
-            Spacer(Modifier.weight(1f))
-            if (voice.listening) {
-                Button(onClick = onStop, enabled = !voice.finishing) { Text(stringResource(R.string.voice_stop)) }
-            } else {
-                OutlinedButton(onClick = onDictate) { Text(stringResource(R.string.voice_dictate)) }
-            }
-        }
-        if (voice.listening) {
-            Text(
-                stringResource(if (voice.finishing) R.string.voice_finishing else R.string.voice_listening),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
-        voice.error?.let { f ->
-            Text(
-                voiceFailureMessage(f),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-        NoteText(stringResource(R.string.voice_note))
-    }
-}
-
-/** The actual reason, including the recognizer's error code. */
-@Composable
-private fun voiceFailureMessage(f: VoiceFailure): String {
-    val reason = when {
-        f.error == VoiceError.NO_PERMISSION -> stringResource(R.string.voice_err_permission)
-        f.error == VoiceError.LANGUAGE_UNAVAILABLE -> stringResource(R.string.voice_err_language)
-        f.error == VoiceError.NETWORK -> stringResource(R.string.voice_err_network)
-        f.error == VoiceError.NO_MATCH && f.micSilent ->
-            stringResource(R.string.voice_err_mic_silent, String.format(java.util.Locale.US, "%.1f", f.maxRmsDb ?: -2f))
-        f.error == VoiceError.NO_MATCH && !f.speechDetected -> stringResource(R.string.voice_err_no_speech)
-        f.error == VoiceError.NO_MATCH -> stringResource(R.string.voice_err_no_match)
-        else -> stringResource(R.string.voice_err_other)
-    }
-    return stringResource(R.string.voice_err_with_code, reason, f.code, speechErrorName(f.code))
 }
 
 @Composable

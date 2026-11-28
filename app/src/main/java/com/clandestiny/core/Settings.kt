@@ -16,11 +16,6 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_FIRST_RUN, false)
         set(v) = prefs.edit().putBoolean(KEY_FIRST_RUN, v).apply()
 
-    /** Last chosen dictation language (enum name), remembered between entries. */
-    var voiceLanguage: String?
-        get() = prefs.getString(KEY_VOICE_LANGUAGE, null)
-        set(v) = prefs.edit().putString(KEY_VOICE_LANGUAGE, v).apply()
-
     fun hasPin(): Boolean = prefs.contains(KEY_PIN_HASH)
 
     fun setPin(pin: String) {
@@ -44,7 +39,6 @@ class Settings(context: Context) {
 
     private companion object {
         const val KEY_FIRST_RUN = "first_run_note_seen"
-        const val KEY_VOICE_LANGUAGE = "voice_language"
         const val KEY_PIN_SALT = "pin_salt"
         const val KEY_PIN_HASH = "pin_hash"
     }
