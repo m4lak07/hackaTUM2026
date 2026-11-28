@@ -35,6 +35,12 @@ import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.LegalGateScreen
 import com.veila.journal.chain.ExportScreen
+import com.veila.journal.legaladvice.LegalAdviceIntroScreen
+import com.veila.journal.legaladvice.LegalAdviceSelectScreen
+import com.veila.journal.legaladvice.LegalAdviceStatus
+import com.veila.journal.legaladvice.LegalAdviceStatusScreen
+import com.veila.journal.legaladvice.LegalAdviceUnavailableScreen
+import com.veila.journal.legaladvice.LegalAdviceViewModel
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
@@ -72,6 +78,9 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         )
 
         Screen.HOME -> {
+            val region: RegionViewModel = viewModel()
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { legalAdvice.load() }
             BackHandler(onBack = onQuickExit)
             VeilaLanding(
                 tiles = listOf(
@@ -79,6 +88,14 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },
                     HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
                     HomeTile(stringResource(R.string.legal_info)) { vm.go(Screen.LEGAL_INFO) },
+                    HomeTile(stringResource(R.string.legal_advice)) {
+                        when {
+                            region.region != Region.DE -> vm.go(Screen.LEGAL_ADVICE_UNAVAILABLE)
+                            legalAdvice.request?.status?.let { it != LegalAdviceStatus.WITHDRAWN } == true ->
+                                vm.go(Screen.LEGAL_ADVICE_STATUS)
+                            else -> vm.go(Screen.LEGAL_ADVICE_INTRO)
+                        }
+                    },
                     HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
                 ),
                 onQuickExit = onQuickExit,
@@ -479,6 +496,71 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             val toHelp = { vm.go(Screen.HELP) }
             BackHandler(onBack = toHelp)
             RegisterInfoScreen(onBack = toHelp, onQuickExit = onQuickExit)
+        }
+
+        Screen.LEGAL_ADVICE_UNAVAILABLE -> {
+            BackHandler(onBack = home)
+            LegalAdviceUnavailableScreen(
+                onSeeHelp = { vm.go(Screen.HELP) },
+                onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_ADVICE_INTRO -> {
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            BackHandler(onBack = home)
+            LegalAdviceIntroScreen(
+                onContinue = { legalAdvice.startNewRequest(); vm.go(Screen.LEGAL_ADVICE_SELECT) },
+                onEmergency = { vm.go(Screen.EMERGENCY) },
+                onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_ADVICE_SELECT -> {
+            val journal: JournalViewModel = viewModel()
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { journal.load() }
+            val toIntro = { vm.go(Screen.LEGAL_ADVICE_INTRO) }
+            // While reviewing, back returns to selecting rather than leaving the flow.
+            BackHandler(onBack = if (legalAdvice.reviewing) legalAdvice::cancelReview else toIntro)
+            LegalAdviceSelectScreen(
+                entries = journal.visibleChainEntries(),
+                selectedIds = legalAdvice.selectedIds,
+                question = legalAdvice.question,
+                conflictNames = legalAdvice.conflictNames,
+                reviewing = legalAdvice.reviewing,
+                sending = legalAdvice.sending,
+                onToggle = legalAdvice::toggleSelect,
+                onSelectAll = { legalAdvice.selectAll(journal.visibleChainEntries().map { it.id }) },
+                onQuestionChange = legalAdvice::onQuestionChange,
+                onConflictNamesChange = legalAdvice::onConflictNamesChange,
+                onReview = legalAdvice::startReview,
+                onCancelReview = legalAdvice::cancelReview,
+                onConsentSend = {
+                    legalAdvice.send(journal.visibleChainEntries(), journal::readContent) {
+                        vm.go(Screen.LEGAL_ADVICE_STATUS)
+                    }
+                },
+                onBack = toIntro,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_ADVICE_STATUS -> {
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { legalAdvice.load() }
+            BackHandler(onBack = home)
+            legalAdvice.request?.let { req ->
+                LegalAdviceStatusScreen(
+                    request = req,
+                    onWithdraw = legalAdvice::withdraw,
+                    onSimulateAdvance = legalAdvice::simulateAdvanceStatus,
+                    onBack = home,
+                    onQuickExit = onQuickExit,
+                )
+            }
         }
     }
 }
