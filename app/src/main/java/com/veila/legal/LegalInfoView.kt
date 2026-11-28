@@ -52,7 +52,7 @@ fun legalTopicTitle(topic: LegalTopic): String = stringResource(
 
 /**
  * Renders one place's legal information in the same layout for every place: a warning only when
- * nothing has been checked for the place, then one card per topic (title, status pill, plain text, "Open source" links), then
+ * nothing has been checked for the place, then one card per topic (title, status pill, plain text, "Read more" links), then
  * "Last checked". Cards fold open on tap so the page stays short; [only] limits it to one topic
  * (used before capturing that kind of entry) and shows that card open.
  */
