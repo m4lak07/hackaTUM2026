@@ -1,5 +1,9 @@
 package com.veila.emergency
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -60,7 +64,7 @@ fun EmergencyScreen(
                 Text(stringResource(R.string.emergency_no_numbers), style = MaterialTheme.typography.bodyLarge)
             }
             helpNumbers.forEach { n ->
-                BigButton(stringResource(R.string.emergency_call, n.label, n.number)) { onDial(n.number) }
+                BigButton(stringResource(R.string.emergency_call_label, n.label, unbreakable(n.number)), icon = R.drawable.ic_phone) { onDial(n.number) }
                 n.note?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -101,15 +105,27 @@ fun EmergencyScreen(
     }
 }
 
+/** Keeps a phone number on one line: if the label wraps, the whole number moves to the next line. */
+private fun unbreakable(number: String): String =
+    number.replace(' ', '\u00A0').replace("/", "\u2060/\u2060")
+
 @Composable
-private fun BigButton(label: String, onClick: () -> Unit) {
+private fun BigButton(label: String, @DrawableRes icon: Int? = null, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         shape = AppShape.tile,
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = Color.White),
         modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
     ) {
-        Text(label, style = AppText.homeTile)
+        if (icon == null) {
+            Text(label, style = AppText.homeTile)
+        } else {
+            // Icon on the left, the text next to it.
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(icon), stringResource(R.string.call), Modifier.size(28.dp))
+                Text(label, style = AppText.homeTile, modifier = Modifier.padding(start = 16.dp).weight(1f))
+            }
+        }
     }
 }
 
