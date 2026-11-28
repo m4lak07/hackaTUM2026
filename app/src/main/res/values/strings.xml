@@ -181,8 +181,13 @@
     <string name="import_sender">Sender (optional)</string>
     <string name="import_badge">imported</string>
 
-    <string name="photo_overview">Add overview photo</string>
-    <string name="photo_closeup">Add close-up photo</string>
+    <string name="photo_overview">Overview photo</string>
+    <string name="photo_closeup">Close-up photo</string>
+    <string name="photo_take">Take photo</string>
+    <string name="photo_pick">From gallery</string>
+    <string name="photo_remove">Remove</string>
+    <string name="photo_failed">That photo couldn\'t be added. Please try again.</string>
+    <string name="photo_private_notice">Veila keeps an encrypted copy that only this app can open. Photos taken here don\'t go to your gallery. A photo you choose from the gallery stays there too, so delete it there if someone may look.</string>
     <string name="photo_scale_hint">Put a coin or ruler next to the injury so the size is clear.</string>
     <string name="photo_no_intimate">Do not take intimate photos here. If you need those documented, a doctor can do it.</string>
 
@@ -198,6 +203,13 @@
     <string name="audio_stop">Stop recording</string>
     <string name="audio_write_instead">Write a note instead</string>
     <string name="audio_length">Length: %1$s</string>
+    <string name="audio_recording_now">Recording…</string>
+    <string name="audio_mic_denied">Veila needs microphone access to record. You can write a note instead.</string>
+    <string name="audio_failed">The recording didn\'t work. Please try again.</string>
+    <string name="audio_private_notice">The recording is encrypted and kept only inside Veila.</string>
+    <string name="audio_play">Play</string>
+    <string name="audio_stop_playback">Stop</string>
+    <string name="audio_cannot_play">Can\'t play this recording</string>
 
     <string name="medical_when">Date of the exam (optional)</string>
     <string name="medical_where">Where (optional)</string>

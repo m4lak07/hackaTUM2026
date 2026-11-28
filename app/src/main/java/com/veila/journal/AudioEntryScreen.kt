@@ -13,6 +13,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -24,13 +25,16 @@ import com.veila.ui.AppScaffold
 import java.util.Locale
 
 /**
- * Audio recording. Starts only on a deliberate tap; never on opening the screen. "Write a note
- * instead" is always offered - a safer alternative is never the wrong thing to offer.
+ * Audio recording from the microphone. Starts only on a deliberate tap; never on opening the
+ * screen. "Write a note instead" is always offered - a safer alternative is never wrong.
  */
 @Composable
 fun AudioEntryScreen(
     recording: Boolean,
     durationMs: Long,
+    hasRecording: Boolean,
+    error: Boolean,
+    micDenied: Boolean,
     saving: Boolean,
     canSave: Boolean,
     region: Region?,
@@ -42,6 +46,8 @@ fun AudioEntryScreen(
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
+    // Leaving the screen mid-recording stops it; what was recorded so far can still be saved.
+    DisposableEffect(Unit) { onDispose { onStop() } }
     AppScaffold(stringResource(R.string.entry_audio), onQuickExit, onBack) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -54,14 +60,20 @@ fun AudioEntryScreen(
                 Text(stringResource(R.string.audio_write_instead))
             }
             if (recording) {
-                Text(stringResource(R.string.audio_length, formatDuration(durationMs)), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.audio_recording_now) + "  " + formatDuration(durationMs),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
                 Button(onClick = onStop, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.audio_stop)) }
             } else {
                 Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.audio_start)) }
-                if (durationMs > 0) Text(stringResource(R.string.audio_length, formatDuration(durationMs)))
+                if (hasRecording) Text(stringResource(R.string.audio_length, formatDuration(durationMs)))
             }
+            if (micDenied) Text(stringResource(R.string.audio_mic_denied), color = MaterialTheme.colorScheme.error)
+            else if (error) Text(stringResource(R.string.audio_failed), color = MaterialTheme.colorScheme.error)
             Text(
-                stringResource(R.string.simulated_notice),
+                stringResource(R.string.audio_private_notice),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

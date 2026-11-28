@@ -94,6 +94,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun markHandoff() { handoffAt = System.currentTimeMillis() }
 
+    /** Back from a camera/gallery hand-off. If the app never actually left the screen (some
+     *  pickers draw on top), drop the mark so the next real backgrounding still locks. */
+    fun endHandoff() { handoffAt = null }
+
     /** App left the screen: lock unless the user went to an app we opened for them. */
     fun onBackground() {
         if (handoffAt == null) lock()

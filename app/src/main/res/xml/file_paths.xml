@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only cacheDir/shared/ can be shared. The journal and everything else stay private. -->
+<!-- Only cacheDir/shared/ (exports) and cacheDir/capture/ (the camera app's temporary photo,
+     write-only per intent) are reachable. The journal and everything else stay private. -->
 <paths>
     <cache-path name="shared" path="shared/" />
+    <cache-path name="capture" path="capture/" />
 </paths>

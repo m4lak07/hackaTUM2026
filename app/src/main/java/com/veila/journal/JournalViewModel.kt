@@ -308,25 +308,52 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     var photoMedia by mutableStateOf<List<MediaRef>>(emptyList())
         private set
 
-    val hasOverviewPhoto: Boolean get() = photoMedia.any { it.label == LABEL_OVERVIEW }
-    val hasCloseupPhoto: Boolean get() = photoMedia.any { it.label == LABEL_CLOSEUP }
+    val overviewPhoto: MediaRef? get() = photoMedia.firstOrNull { it.label == LABEL_OVERVIEW }
+    val closeupPhoto: MediaRef? get() = photoMedia.firstOrNull { it.label == LABEL_CLOSEUP }
     val canSavePhoto: Boolean get() = !saving && photoMedia.isNotEmpty()
 
     fun startNewPhoto() {
-        photoMedia = emptyList()
+        discardDraftPhotos()
         saving = false
     }
 
-    /** Simulated: no camera is opened. Each tap adds one placeholder image, once per kind. */
-    fun addOverviewPhoto() = addPhoto(LABEL_OVERVIEW, hasOverviewPhoto)
-    fun addCloseupPhoto() = addPhoto(LABEL_CLOSEUP, hasCloseupPhoto)
+    /** Photos added but never saved are shredded, so an abandoned draft leaves nothing behind. */
+    private fun discardDraftPhotos() {
+        val leftovers = photoMedia
+        photoMedia = emptyList()
+        if (leftovers.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { leftovers.forEach { media.delete(it.file) } }
+    }
 
-    private fun addPhoto(label: String, already: Boolean) {
-        if (already) return
+    var photoError by mutableStateOf(false)
+        private set
+
+    /** A temporary file the camera app writes into. Read, encrypted and deleted right after. */
+    fun newCameraTarget(): Uri = CaptureFiles.newPhotoUri(app)
+
+    /** Camera result: [uri] is our own temp file, deleted once its bytes are in the vault. */
+    fun addCameraPhoto(label: String, uri: Uri) = addPhotoFrom(label, uri, deleteAfter = true)
+
+    /** Gallery result: the original stays where it is; Veila keeps an encrypted copy. */
+    fun addGalleryPhoto(label: String, uri: Uri) = addPhotoFrom(label, uri, deleteAfter = false)
+
+    private fun addPhotoFrom(label: String, uri: Uri, deleteAfter: Boolean) {
         viewModelScope.launch {
-            val file = withContext(Dispatchers.IO) { media.put(PlaceholderMedia.png("$label photo (simulated)")) }
-            photoMedia = photoMedia + MediaRef(file, MediaKind.IMAGE, label = label)
+            val file = withContext(Dispatchers.IO) {
+                val bytes = runCatching { app.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+                if (deleteAfter) CaptureFiles.delete(app, uri)
+                bytes?.takeIf { it.isNotEmpty() }?.let { media.put(it) }
+            }
+            if (file == null) { photoError = true; return@launch }
+            photoError = false
+            // One photo per kind: a new one replaces the old.
+            photoMedia.firstOrNull { it.label == label }?.let { removePhoto(it) }
+            photoMedia = photoMedia + MediaRef(file, MediaKind.IMAGE, label = label, simulated = false)
         }
+    }
+
+    fun removePhoto(ref: MediaRef) {
+        photoMedia = photoMedia - ref
+        viewModelScope.launch(Dispatchers.IO) { media.delete(ref.file) }
     }
 
     fun savePhoto(regionName: String?, onSaved: () -> Unit) {
@@ -338,6 +365,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                 val metadata = buildMap { regionName?.let { put("region", it) } }
                 appendRecord(EntryType.PHOTO, EntrySource.CAPTURED, files, metadata)
             }
+            photoMedia = emptyList() // saved now, so not a draft to discard
             startNewPhoto()
             reloadChain()
             onSaved()
@@ -348,20 +376,36 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var audioDurationMs by mutableStateOf(0L)
         private set
+    var audioError by mutableStateOf(false)
+        private set
 
-    val canSaveAudio: Boolean get() = !saving && !audioRecording && audioDurationMs > 0
+    private val recorder = AudioRecorder(app)
+
+    /** Set when the stop button finished a recording; cleared when it's saved or discarded. */
+    var audioHasRecording by mutableStateOf(false)
+        private set
+
+    val canSaveAudio: Boolean get() = !saving && !audioRecording && audioHasRecording
 
     fun startNewAudio() {
+        recorder.discard()
+        audioHasRecording = false
         audioRecording = false
         audioDurationMs = 0L
+        audioError = false
         saving = false
     }
+
+    fun hasMicPermission(): Boolean = AudioRecorder.hasPermission(app)
 
     /** Never starts on its own - only a deliberate tap on "Start recording" calls this. */
     fun startAudioRecording() {
         if (audioRecording) return
-        audioRecording = true
         audioDurationMs = 0L
+        audioHasRecording = false
+        if (!recorder.start()) { audioError = true; return }
+        audioError = false
+        audioRecording = true
         viewModelScope.launch {
             val start = System.currentTimeMillis()
             while (audioRecording) {
@@ -371,24 +415,37 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun stopAudioRecording() { audioRecording = false }
+    fun stopAudioRecording() {
+        if (!audioRecording) return
+        audioRecording = false
+        if (recorder.stop()) audioHasRecording = true else audioError = true
+    }
 
     fun saveAudio(regionName: String?, onSaved: () -> Unit) {
         if (!canSaveAudio) return
         saving = true
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                val file = storeContent("Simulated audio recording, ${audioDurationMs}ms".toByteArray(Charsets.UTF_8), "audio")
+            val saved = withContext(Dispatchers.IO) {
+                val bytes = recorder.takeBytes() ?: return@withContext false
+                val file = storeContent(bytes, "audio")
                 val metadata = buildMap {
                     regionName?.let { put("region", it) }
                     put("durationMs", audioDurationMs.toString())
+                    put("mime", AudioRecorder.MIME)
                 }
                 appendRecord(EntryType.AUDIO, EntrySource.CAPTURED, listOf(file), metadata)
+                true
             }
+            if (!saved) { saving = false; audioHasRecording = false; audioError = true; return@launch }
             startNewAudio()
             reloadChain()
             onSaved()
         }
+    }
+
+    override fun onCleared() {
+        recorder.discard()
+        super.onCleared()
     }
 
     var examWhen by mutableStateOf("")
@@ -427,7 +484,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private companion object {
+    companion object {
         const val LABEL_OVERVIEW = "Overview"
         const val LABEL_CLOSEUP = "Close-up"
     }

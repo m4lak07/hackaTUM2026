@@ -408,6 +408,12 @@ private fun ChainEntryCard(
             record.metadata["examPlace"]?.let { SmallLine(it) }
             record.metadata["durationMs"]?.toLongOrNull()?.let { SmallLine(stringResource(R.string.audio_length, formatDuration(it))) }
             if (noteText != null) Text(noteText)
+            if (record.type == EntryType.PHOTO || record.type == EntryType.IMPORT) {
+                record.files.forEach { f -> VaultImage(f.vaultRef, readContent, f.label) }
+            }
+            if (record.type == EntryType.AUDIO) {
+                record.files.firstOrNull()?.let { VaultAudioButton(it.vaultRef, readContent) }
+            }
             if (record.files.isNotEmpty()) {
                 val labels = record.files.mapNotNull { it.label }
                 SmallLine(if (labels.isNotEmpty()) labels.joinToString(", ") else record.files.size.toString())

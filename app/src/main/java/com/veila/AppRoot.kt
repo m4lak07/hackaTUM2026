@@ -1,5 +1,12 @@
 package com.veila
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.veila.journal.CaptureFiles
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -341,19 +348,58 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val journal: JournalViewModel = viewModel()
             val region: RegionViewModel = viewModel()
             val launch = rememberIntentLauncher(vm::markHandoff)
+            val context = LocalContext.current
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
+            // Survives the activity being recreated while the camera app is open.
+            var pendingLabel by rememberSaveable { mutableStateOf<String?>(null) }
+            var pendingUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+            val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+                vm.endHandoff()
+                val label = pendingLabel
+                val uri = pendingUri
+                pendingLabel = null
+                pendingUri = null
+                if (label != null && uri != null) {
+                    if (ok) journal.addCameraPhoto(label, uri) else CaptureFiles.delete(context, uri)
+                }
+            }
+            val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+                vm.endHandoff()
+                val label = pendingLabel
+                pendingLabel = null
+                if (label != null && uri != null) journal.addGalleryPhoto(label, uri)
+            }
             PhotoEntryScreen(
                 adultConfirmed = region.adultConfirmed,
-                hasOverview = journal.hasOverviewPhoto,
-                hasCloseup = journal.hasCloseupPhoto,
+                overview = journal.overviewPhoto,
+                closeup = journal.closeupPhoto,
+                photoError = journal.photoError,
                 saving = journal.saving,
                 canSave = journal.canSavePhoto,
                 region = region.region,
                 helpNumbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
+                readContent = journal::readContent,
                 onConfirmAdult = region::confirmAdult,
-                onAddOverview = journal::addOverviewPhoto,
-                onAddCloseup = journal::addCloseupPhoto,
+                onTakePhoto = { label ->
+                    val uri = journal.newCameraTarget()
+                    pendingLabel = label
+                    pendingUri = uri
+                    vm.markHandoff()
+                    try {
+                        camera.launch(uri)
+                    } catch (_: ActivityNotFoundException) {
+                        vm.endHandoff()
+                        CaptureFiles.delete(context, uri)
+                        Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show()
+                    }
+                },
+                onPickPhoto = { label ->
+                    pendingLabel = label
+                    vm.markHandoff()
+                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onRemovePhoto = journal::removePhoto,
                 onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onCallNumber = { launch(RegionIntents.dial(it)) },
                 onOpenHelp = { vm.go(Screen.HELP) },
@@ -368,13 +414,24 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val region: RegionViewModel = viewModel()
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
+            var micDenied by remember { mutableStateOf(false) }
+            val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                micDenied = !granted
+                if (granted) journal.startAudioRecording()
+            }
             AudioEntryScreen(
                 recording = journal.audioRecording,
                 durationMs = journal.audioDurationMs,
+                hasRecording = journal.audioHasRecording,
+                error = journal.audioError,
+                micDenied = micDenied,
                 saving = journal.saving,
                 canSave = journal.canSaveAudio,
                 region = region.region,
-                onStart = journal::startAudioRecording,
+                onStart = {
+                    if (journal.hasMicPermission()) journal.startAudioRecording()
+                    else micPermission.launch(Manifest.permission.RECORD_AUDIO)
+                },
                 onStop = journal::stopAudioRecording,
                 onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onWriteInstead = { vm.go(Screen.ENTRY_NOTE) },
