@@ -2,7 +2,13 @@ package com.veila.core
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
+import java.security.KeyPair
+import java.security.KeyPairGenerator
 import java.security.KeyStore
+import java.security.PrivateKey
+import java.security.PublicKey
+import java.security.Signature
+import java.security.spec.ECGenParameterSpec
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -51,4 +57,35 @@ object KeystoreKeys {
         )
         return gen.generateKey()
     }
+
+    /**
+     * A signing key pair whose private half never leaves the Keystore (non-exportable by
+     * construction, hardware-backed where the device supports it) - there is no "export" API
+     * for it, unlike [getOrCreate]'s AES key which could in principle be read back as raw bytes.
+     */
+    fun getOrCreateSigningKeyPair(alias: String): KeyPair {
+        val ks = KeyStore.getInstance(PROVIDER).apply { load(null) }
+        (ks.getEntry(alias, null) as? KeyStore.PrivateKeyEntry)?.let {
+            return KeyPair(it.certificate.publicKey, it.privateKey)
+        }
+        val gen = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, PROVIDER)
+        gen.initialize(
+            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
+                .setDigests(KeyProperties.DIGEST_SHA256)
+                .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+                .build()
+        )
+        return gen.generateKeyPair()
+    }
+}
+
+/** SHA256withECDSA over a Keystore-backed (or any) EC key pair. */
+object RecordSigner {
+    private const val ALGORITHM = "SHA256withECDSA"
+
+    fun sign(privateKey: PrivateKey, data: ByteArray): ByteArray =
+        Signature.getInstance(ALGORITHM).apply { initSign(privateKey); update(data) }.sign()
+
+    fun verify(publicKey: PublicKey, data: ByteArray, signature: ByteArray): Boolean =
+        Signature.getInstance(ALGORITHM).apply { initVerify(publicKey); update(data) }.verify(signature)
 }
