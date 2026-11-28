@@ -50,6 +50,7 @@ import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoRepository
 import com.veila.legal.LegalTopic
 import com.veila.legal.LegalInfoScreen
+import com.veila.legal.LegalTabScreen
 import com.veila.onboarding.FirstRunNote
 import com.veila.region.Region
 import com.veila.region.RegionIntents
@@ -67,6 +68,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
     val home = { vm.go(Screen.HOME) }
+    val toLegalTab = { vm.go(Screen.LEGAL_TAB) }
     when (vm.screen) {
         Screen.FIRST_RUN -> FirstRunNote(onDone = vm::firstRunDone)
 
@@ -78,26 +80,37 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         )
 
         Screen.HOME -> {
-            val region: RegionViewModel = viewModel()
-            val legalAdvice: LegalAdviceViewModel = viewModel()
-            LaunchedEffect(Unit) { legalAdvice.load() }
             BackHandler(onBack = onQuickExit)
             VeilaLanding(
                 tiles = listOf(
                     HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
                     HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },
                     HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
-                    HomeTile(stringResource(R.string.legal_info)) { vm.go(Screen.LEGAL_INFO) },
-                    HomeTile(stringResource(R.string.legal_advice)) {
-                        when {
-                            region.region != Region.DE -> vm.go(Screen.LEGAL_ADVICE_UNAVAILABLE)
-                            legalAdvice.request?.status?.let { it != LegalAdviceStatus.WITHDRAWN } == true ->
-                                vm.go(Screen.LEGAL_ADVICE_STATUS)
-                            else -> vm.go(Screen.LEGAL_ADVICE_INTRO)
-                        }
-                    },
+                    HomeTile(stringResource(R.string.legal_info)) { vm.go(Screen.LEGAL_TAB) },
                     HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
                 ),
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        // The Law tab's own landing page: general info on top, personal advice from a real
+        // lawyer on the bottom - see LegalTabScreen.
+        Screen.LEGAL_TAB -> {
+            val region: RegionViewModel = viewModel()
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { legalAdvice.load() }
+            BackHandler(onBack = home)
+            LegalTabScreen(
+                onGeneralInfo = { vm.go(Screen.LEGAL_INFO) },
+                onPersonalAdvice = {
+                    when {
+                        region.region != Region.DE -> vm.go(Screen.LEGAL_ADVICE_UNAVAILABLE)
+                        legalAdvice.request?.status?.let { it != LegalAdviceStatus.WITHDRAWN } == true ->
+                            vm.go(Screen.LEGAL_ADVICE_STATUS)
+                        else -> vm.go(Screen.LEGAL_ADVICE_INTRO)
+                    }
+                },
+                onBack = home,
                 onQuickExit = onQuickExit,
             )
         }
@@ -174,14 +187,14 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             val context = LocalContext.current
             val info = remember(region.region) { loadLegalInfo(context, region.region) }
             val launch = rememberIntentLauncher(vm::markHandoff)
-            BackHandler(onBack = home)
+            BackHandler(onBack = toLegalTab)
             LegalInfoScreen(
                 region = region.region,
                 info = info,
                 numbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
                 onCallNumber = { launch(RegionIntents.dial(it)) },
-                onBack = home,
+                onBack = toLegalTab,
                 onQuickExit = onQuickExit,
             )
         }
@@ -499,21 +512,21 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         }
 
         Screen.LEGAL_ADVICE_UNAVAILABLE -> {
-            BackHandler(onBack = home)
+            BackHandler(onBack = toLegalTab)
             LegalAdviceUnavailableScreen(
                 onSeeHelp = { vm.go(Screen.HELP) },
-                onBack = home,
+                onBack = toLegalTab,
                 onQuickExit = onQuickExit,
             )
         }
 
         Screen.LEGAL_ADVICE_INTRO -> {
             val legalAdvice: LegalAdviceViewModel = viewModel()
-            BackHandler(onBack = home)
+            BackHandler(onBack = toLegalTab)
             LegalAdviceIntroScreen(
                 onContinue = { legalAdvice.startNewRequest(); vm.go(Screen.LEGAL_ADVICE_SELECT) },
                 onEmergency = { vm.go(Screen.EMERGENCY) },
-                onBack = home,
+                onBack = toLegalTab,
                 onQuickExit = onQuickExit,
             )
         }
@@ -551,13 +564,13 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         Screen.LEGAL_ADVICE_STATUS -> {
             val legalAdvice: LegalAdviceViewModel = viewModel()
             LaunchedEffect(Unit) { legalAdvice.load() }
-            BackHandler(onBack = home)
+            BackHandler(onBack = toLegalTab)
             legalAdvice.request?.let { req ->
                 LegalAdviceStatusScreen(
                     request = req,
                     onWithdraw = legalAdvice::withdraw,
                     onSimulateAdvance = legalAdvice::simulateAdvanceStatus,
-                    onBack = home,
+                    onBack = toLegalTab,
                     onQuickExit = onQuickExit,
                 )
             }

@@ -236,6 +236,10 @@
     <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
     <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
 
+    <string name="legal_tab_general_title">Rules and tips for your place</string>
+    <string name="legal_tab_general_sub">General legal information - not advice about your situation.</string>
+    <string name="legal_tab_advice_sub">Get a free first assessment from a real lawyer, based on your journal.</string>
+
     <string name="legal_advice">Get legal advice</string>
     <string name="legal_advice_demo_banner">DEMO: no lawyer receives this. Nothing is sent off this device.</string>
 
