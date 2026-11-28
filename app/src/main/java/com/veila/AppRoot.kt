@@ -7,6 +7,10 @@ import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.veila.journal.CaptureFiles
+import com.veila.journal.pdfShareIntent
+import com.veila.journal.PdfTarget
+import com.veila.journal.PdfExportState
+import androidx.compose.runtime.DisposableEffect
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -60,7 +64,6 @@ import com.veila.journal.legaladvice.LegalAdviceViewModel
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
-import com.veila.journal.ShareJournalScreen
 import com.veila.journal.NewEntryScreen
 import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoRepository
@@ -202,6 +205,24 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
+            // Leaving the page (another tab, the calculator, locking) stops a PDF that is still being made.
+            DisposableEffect(Unit) { onDispose { journal.cancelPdf() } }
+            val context = LocalContext.current
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+                journal.saveTo(uri) { ok ->
+                    if (ok != null) Toast.makeText(context, if (ok) R.string.pdf_saved else R.string.pdf_save_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+            // The finished PDF opens the Save-as picker (Download) or the share sheet (Send).
+            LaunchedEffect(journal.pdfState) {
+                val ready = journal.pdfState as? PdfExportState.Ready ?: return@LaunchedEffect
+                journal.pdfHandedOff()
+                when (ready.target) {
+                    PdfTarget.DOWNLOAD -> { vm.markHandoff(); saveLauncher.launch(ready.suggestedName) }
+                    PdfTarget.SEND -> launch(pdfShareIntent(ready.uri))
+                }
+            }
             // The Evidence section is the start page: back from here leaves, like the old landing page.
             BackHandler(onBack = onQuickExit)
             JournalScreen(
@@ -213,7 +234,13 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 readContent = journal::readContent,
                 // A place is always chosen by now - it's required right after the first-run note.
                 onNew = { journal.startNewEntry(); vm.go(Screen.ENTRY_TYPE) },
-                onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
+                pdfState = journal.pdfState,
+                onPdfDownload = { journal.openPdfDialog(PdfTarget.DOWNLOAD) },
+                onPdfSend = { journal.openPdfDialog(PdfTarget.SEND) },
+                onPdfRange = journal::setPdfRange,
+                onPdfCreate = journal::createPdf,
+                onPdfCancel = journal::cancelPdf,
+                onPdfDismiss = journal::closePdfDialog,
                 onExport = { journal.startExport(); vm.go(Screen.JOURNAL_EXPORT) },
                 onDelete = { journal.deleteChainEntry(it) },
                 onBack = null,
@@ -474,30 +501,6 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             )
         }
 
-        Screen.JOURNAL_SHARE -> {
-            val journal: JournalViewModel = viewModel()
-            val em: EmergencyViewModel = viewModel()
-            // Marks the hand-off so opening the email app doesn't lock Veila behind the user.
-            val launch = rememberIntentLauncher(vm::markHandoff)
-            val subject = stringResource(R.string.share_email_subject)
-            val body = stringResource(R.string.share_email_body)
-            val toJournal = { journal.cancelShare(); vm.go(Screen.JOURNAL) }
-            BackHandler(onBack = toJournal)
-            ShareJournalScreen(
-                contactEmail = em.contact.email.ifBlank { null },
-                includeAll = journal.shareIncludeAll,
-                confirming = journal.shareConfirming,
-                preparing = journal.sharePreparing,
-                onIncludeAll = journal::chooseShareIncludeAll,
-                onShare = journal::askShareConfirmation,
-                onConfirm = { journal.shareJournal(em.contact.email, subject, body, launch) },
-                onCancelConfirm = journal::cancelShare,
-                onSetUpContact = { em.startEdit(); vm.goContact(Screen.JOURNAL_SHARE) },
-                onBack = toJournal,
-                onQuickExit = onQuickExit,
-            )
-        }
-
         Screen.JOURNAL_EXPORT -> {
             val journal: JournalViewModel = viewModel()
             val launch = rememberIntentLauncher(vm::markHandoff)
@@ -731,7 +734,7 @@ private fun Screen.shellTab(contactReturn: Screen): ShellTab? = when (this) {
     Screen.HELP, Screen.HELP_CATEGORY, Screen.HELP_MAP, Screen.REGISTER_INFO -> ShellTab.MAP
     Screen.HOME, Screen.JOURNAL, Screen.ENTRY_TYPE, Screen.ENTRY_LEGAL_GATE, Screen.ENTRY_NOTE,
     Screen.ENTRY_IMPORT, Screen.ENTRY_PHOTO, Screen.ENTRY_AUDIO, Screen.ENTRY_MEDICAL,
-    Screen.JOURNAL_SHARE, Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
+    Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
 }
 
 private const val SWIPE_MS = 90

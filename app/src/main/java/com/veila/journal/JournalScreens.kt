@@ -2,6 +2,9 @@ package com.veila.journal
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import com.veila.journal.pdf.PdfExportDialogs
+import androidx.compose.material3.OutlinedIconButton
+import java.time.LocalDate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -70,7 +73,13 @@ fun JournalScreen(
     isDeleted: (String) -> Boolean,
     readContent: (String) -> ByteArray?,
     onNew: () -> Unit,
-    onShare: () -> Unit,
+    pdfState: PdfExportState,
+    onPdfDownload: () -> Unit,
+    onPdfSend: () -> Unit,
+    onPdfRange: (LocalDate, LocalDate) -> Unit,
+    onPdfCreate: () -> Unit,
+    onPdfCancel: () -> Unit,
+    onPdfDismiss: () -> Unit,
     onExport: () -> Unit,
     onDelete: (String) -> Unit,
     onBack: (() -> Unit)? = null,
@@ -94,8 +103,14 @@ fun JournalScreen(
                 }
             }
             if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
-                OutlinedButton(onClick = onShare, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.share_title))
+                // Journal as PDF: Download (left) and Send (right), on the right side of the row.
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                    OutlinedIconButton(onClick = onPdfDownload) {
+                        Icon(painterResource(R.drawable.ic_download), stringResource(R.string.pdf_download_cd), Modifier.size(20.dp))
+                    }
+                    OutlinedIconButton(onClick = onPdfSend) {
+                        Icon(painterResource(R.drawable.ic_share), stringResource(R.string.pdf_send_cd), Modifier.size(20.dp))
+                    }
                 }
             }
             Text(stringResource(R.string.journal_history_title), style = MaterialTheme.typography.titleLarge)
@@ -138,6 +153,7 @@ fun JournalScreen(
             dismissButton = { TextButton(onClick = { confirmDeleteId = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+    PdfExportDialogs(pdfState, onPdfRange, onPdfCreate, onPdfCancel, onPdfDismiss)
 }
 
 @Composable

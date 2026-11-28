@@ -235,21 +235,6 @@
     <string name="settings_message_reset">Reset to default</string>
     <string name="settings_message_saved">Saved.</string>
     <string name="emergency_no_numbers">No verified emergency numbers for this place yet. If you are in danger, call your local emergency number.</string>
-    <string name="share_title">Share journal</string>
-    <string name="share_warning_title">Before you share</string>
-    <string name="share_warning_body">The shared file is NOT encrypted. It stays in the sent email and on the recipient\'s phone, and others may see it there. Once sent, it can\'t be taken back.</string>
-    <string name="share_what_body">This creates one text file with every entry, its date and any saved location, and opens your email app with it attached. Photos and recordings are not included. You press send yourself.</string>
-    <string name="share_to">To: %1$s</string>
-    <string name="share_include_all">Include my whole journal</string>
-    <string name="share_button">Create file and open email</string>
-    <string name="share_preparing">Creating file…</string>
-    <string name="share_needs_email">Add an email address to your trusted contact to share the journal.</string>
-    <string name="share_add_email">Add email to trusted contact</string>
-    <string name="share_confirm_title">Share your journal unencrypted?</string>
-    <string name="share_confirm_body">Anyone who can read this email, on your side or the recipient\'s, can read your whole journal.</string>
-    <string name="share_confirm_yes">Share</string>
-    <string name="share_email_subject">Journal</string>
-    <string name="share_email_body">My journal is attached.</string>
     <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
     <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
 
@@ -359,4 +344,25 @@
     <string name="legal_advice_reply_failed">Couldn\'t check for a reply right now. Please try again later.</string>
     <string name="legal_advice_reply_title">Reply from the lawyer</string>
     <string name="legal_advice_reply_received">Received %1$s</string>
+    <string name="ok">OK</string>
+    <string name="pdf_download_cd">Download journal as PDF</string>
+    <string name="pdf_send_cd">Send journal as PDF</string>
+    <string name="pdf_download_title">Download journal as PDF</string>
+    <string name="pdf_send_title">Send journal as PDF</string>
+    <string name="pdf_period">Which period?</string>
+    <string name="pdf_from">From: %1$s</string>
+    <string name="pdf_to">To: %1$s</string>
+    <plurals name="pdf_entry_count">
+        <item quantity="one">%1$d entry in this period</item>
+        <item quantity="other">%1$d entries in this period</item>
+    </plurals>
+    <string name="pdf_warning">The PDF is not encrypted and stays visible in your phone\'s files outside Veila. Photos and text are included; audio is not yet.</string>
+    <string name="pdf_create">Create PDF</string>
+    <string name="pdf_creating">Creating PDF…</string>
+    <string name="pdf_progress_entry">Entry %1$d of %2$d</string>
+    <string name="pdf_progress_page">Page %1$d of %2$d</string>
+    <string name="pdf_failed_title">PDF could not be created</string>
+    <string name="pdf_failed_body">Something went wrong while creating the PDF. Please try again.</string>
+    <string name="pdf_saved">PDF saved</string>
+    <string name="pdf_save_failed">The PDF could not be saved there</string>
 </resources>
