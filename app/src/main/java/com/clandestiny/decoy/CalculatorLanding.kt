@@ -30,10 +30,14 @@ private val ROWS = listOf(
 )
 private val OPERATORS = setOf("÷", "×", "−", "+", "=")
 
-/** Calculator landing page (decoy). Shows [display]; a long swipe up opens the real app. */
+/**
+ * Calculator landing page. This is the app's face: launcher icon, name and first screen.
+ * [onSwipeUp] is null when swiping should do nothing (a PIN is set).
+ */
 @Composable
-fun CalculatorLanding(display: String, onKey: (String) -> Unit, onSwipeUp: () -> Unit) {
-    Surface(Modifier.fillMaxSize().onSwipeUp(onSwipeUp)) {
+fun CalculatorLanding(display: String, onKey: (String) -> Unit, onSwipeUp: (() -> Unit)?) {
+    val base = Modifier.fillMaxSize()
+    Surface(if (onSwipeUp != null) base.onSwipeUp(onSwipeUp) else base) {
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Bottom),

@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import com.clandestiny.core.Disguise
 import com.clandestiny.ui.theme.ClandestinyTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,9 +27,6 @@ class MainActivity : ComponentActivity() {
         vm.lock()
     }
 
-    private fun quickExit() {
-        vm.lock()
-        // With no decoy, leave the app entirely.
-        if (vm.disguise == Disguise.CLANDESTINY) moveTaskToBack(true)
-    }
+    /** Straight back to a cleared calculator. */
+    private fun quickExit() = vm.lock()
 }

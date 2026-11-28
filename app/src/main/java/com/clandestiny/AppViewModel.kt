@@ -5,89 +5,103 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
-import com.clandestiny.core.Disguise
+import androidx.lifecycle.viewModelScope
+import com.clandestiny.core.PIN_MAX
+import com.clandestiny.core.PIN_MIN
 import com.clandestiny.core.Settings
-import com.clandestiny.lock.PinController
-import com.clandestiny.lock.PinMode
+import com.clandestiny.decoy.CalculatorEngine
+import com.clandestiny.settings.PinFormMessage
+import com.clandestiny.settings.PinFormState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-enum class Screen { SETUP, DECOY, UNLOCK, CREATE_PIN, HOME, SETTINGS, JOURNAL, JOURNAL_NEW, EMERGENCY, CONTACT, HELP, HELP_MAP, REGISTER_INFO }
+enum class Screen {
+    FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL, JOURNAL_NEW,
+    EMERGENCY, CONTACT, HELP, HELP_MAP, REGISTER_INFO,
+}
 
-/** Navigation, lock state, disguise and PIN. Feature state lives in each feature's own ViewModel. */
+/** Navigation, the calculator disguise and the PIN. Feature state lives in each feature's own ViewModel. */
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val settings = Settings(app)
-    val pin = PinController(settings)
+    private val calculator = CalculatorEngine()
 
-    var disguise by mutableStateOf(settings.disguise)
+    var screen by mutableStateOf(if (settings.firstRunNoteSeen) Screen.CALCULATOR else Screen.FIRST_RUN)
+        private set
+    var display by mutableStateOf(calculator.display)
         private set
     var hasPin by mutableStateOf(settings.hasPin())
         private set
-    var screen by mutableStateOf(Screen.SETUP)
+    var pinForm by mutableStateOf(PinFormState())
         private set
 
-    private var afterPinCreate = Screen.HOME
-    private var pinCreateCancel = Screen.SETUP
-
-    init {
-        if (settings.setupDone) lock()
-    }
-
-    private fun lockedScreen(): Screen = when {
-        disguise != Disguise.CLANDESTINY -> Screen.DECOY
-        hasPin -> Screen.UNLOCK
-        else -> Screen.HOME
-    }
+    /** Swipe-up entry only exists while no PIN is set. */
+    val swipeEntryEnabled: Boolean get() = !hasPin
 
     fun go(to: Screen) {
-        if (to == Screen.UNLOCK) pin.start(PinMode.UNLOCK)
+        if (to == Screen.SETTINGS) pinForm = PinFormState()
         screen = to
     }
 
-    /** Hides everything sensitive. Called on quick exit and whenever the app leaves the foreground. */
+    fun firstRunDone() {
+        settings.firstRunNoteSeen = true
+        go(Screen.HOME)
+    }
+
+    /** Back to a cleared calculator. Used for quick exit, back from the landing page and backgrounding. */
     fun lock() {
-        if (settings.setupDone) go(lockedScreen())
+        if (!settings.firstRunNoteSeen) return
+        calculator.clear()
+        display = calculator.display
+        pinForm = PinFormState()
+        screen = Screen.CALCULATOR
     }
 
-    fun enterFromDecoy() = go(if (hasPin) Screen.UNLOCK else Screen.HOME)
-
-    /** Back from the PIN screen: to the decoy if there is one. */
-    fun leaveUnlock(): Boolean {
-        if (disguise == Disguise.CLANDESTINY) return false
-        go(Screen.DECOY)
-        return true
-    }
-
-    fun updateDisguise(d: Disguise) {
-        settings.disguise = d
-        disguise = d
-    }
-
-    fun startPinCreate(returnTo: Screen, cancelTo: Screen) {
-        afterPinCreate = returnTo
-        pinCreateCancel = cancelTo
-        pin.start(PinMode.CREATE)
-        screen = Screen.CREATE_PIN
-    }
-
-    fun submitPin() {
-        if (!pin.submit()) return
-        if (screen == Screen.CREATE_PIN) {
-            hasPin = true
-            settings.setupDone = true
-            go(afterPinCreate)
-        } else {
-            go(Screen.HOME)
+    /**
+     * A calculator key. With a PIN set, "=" after typing the PIN opens the app.
+     * Anything else, including a wrong PIN, is just a normal calculation.
+     */
+    fun calculatorKey(key: String) {
+        val candidate = if (key == "=" && hasPin) calculator.pinCandidate(PIN_MIN, PIN_MAX) else null
+        calculator.press(key)
+        display = calculator.display
+        if (candidate != null) {
+            viewModelScope.launch {
+                val ok = withContext(Dispatchers.Default) { settings.checkPin(candidate) }
+                if (ok && screen == Screen.CALCULATOR) enter()
+            }
         }
     }
 
-    fun cancelPinCreate() = go(pinCreateCancel)
+    fun swipeEnter() {
+        if (swipeEntryEnabled) enter()
+    }
+
+    private fun enter() {
+        calculator.clear()
+        display = calculator.display
+        go(Screen.HOME)
+    }
+
+    fun onNewPin(v: String) { pinForm = pinForm.copy(newPin = v, message = null) }
+    fun onConfirmPin(v: String) { pinForm = pinForm.copy(confirmPin = v, message = null) }
+
+    fun savePin() {
+        val f = pinForm
+        pinForm = when {
+            f.newPin.length < PIN_MIN -> f.copy(message = PinFormMessage.TOO_SHORT)
+            f.newPin != f.confirmPin -> f.copy(message = PinFormMessage.MISMATCH)
+            else -> {
+                settings.setPin(f.newPin)
+                hasPin = true
+                PinFormState(message = PinFormMessage.SAVED)
+            }
+        }
+    }
 
     fun removePin() {
         settings.clearPin()
         hasPin = false
-    }
-
-    fun finishSetupWithoutPin() {
-        settings.setupDone = true
-        go(Screen.HOME)
+        pinForm = PinFormState(message = PinFormMessage.REMOVED)
     }
 }

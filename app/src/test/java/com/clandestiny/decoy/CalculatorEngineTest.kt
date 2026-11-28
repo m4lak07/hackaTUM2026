@@ -17,3 +17,13 @@ class CalculatorEngineTest {
     @Test fun percent() = assertEquals("0.5", run("5", "0", "%"))
     @Test fun clear() = assertEquals("0", run("9", "+", "1", "C"))
 }
+
+class CalculatorPinCandidateTest {
+    private fun engine(vararg keys: String) = CalculatorEngine().apply { keys.forEach(::press) }
+
+    @Test fun typedDigitsAreACandidate() = assertEquals("2468", engine("2", "4", "6", "8").pinCandidate(4, 8))
+    @Test fun tooShortIsNot() = assertEquals(null, engine("2", "4").pinCandidate(4, 8))
+    @Test fun pendingOperationIsNot() = assertEquals(null, engine("1", "+", "2", "4", "6", "8").pinCandidate(4, 8))
+    @Test fun resultIsNot() = assertEquals(null, engine("1", "2", "3", "4", "=").pinCandidate(4, 8))
+    @Test fun decimalIsNot() = assertEquals(null, engine("2", "4", ".", "6", "8").pinCandidate(4, 8))
+}

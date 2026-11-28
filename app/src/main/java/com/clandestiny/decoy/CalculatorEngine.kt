@@ -13,6 +13,13 @@ class CalculatorEngine {
     private var fresh = false
     private var error = false
 
+    /**
+     * The number currently typed, if pressing "=" now could be a PIN entry:
+     * only digits, no pending operation, PIN length. Otherwise null.
+     */
+    fun pinCandidate(minLength: Int, maxLength: Int): String? =
+        display.takeIf { op == null && !fresh && !error && it.length in minLength..maxLength && it.all(Char::isDigit) }
+
     fun press(key: String) {
         if (error && key != "C") clear()
         when (key) {
@@ -58,7 +65,11 @@ class CalculatorEngine {
     }
 
     private fun equals() {
-        if (op == null) return
+        if (op == null) {
+            // Nothing to compute; the next digit starts a new number, as on a real calculator.
+            fresh = true
+            return
+        }
         compute() ?: return
         op = null
         stored = null
@@ -91,7 +102,7 @@ class CalculatorEngine {
 
     private fun current(): BigDecimal = display.toBigDecimalOrNull() ?: BigDecimal.ZERO
 
-    private fun clear() {
+    fun clear() {
         display = "0"
         stored = null
         op = null

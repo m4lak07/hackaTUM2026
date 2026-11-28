@@ -7,14 +7,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.clandestiny.core.Disguise
 import com.clandestiny.core.LOCATION_PERMISSIONS
 import com.clandestiny.decoy.CalculatorLanding
 import com.clandestiny.emergency.ContactChannel
 import com.clandestiny.emergency.ContactEditScreen
 import com.clandestiny.emergency.EmergencyScreen
 import com.clandestiny.emergency.EmergencyViewModel
-import com.clandestiny.decoy.CalculatorViewModel
 import com.clandestiny.help.HelpListScreen
 import com.clandestiny.help.HelpMapScreen
 import com.clandestiny.help.HelpViewModel
@@ -24,9 +22,8 @@ import com.clandestiny.home.HomeTile
 import com.clandestiny.journal.JournalScreen
 import com.clandestiny.journal.JournalViewModel
 import com.clandestiny.journal.NewEntryScreen
-import com.clandestiny.lock.PinScreen
+import com.clandestiny.onboarding.FirstRunNote
 import com.clandestiny.settings.SettingsScreen
-import com.clandestiny.setup.SetupScreen
 import com.clandestiny.ui.rememberIntentLauncher
 
 /**
@@ -37,31 +34,17 @@ import com.clandestiny.ui.rememberIntentLauncher
 fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
     val home = { vm.go(Screen.HOME) }
     when (vm.screen) {
-        Screen.SETUP -> SetupScreen(
-            disguise = vm.disguise,
-            onDisguise = vm::updateDisguise,
-            onSetPin = { vm.startPinCreate(Screen.HOME, Screen.SETUP) },
-            onSkipPin = vm::finishSetupWithoutPin,
+        Screen.FIRST_RUN -> FirstRunNote(onDone = vm::firstRunDone)
+
+        // The calculator is the app's face. Back here leaves the app (system default).
+        Screen.CALCULATOR -> CalculatorLanding(
+            display = vm.display,
+            onKey = vm::calculatorKey,
+            onSwipeUp = if (vm.swipeEntryEnabled) vm::swipeEnter else null,
         )
 
-        // Period tracker landing arrives in a later step; calculator stands in until then.
-        Screen.DECOY -> {
-            val calc: CalculatorViewModel = viewModel()
-            CalculatorLanding(display = calc.display, onKey = calc::press, onSwipeUp = vm::enterFromDecoy)
-        }
-
-        Screen.UNLOCK -> {
-            if (vm.disguise != Disguise.CLANDESTINY) BackHandler { vm.leaveUnlock() }
-            PinScreen(vm.pin.state, vm.pin::digit, vm.pin::backspace, vm::submitPin)
-        }
-
-        Screen.CREATE_PIN -> {
-            BackHandler(onBack = vm::cancelPinCreate)
-            PinScreen(vm.pin.state, vm.pin::digit, vm.pin::backspace, vm::submitPin, onCancel = vm::cancelPinCreate)
-        }
-
         Screen.HOME -> {
-            if (vm.disguise != Disguise.CLANDESTINY) BackHandler(onBack = onQuickExit)
+            BackHandler(onBack = onQuickExit)
             ClandestinyLanding(
                 tiles = listOf(
                     HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
@@ -77,9 +60,10 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             BackHandler(onBack = home)
             SettingsScreen(
                 hasPin = vm.hasPin,
-                disguise = vm.disguise,
-                onDisguise = vm::updateDisguise,
-                onSetPin = { vm.startPinCreate(Screen.SETTINGS, Screen.SETTINGS) },
+                form = vm.pinForm,
+                onNewPin = vm::onNewPin,
+                onConfirmPin = vm::onConfirmPin,
+                onSavePin = vm::savePin,
                 onRemovePin = vm::removePin,
                 onBack = home,
                 onQuickExit = onQuickExit,
