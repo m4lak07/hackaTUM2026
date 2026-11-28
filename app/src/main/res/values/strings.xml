@@ -68,7 +68,6 @@
     <string name="contact_include_location">Add my location if available</string>
 
     <string name="help">Help near me</string>
-    <string name="help_sample_banner">Sample data: these places are invented for testing and do not exist.</string>
     <string name="help_show_map">Show map</string>
     <string name="help_use_location">Sort by distance</string>
     <string name="help_locating">Finding your location…</string>
@@ -76,18 +75,19 @@
     <string name="help_sorted_name">Sorted by name. Tap a place to open it in your maps app.</string>
     <string name="help_open_24h">Open 24 hours</string>
     <string name="help_hours">Hours: %1$s</string>
-    <string name="help_verified">Verified</string>
-    <string name="help_not_verified">Not yet verified</string>
+    <string name="help_fetched">Data fetched %1$s</string>
+    <string name="help_not_verified">Not verified by Clandestiny. Check before you go.</string>
+    <string name="help_call">Call %1$s</string>
+    <string name="place_hospital">Hospital</string>
+    <string name="place_clinic">Clinic</string>
+    <string name="place_medical_centre">Medical centre</string>
     <string name="place_police">Police</string>
-    <string name="place_school">School</string>
-    <string name="place_public_office">Public office</string>
-    <string name="place_public_support">Public support service</string>
 
     <string name="register_title">Register your public organisation</string>
     <string name="register_who_title">Who can register</string>
-    <string name="register_who_body">Only public bodies, for example police stations, schools, municipal offices and publicly run support services. Private businesses are not listed.</string>
+    <string name="register_who_body">Public bodies, for example police stations, hospitals, municipal offices and publicly run support services.</string>
     <string name="register_how_title">How it works</string>
-    <string name="register_how_body">Every application is checked by hand before the place appears in the app. We confirm that the organisation is a public body and that its address and opening hours are correct. Checked places show a "Verified" label.</string>
+    <string name="register_how_body">Places in the app currently come from OpenStreetMap and are not verified by Clandestiny. In future, organisations will be able to apply. Every application will be checked by hand before it is marked as verified.</string>
     <string name="register_status_title">Current status</string>
     <string name="register_status_body">Applications can\'t be sent from the app yet. This screen explains the process so organisations know what to expect.</string>
 

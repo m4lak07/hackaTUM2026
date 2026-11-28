@@ -37,6 +37,7 @@ import org.osmdroid.views.overlay.Marker
 fun HelpMapScreen(
     places: List<PlaceWithDistance>,
     myLocation: Coordinates?,
+    fetched: String,
     selected: HelpPlace?,
     onSelect: (HelpPlace) -> Unit,
     onNavigate: (HelpPlace) -> Unit,
@@ -109,14 +110,15 @@ fun HelpMapScreen(
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (selected == null) {
                             Text(stringResource(R.string.map_hint), style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                stringResource(R.string.help_fetched, fetched) + " · " + stringResource(R.string.help_not_verified),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         } else {
                             Text(selected.name, style = MaterialTheme.typography.titleMedium)
                             Text(placeTypeLabel(selected.type), color = MaterialTheme.colorScheme.primary)
-                            Text(
-                                if (selected.open24h) stringResource(R.string.help_open_24h)
-                                else stringResource(R.string.help_hours, selected.hours),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+                            selected.address?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                            selected.openingHours?.let { Text(openingHoursText(it), style = MaterialTheme.typography.bodySmall) }
                             Button(onClick = { onNavigate(selected) }, modifier = Modifier.fillMaxWidth()) {
                                 Text(stringResource(R.string.map_navigate))
                             }

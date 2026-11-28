@@ -1,17 +1,16 @@
 package com.clandestiny.help
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
 class HelpPlaceTest {
-    private fun place(id: String, lat: Double, lon: Double) =
-        HelpPlace(id, "Place $id", PlaceType.POLICE, "addr", lat, lon)
+    private fun place(id: String, lat: Double, lon: Double) = HelpPlace(id, "Place $id", PlaceType.POLICE, lat, lon)
 
     @Test fun distanceMunichToAugsburgIsAbout57km() {
-        val d = distanceMeters(48.1374, 11.5755, 48.3705, 10.8978)
-        assertEquals(56_000.0, d, 2_000.0)
+        assertEquals(56_000.0, distanceMeters(48.1374, 11.5755, 48.3705, 10.8978), 2_000.0)
     }
 
     @Test fun sortsNearestFirst() {
@@ -25,10 +24,14 @@ class HelpPlaceTest {
         assertTrue(sorted.all { it.meters == null })
     }
 
-    @Test fun bundledDataParsesAndIsPublicBodiesOnly() {
+    @Test fun bundledDataHasSourceDateAndRealPlacesInMunich() {
         val data = HelpData.parse(File("src/main/assets/help_locations.json").readText())
-        assertTrue(data.places.isNotEmpty())
-        // Real (non-sample) data must cite a source and check date.
-        if (!data.sample) assertTrue(data.places.all { it.source != null && it.checked != null })
+        assertEquals("© OpenStreetMap contributors", data.attribution)
+        assertTrue(Regex("""\d{4}-\d{2}-\d{2}""").matches(data.fetched))
+        assertFalse(data.verified)
+        assertTrue(data.places.size > 50)
+        assertTrue(data.places.all { it.name.isNotBlank() && it.id.startsWith("osm:") })
+        assertTrue(data.places.all { it.lat in 48.0..48.3 && it.lon in 11.3..11.8 })
+        assertTrue(PlaceType.entries.all { t -> data.places.any { it.type == t } })
     }
 }

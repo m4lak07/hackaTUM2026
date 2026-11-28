@@ -15,9 +15,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-/** Help locations from bundled data. Works fully offline. */
+/** Help locations bundled from OpenStreetMap. Works fully offline. */
 class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
-    var isSample by mutableStateOf(false)
+    var attribution by mutableStateOf("")
+        private set
+    var fetched by mutableStateOf("")
         private set
     var places by mutableStateOf<List<PlaceWithDistance>>(emptyList())
         private set
@@ -37,7 +39,8 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
             val data = withContext(Dispatchers.IO) {
                 HelpData.parse(app.assets.open("help_locations.json").bufferedReader().use { it.readText() })
             }
-            isSample = data.sample
+            attribution = data.attribution
+            fetched = data.fetched
             raw = data.places
             resort()
             refreshLocation()
@@ -60,6 +63,9 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun resort() {
         places = sortPlaces(raw, myLocation?.lat, myLocation?.lon)
     }
+
+    fun dialIntent(place: HelpPlace): Intent? =
+        place.phone?.let { Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(it))) }
 
     /** Opens the phone's maps app at the place, from where the user can start navigation. */
     fun mapsIntent(place: HelpPlace): Intent {

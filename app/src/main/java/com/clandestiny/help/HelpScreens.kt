@@ -28,21 +28,23 @@ import com.clandestiny.ui.AppScaffold
 @Composable
 fun placeTypeLabel(type: PlaceType): String = stringResource(
     when (type) {
+        PlaceType.HOSPITAL -> R.string.place_hospital
+        PlaceType.CLINIC -> R.string.place_clinic
+        PlaceType.MEDICAL_CENTRE -> R.string.place_medical_centre
         PlaceType.POLICE -> R.string.place_police
-        PlaceType.SCHOOL -> R.string.place_school
-        PlaceType.PUBLIC_OFFICE -> R.string.place_public_office
-        PlaceType.PUBLIC_SUPPORT -> R.string.place_public_support
     }
 )
 
 @Composable
 fun HelpListScreen(
     places: List<PlaceWithDistance>,
-    isSample: Boolean,
+    attribution: String,
+    fetched: String,
     hasLocation: Boolean,
     locating: Boolean,
     onUseLocation: () -> Unit,
     onOpenPlace: (HelpPlace) -> Unit,
+    onCall: (HelpPlace) -> Unit,
     onShowMap: (() -> Unit)?,
     onRegisterInfo: () -> Unit,
     onBack: () -> Unit,
@@ -55,11 +57,7 @@ fun HelpListScreen(
         ) {
             item {
                 Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (isSample) {
-                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
-                            Text(stringResource(R.string.help_sample_banner), Modifier.padding(12.dp))
-                        }
-                    }
+                    DataNotice(attribution, fetched)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (onShowMap != null) OutlinedButton(onClick = onShowMap) { Text(stringResource(R.string.help_show_map)) }
                         if (!hasLocation) {
@@ -81,7 +79,7 @@ fun HelpListScreen(
                     )
                 }
             }
-            items(places, key = { it.place.id }) { PlaceCard(it, onOpenPlace) }
+            items(places, key = { it.place.id }) { PlaceCard(it, onOpenPlace, onCall) }
             item {
                 OutlinedButton(onClick = onRegisterInfo, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
                     Text(stringResource(R.string.register_title))
@@ -91,8 +89,24 @@ fun HelpListScreen(
     }
 }
 
+/** Source, date and the not-verified notice. Shown wherever the data is shown. */
 @Composable
-private fun PlaceCard(item: PlaceWithDistance, onOpen: (HelpPlace) -> Unit) {
+fun DataNotice(attribution: String, fetched: String) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.padding(12.dp)) {
+            Text(attribution, style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.help_fetched, fetched), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.help_not_verified), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+fun openingHoursText(hours: String): String =
+    if (hours.trim() == "24/7") stringResource(R.string.help_open_24h) else stringResource(R.string.help_hours, hours)
+
+@Composable
+private fun PlaceCard(item: PlaceWithDistance, onOpen: (HelpPlace) -> Unit, onCall: (HelpPlace) -> Unit) {
     val p = item.place
     Card(Modifier.fillMaxWidth().clickable { onOpen(p) }) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -101,15 +115,11 @@ private fun PlaceCard(item: PlaceWithDistance, onOpen: (HelpPlace) -> Unit) {
                 item.meters?.let { Text(formatDistance(it), style = MaterialTheme.typography.labelLarge) }
             }
             Text(placeTypeLabel(p.type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text(p.address, style = MaterialTheme.typography.bodySmall)
-            Text(
-                if (p.open24h) stringResource(R.string.help_open_24h) else stringResource(R.string.help_hours, p.hours),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            AssistChip(
-                onClick = { onOpen(p) },
-                label = { Text(stringResource(if (p.verified) R.string.help_verified else R.string.help_not_verified)) },
-            )
+            p.address?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            p.openingHours?.let { Text(openingHoursText(it), style = MaterialTheme.typography.bodySmall) }
+            p.phone?.let { phone ->
+                AssistChip(onClick = { onCall(p) }, label = { Text(stringResource(R.string.help_call, phone)) })
+            }
         }
     }
 }

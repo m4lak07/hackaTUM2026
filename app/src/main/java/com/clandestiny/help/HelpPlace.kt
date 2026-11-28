@@ -8,28 +8,30 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** Only public bodies are listed. No private businesses. */
-enum class PlaceType { POLICE, SCHOOL, PUBLIC_OFFICE, PUBLIC_SUPPORT }
+enum class PlaceType { HOSPITAL, CLINIC, MEDICAL_CENTRE, POLICE }
 
+/** One place from OpenStreetMap. Null means OpenStreetMap has no value; nothing is filled in. */
 @Serializable
 data class HelpPlace(
     val id: String,
     val name: String,
     val type: PlaceType,
-    val address: String,
     val lat: Double,
     val lon: Double,
-    val open24h: Boolean = false,
-    /** Opening hours in OpenStreetMap style, e.g. "Mo-Fr 08:00-16:00". */
-    val hours: String = "",
-    val verified: Boolean = false,
-    /** Where the data came from, and when it was last checked (ISO date). Required for real entries. */
-    val source: String? = null,
-    val checked: String? = null,
+    val address: String? = null,
+    val phone: String? = null,
+    /** Raw OpenStreetMap opening_hours value, e.g. "Mo-Fr 08:00-16:00" or "24/7". */
+    val openingHours: String? = null,
 )
 
 @Serializable
-data class HelpDataset(val sample: Boolean = false, val note: String = "", val places: List<HelpPlace>)
+data class HelpDataset(
+    val source: String,
+    val attribution: String,
+    val fetched: String,
+    val verified: Boolean = false,
+    val places: List<HelpPlace>,
+)
 
 object HelpData {
     private val json = Json { ignoreUnknownKeys = true }

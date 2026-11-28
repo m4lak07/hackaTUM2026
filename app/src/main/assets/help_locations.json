@@ -1,14 +1,1750 @@
 {
-  "sample": true,
-  "note": "FICTIONAL SAMPLE DATA for development. Names, addresses and hours are invented. Real entries must be public bodies and carry a source URL and the date they were checked.",
-  "places": [
-    { "id": "s1", "name": "Sample Police Station Centre", "type": "POLICE", "address": "Example Street 1, Munich", "lat": 48.1391, "lon": 11.5802, "open24h": true, "hours": "", "verified": true, "source": null, "checked": null },
-    { "id": "s2", "name": "Sample Police Station North", "type": "POLICE", "address": "Example Avenue 12, Munich", "lat": 48.1612, "lon": 11.5860, "open24h": true, "hours": "", "verified": true, "source": null, "checked": null },
-    { "id": "s3", "name": "Sample Primary School West", "type": "SCHOOL", "address": "Sample Road 5, Munich", "lat": 48.1350, "lon": 11.5480, "open24h": false, "hours": "Mo-Fr 07:30-16:00", "verified": true, "source": null, "checked": null },
-    { "id": "s4", "name": "Sample Secondary School East", "type": "SCHOOL", "address": "Demo Lane 8, Munich", "lat": 48.1310, "lon": 11.6020, "open24h": false, "hours": "Mo-Fr 07:45-15:30", "verified": false, "source": null, "checked": null },
-    { "id": "s5", "name": "Sample Town Hall Citizens' Office", "type": "PUBLIC_OFFICE", "address": "Placeholder Square 2, Munich", "lat": 48.1374, "lon": 11.5755, "open24h": false, "hours": "Mo-Fr 08:00-12:00, Th 14:00-18:00", "verified": true, "source": null, "checked": null },
-    { "id": "s6", "name": "Sample Municipal Family Counselling", "type": "PUBLIC_SUPPORT", "address": "Test Street 21, Munich", "lat": 48.1450, "lon": 11.5600, "open24h": false, "hours": "Mo-Fr 09:00-17:00", "verified": true, "source": null, "checked": null },
-    { "id": "s7", "name": "Sample District Youth Office", "type": "PUBLIC_OFFICE", "address": "Example Way 4, Munich", "lat": 48.1205, "lon": 11.5650, "open24h": false, "hours": "Mo-Fr 08:30-15:00", "verified": false, "source": null, "checked": null },
-    { "id": "s8", "name": "Sample Public Library South", "type": "PUBLIC_SUPPORT", "address": "Sample Park 9, Munich", "lat": 48.1100, "lon": 11.5800, "open24h": false, "hours": "Tu-Sa 10:00-19:00", "verified": false, "source": null, "checked": null }
-  ]
+ "source": "OpenStreetMap via Overpass API",
+ "attribution": "© OpenStreetMap contributors",
+ "licence": "ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+ "fetched": "2026-11-28",
+ "area": "München (city)",
+ "verified": false,
+ "places": [
+  {
+   "id": "osm:way/30474124",
+   "name": "ATOS Klinik München",
+   "type": "CLINIC",
+   "lat": 48.154253,
+   "lon": 11.616762,
+   "address": "Effnerstraße 38, 81925 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8500693269",
+   "name": "ATOS Starmed Klinik München",
+   "type": "CLINIC",
+   "lat": 48.09978,
+   "lon": 11.633146,
+   "address": "Putzbrunner Straße 9, 81737 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9427763239",
+   "name": "Algesiologikum MVZ",
+   "type": "CLINIC",
+   "lat": 48.151024,
+   "lon": 11.569699,
+   "address": "Heßstraße 22, 80799 München",
+   "phone": "+49 89 45244510",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13128246558",
+   "name": "Allergie-Ambulanz",
+   "type": "CLINIC",
+   "lat": 48.163309,
+   "lon": 11.592863,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9300737300",
+   "name": "Atos Neurologie Dr. Stichtmann",
+   "type": "CLINIC",
+   "lat": 48.099775,
+   "lon": 11.632471,
+   "address": "Putzbrunner Straße 7, 81737 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8500693277",
+   "name": "Atos Orthopädie Dr. Schettle",
+   "type": "CLINIC",
+   "lat": 48.099807,
+   "lon": 11.63226,
+   "address": "Putzbrunner Straße 7, 81737 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/241324011",
+   "name": "Augenklinik der Universität München",
+   "type": "CLINIC",
+   "lat": 48.135289,
+   "lon": 11.562586,
+   "address": "Mathildenstraße 8, 80336 München",
+   "phone": "+49 89 5160-3811",
+   "openingHours": "Mo-Th 07:00-17:00; Fr 07:00-15:00; Sa,Su 09:00-21:00"
+  },
+  {
+   "id": "osm:node/13272390529",
+   "name": "Augenzentrum Dr. Dashevsky",
+   "type": "CLINIC",
+   "lat": 48.148571,
+   "lon": 11.550114,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo-Th 09:00-12:00,14:00-17:00; Fr 09:00-13:00; PH off"
+  },
+  {
+   "id": "osm:node/403757273",
+   "name": "Clinic Dr. Decker",
+   "type": "CLINIC",
+   "lat": 48.158648,
+   "lon": 11.589708,
+   "address": "Seestraße 12, 80802 München",
+   "phone": "+49 89 38 17 04-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8500693276",
+   "name": "Conradia",
+   "type": "CLINIC",
+   "lat": 48.099799,
+   "lon": 11.632313,
+   "address": "Putzbrunner Straße 7, 81737 München",
+   "phone": null,
+   "openingHours": "Mo-Fr 07:00-17:00"
+  },
+  {
+   "id": "osm:node/3733614291",
+   "name": "Deutsches Hyperhidrosezentrum DHHZ",
+   "type": "CLINIC",
+   "lat": 48.119422,
+   "lon": 11.58337,
+   "address": "Sankt-Bonifatius-Straße 5, 81541 München",
+   "phone": "+49 89 27272012",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9425911138",
+   "name": "Dr. Frühwein + Partner",
+   "type": "CLINIC",
+   "lat": 48.142875,
+   "lon": 11.574758,
+   "address": "Brienner Straße 11, 80333 München",
+   "phone": "+49 89 223 523",
+   "openingHours": "Mo,Tu,Th 10:00-13:00,17:00-19:00 open \"Freie Sprechstunde\"; We,Fr 10:00-13:00 open \"Freie Sprechstunde\"; Mo,Tu,Th 08:00-10:00,13:00-17:00 open \"Terminsprechstunde\"; We,Fr 08:00-10:00,13:00-15:00 open \"Terminsprechstunde\"; Sa,Su,PH off"
+  },
+  {
+   "id": "osm:node/60235905",
+   "name": "Dr. von Haunersches Kinderspital",
+   "type": "CLINIC",
+   "lat": 48.130282,
+   "lon": 11.559205,
+   "address": "Lindwurmstraße 4, 80337 München",
+   "phone": "+49 89 4400-52811",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13184713035",
+   "name": "Erwachsenenklinik",
+   "type": "CLINIC",
+   "lat": 48.165594,
+   "lon": 11.505579,
+   "address": "Menzinger Straße 44, 80638 München",
+   "phone": "+49 89 17950",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/31053192",
+   "name": "Gesundheitszentrum Giesing",
+   "type": "CLINIC",
+   "lat": 48.110947,
+   "lon": 11.595455,
+   "address": null,
+   "phone": null,
+   "openingHours": "\"unterschiedliche Öffnungszeiten der Ärzte, siehe Website des Gesundheitszentrums Giesing\""
+  },
+  {
+   "id": "osm:way/283483036",
+   "name": "Gesundheitszentrum Giesing Süd",
+   "type": "CLINIC",
+   "lat": 48.110166,
+   "lon": 11.595294,
+   "address": "Giesinger Bahnhofplatz 2, 81539 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11020553590",
+   "name": "HNO-Gemeinschaftspraxis",
+   "type": "CLINIC",
+   "lat": 48.156393,
+   "lon": 11.526247,
+   "address": "Renatastraße 71, 80639 München",
+   "phone": "+49 89 1665 055",
+   "openingHours": "Mo-Th,Tu 08:30-13:00,15:00-18:00; We,Fr 08:30-13:00; \"Nach Vereinbarung\"; Sa-Su,PH off"
+  },
+  {
+   "id": "osm:node/12731795548",
+   "name": "Hals-/Nasen-/Ohrenklinik",
+   "type": "CLINIC",
+   "lat": 48.134349,
+   "lon": 11.564428,
+   "address": "Pettenkoferstraße 4a, 80336 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12406786830",
+   "name": "Herzogpark Klinik",
+   "type": "CLINIC",
+   "lat": 48.1504,
+   "lon": 11.618683,
+   "address": "Arabellastraße 9-11, 81925 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1405526488",
+   "name": "Hochschulambulanz für Tropenmedizin, Infektiologie und Reisemedizin",
+   "type": "CLINIC",
+   "lat": 48.154053,
+   "lon": 11.582353,
+   "address": "Leopoldstraße 5, 80802 München",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-13:00; Mo-Th 14:00-16:00; PH off"
+  },
+  {
+   "id": "osm:node/14318107420",
+   "name": "IOZ München · Interdisziplinäres Onkologisches Zentrum München – Praxis und Tagesklinik",
+   "type": "CLINIC",
+   "lat": 48.133548,
+   "lon": 11.563503,
+   "address": "Nußbaumstraße 12, 80336 München",
+   "phone": null,
+   "openingHours": "Mo-Th 08:00-16:00; Fr 08:00-15:00"
+  },
+  {
+   "id": "osm:node/14017433771",
+   "name": "Institut für Therapie und Forschung",
+   "type": "CLINIC",
+   "lat": 48.143182,
+   "lon": 11.601152,
+   "address": "Ismaninger Straße 65",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:relation/1344491",
+   "name": "Institut und Poliklinik für Arbeits-, Sozial- und Umweltmedizin",
+   "type": "CLINIC",
+   "lat": 48.13461,
+   "lon": 11.56256,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1813634341",
+   "name": "Isar-Amper-Klinikum",
+   "type": "CLINIC",
+   "lat": 48.131085,
+   "lon": 11.622779,
+   "address": "Streitfeldstraße 37, 81673 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13051994132",
+   "name": "Johannes-Hospiz München",
+   "type": "CLINIC",
+   "lat": 48.157309,
+   "lon": 11.510315,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/13791784",
+   "name": "KfH-Nierenzentrum",
+   "type": "CLINIC",
+   "lat": 48.086949,
+   "lon": 11.55659,
+   "address": "Seybothstraße 75, 81545 München",
+   "phone": "+49 89 64246 0",
+   "openingHours": "Mo-Th 09:00-11:00,13:30-14:30; Fr 09:00-11:00"
+  },
+  {
+   "id": "osm:node/60126376",
+   "name": "Kinder- und Jugendmedizin (Pädiatrie)",
+   "type": "CLINIC",
+   "lat": 48.171038,
+   "lon": 11.580158,
+   "address": "Parzivalstraße 16, 80804 München",
+   "phone": "+49 89 3068 0",
+   "openingHours": "Mo-Th 08:30-16:30; Fr 08:30-15:30"
+  },
+  {
+   "id": "osm:way/126973111",
+   "name": "Kinder- und Jugendpsychiatrie",
+   "type": "CLINIC",
+   "lat": 48.132459,
+   "lon": 11.56018,
+   "address": "Nußbaumstraße 5a, 80336 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13184713036",
+   "name": "Kinderklinik",
+   "type": "CLINIC",
+   "lat": 48.166315,
+   "lon": 11.503611,
+   "address": "Franz-Schrank-Straße 8, 80638 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4946765421",
+   "name": "Kinderwunsch Centrum München (MVZ)",
+   "type": "CLINIC",
+   "lat": 48.149645,
+   "lon": 11.455612,
+   "address": "Lortzingstraße 26, 81241 München",
+   "phone": "+49 89 24 41 44 0",
+   "openingHours": "Mo-Th 07:00-16:00; Fr 07:00-14:00; PH off"
+  },
+  {
+   "id": "osm:way/75376221",
+   "name": "Klinik für Strahlentherapie",
+   "type": "CLINIC",
+   "lat": 48.137858,
+   "lon": 11.598379,
+   "address": "Ismaninger Straße 15",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13052420698",
+   "name": "Klinik für Suchtmedizin und Psychotherapie",
+   "type": "CLINIC",
+   "lat": 48.170572,
+   "lon": 11.575508,
+   "address": "James-Loeb-Straße 2, 80804 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13128246559",
+   "name": "Lichtabteilung",
+   "type": "CLINIC",
+   "lat": 48.163113,
+   "lon": 11.592562,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13299757742",
+   "name": "MVZ Dr. Lubos Medizin Bogenhausen",
+   "type": "CLINIC",
+   "lat": 48.149557,
+   "lon": 11.616028,
+   "address": "Richard-Strauss-Straße 101, 81679 München",
+   "phone": "+49 89 92794 2000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13299761366",
+   "name": "MVZ Dr. Lubos Medizin Pasing",
+   "type": "CLINIC",
+   "lat": 48.146836,
+   "lon": 11.457788,
+   "address": "Bodenseestraße 7, 81241 München",
+   "phone": "+49 89 92794 2800",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13272390530",
+   "name": "MVZ Herzog Carl Theodor",
+   "type": "CLINIC",
+   "lat": 48.148593,
+   "lon": 11.550292,
+   "address": "Nymphenburger Straße 43, 80335 München",
+   "phone": "+498989674017",
+   "openingHours": "Mo-Tu 08:30-13:00,14:00-16:00; We 08:30-13:00,14:00-17:00; Th 08:30-13:00,14:30-19:00; PH off"
+  },
+  {
+   "id": "osm:node/13286268735",
+   "name": "MVZ KfH-Gesundheitszentrum München-Schwabing",
+   "type": "CLINIC",
+   "lat": 48.172381,
+   "lon": 11.581935,
+   "address": "Isoldenstraße 15, 80804 München",
+   "phone": null,
+   "openingHours": "Mo-Th 08:30-17:00, We 08:30-16:00; We 08:30-16:00; Fr 08:30-14:00; PH off"
+  },
+  {
+   "id": "osm:node/4689458666",
+   "name": "MVZ Neuhausen",
+   "type": "CLINIC",
+   "lat": 48.152517,
+   "lon": 11.533794,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2656559634",
+   "name": "MVZ Prof. Neuhann",
+   "type": "CLINIC",
+   "lat": 48.162919,
+   "lon": 11.543162,
+   "address": "Helene-Weber-Allee 19, 80637 München",
+   "phone": "+49 89 1594040",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10004260084",
+   "name": "MVZ im Helios",
+   "type": "CLINIC",
+   "lat": 48.162864,
+   "lon": 11.543165,
+   "address": "Helene-Weber-Allee 19, 80637 München",
+   "phone": "+49 89 159277-0",
+   "openingHours": "Mo-Th 08:00-12:30,14:00-18:00; Fr 08:00-12:30"
+  },
+  {
+   "id": "osm:node/10678867027",
+   "name": "MediCenter Obersendling",
+   "type": "CLINIC",
+   "lat": 48.094209,
+   "lon": 11.523738,
+   "address": "Seumestraße 3, 81379 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9211878342",
+   "name": "Medicover München MVZ",
+   "type": "CLINIC",
+   "lat": 48.135704,
+   "lon": 11.575469,
+   "address": "Viktualienmarkt 8, 80331 München",
+   "phone": "+49 89 2429120",
+   "openingHours": "Mo-Th 08:00-18:00; Fr 08:00-13:00; Sa,Su,PH off"
+  },
+  {
+   "id": "osm:node/2877866788",
+   "name": "Medizinisches Versorgungszentrum im Kloster",
+   "type": "CLINIC",
+   "lat": 48.145197,
+   "lon": 11.458595,
+   "address": "Planegger Straße 6, 81241 München",
+   "phone": "+49 89 832008",
+   "openingHours": "Mo,Tu,Th 08:00-12:00,15:00-17:00; We,Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/60235532",
+   "name": "Mund-, Kiefer-, Gesichtschirurgie",
+   "type": "CLINIC",
+   "lat": 48.131001,
+   "lon": 11.560525,
+   "address": "Lindwurmstraße 2a, 80337 München",
+   "phone": "+49 89 5160-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/771759555",
+   "name": "Mutabor",
+   "type": "CLINIC",
+   "lat": 48.12185,
+   "lon": 11.539781,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2177021580",
+   "name": "Nierenzentrum München-Bogenhausen Arabellapark",
+   "type": "CLINIC",
+   "lat": 48.152653,
+   "lon": 11.619867,
+   "address": "Rosenkavalierplatz 5, 81925 München",
+   "phone": "+49 89 4522380",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6282993708",
+   "name": "OCM Orthopädische Chirurgie München",
+   "type": "CLINIC",
+   "lat": 48.104011,
+   "lon": 11.539243,
+   "address": "Steinerstraße 6, 81369 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/11403945652",
+   "name": "Oberberg Tagesklinik München Bogenhausen",
+   "type": "CLINIC",
+   "lat": 48.144807,
+   "lon": 11.601043,
+   "address": "Möhlstraße 28, 81675 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13184713014",
+   "name": "Onkologische Tagesklinik",
+   "type": "CLINIC",
+   "lat": 48.166579,
+   "lon": 11.50416,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/103541615",
+   "name": "Palliativstation St. Johannes von Gott",
+   "type": "CLINIC",
+   "lat": 48.156734,
+   "lon": 11.508597,
+   "address": "Romanstraße 93, 80639 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/14332917236",
+   "name": "Pathologie München-Nord",
+   "type": "CLINIC",
+   "lat": 48.170733,
+   "lon": 11.510042,
+   "address": "Ernst-Platz-Straße 2, 80992 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/60237323",
+   "name": "Poliklinik Kieferorthopädie",
+   "type": "CLINIC",
+   "lat": 48.130982,
+   "lon": 11.558178,
+   "address": "Goethestraße 70, 80336 München",
+   "phone": "+49 89 5160-3233",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/60237068",
+   "name": "Poliklinik Zahnerhaltung und Parodontologie",
+   "type": "CLINIC",
+   "lat": 48.131329,
+   "lon": 11.558192,
+   "address": "Goethestraße 70, 80336 München",
+   "phone": "+49 89 5160-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/60237053",
+   "name": "Poliklinik Zahnärztliche Prothetik",
+   "type": "CLINIC",
+   "lat": 48.131676,
+   "lon": 11.558196,
+   "address": "Goethestraße 70, 80336 München",
+   "phone": "+49 89 5160-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/120279487",
+   "name": "Poliklinik für Dermatologie und Allergologie",
+   "type": "CLINIC",
+   "lat": 48.128942,
+   "lon": 11.563773,
+   "address": "Frauenlobstraße 9, 80337 München",
+   "phone": "+49 89 5160-6141",
+   "openingHours": "Mo-Fr 08:00-10:30"
+  },
+  {
+   "id": "osm:node/14017433773",
+   "name": "Praxis für Immunologie",
+   "type": "CLINIC",
+   "lat": 48.143189,
+   "lon": 11.6011,
+   "address": "Ismaninger Straße 65",
+   "phone": "+49 89 4194530",
+   "openingHours": "Mo-Th 08:00-14:00; Fr,Sa,Su off"
+  },
+  {
+   "id": "osm:node/4217582889",
+   "name": "Praxisgemeinschaft Theatiner46",
+   "type": "CLINIC",
+   "lat": 48.139511,
+   "lon": 11.576176,
+   "address": "Theatinerstraße 46, 80333 München",
+   "phone": "+49 89 24 21 47 50",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/10137516379",
+   "name": "Praxisklinik München-Pasing",
+   "type": "CLINIC",
+   "lat": 48.15065,
+   "lon": 11.462609,
+   "address": "Gottfried-Keller-Straße 20, 81245 München",
+   "phone": "+49 89 8208140",
+   "openingHours": "\"Termine nur nach Vereinbarung.\""
+  },
+  {
+   "id": "osm:way/48410941",
+   "name": "Psychiatrische Klinik",
+   "type": "CLINIC",
+   "lat": 48.132446,
+   "lon": 11.559443,
+   "address": "Nußbaumstraße 7, 80336 München",
+   "phone": "+49 89 440 055 511",
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/13723012401",
+   "name": "Psychosomatische Tagesklinik Westend",
+   "type": "CLINIC",
+   "lat": 48.134071,
+   "lon": 11.523561,
+   "address": "Westendstraße 185, 80686 München",
+   "phone": "+49 89 202 444 80",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12709815536",
+   "name": "Psychotherapeutisches Gesundheitszentrum",
+   "type": "CLINIC",
+   "lat": 48.129136,
+   "lon": 11.557992,
+   "address": "Lindwurmstraße 83, 80337 München",
+   "phone": "+49 89 9542883 0",
+   "openingHours": "Mo-Th 09:00-13:00, 14:00-17:00; Fr 09:00-13:00, 14:00-16:00"
+  },
+  {
+   "id": "osm:node/11403965199",
+   "name": "Schön Klinik Tagesklinik",
+   "type": "CLINIC",
+   "lat": 48.136036,
+   "lon": 11.613459,
+   "address": "Einsteinstraße 130, 81675 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12628157986",
+   "name": "SenoONE München",
+   "type": "CLINIC",
+   "lat": 48.13979,
+   "lon": 11.606265,
+   "address": "Prinzregentenplatz 13, 81675 München",
+   "phone": "+49 89 231661110",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13184713017",
+   "name": "Sozialpädiatrisches Zentrum (SPZ)",
+   "type": "CLINIC",
+   "lat": 48.16694,
+   "lon": 11.503318,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13052179825",
+   "name": "Strahlentherapie Pasing - Praxis für Strahlentherapie",
+   "type": "CLINIC",
+   "lat": 48.14476,
+   "lon": 11.45413,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13052153195",
+   "name": "Tagesklinik Dr. med. Ute Sendler - Onkologie, Hämatologie, Kardiologie",
+   "type": "CLINIC",
+   "lat": 48.134256,
+   "lon": 11.564622,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo,Tu,Th 08:00-17:00; We,Fr 08:00-13:00"
+  },
+  {
+   "id": "osm:node/1598964032",
+   "name": "Tagesklinik München-Nord",
+   "type": "CLINIC",
+   "lat": 48.202459,
+   "lon": 11.586474,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5005963835",
+   "name": "Tagesklinik Süd für Psychiatrie und Psychotherapie",
+   "type": "CLINIC",
+   "lat": 48.095818,
+   "lon": 11.511722,
+   "address": "Perchtinger Straße 5, 81379 München",
+   "phone": "+49 89 2373-580",
+   "openingHours": "Mo-Th 08:00-16:30; Fr 08:00-15:30; Sa 09:00-13:00"
+  },
+  {
+   "id": "osm:node/13204321501",
+   "name": "Transgender-Schönheitsklinik Dr. Funk",
+   "type": "CLINIC",
+   "lat": 48.07916,
+   "lon": 11.670354,
+   "address": "Frau-Holle-Straße 32, 81739",
+   "phone": "+49 89 6060900",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/9605882128",
+   "name": "VivaQ MVZ Sonnenstraße",
+   "type": "CLINIC",
+   "lat": 48.13487,
+   "lon": 11.566262,
+   "address": "Sonnenstraße 29, 80331 München",
+   "phone": "+49 89 309 070 50",
+   "openingHours": "Mo-Th 08:00-16:00, Fr 08:00-12:00"
+  },
+  {
+   "id": "osm:node/9959285988",
+   "name": "ZEP – Zentrum für Ernährungsmedizin und Prävention",
+   "type": "CLINIC",
+   "lat": 48.156659,
+   "lon": 11.511297,
+   "address": "Notburgastraße 10, 80639 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/8056849",
+   "name": "Zahnmedizin",
+   "type": "CLINIC",
+   "lat": 48.131478,
+   "lon": 11.557676,
+   "address": "Goethestraße 70, 80336 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/126823309",
+   "name": "Zentrum für kognitive Störungen",
+   "type": "CLINIC",
+   "lat": 48.144507,
+   "lon": 11.600939,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12840306426",
+   "name": "isarAOP",
+   "type": "CLINIC",
+   "lat": 48.13495,
+   "lon": 11.566215,
+   "address": "Sonnenstraße 29, 80331 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12849497197",
+   "name": "ispz Hauner (integriertes sozialpädiatrisches Zentrum)",
+   "type": "CLINIC",
+   "lat": 48.129158,
+   "lon": 11.558036,
+   "address": "Lindwurmstraße 83, 80337 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/2821761159",
+   "name": "kbo-Institutsambulanz für Psychiatrie und Psychotherapie am kbo-Kinderzentrum München",
+   "type": "CLINIC",
+   "lat": 48.110643,
+   "lon": 11.502673,
+   "address": "Fürstenrieder Straße 267, 81377 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/316165112",
+   "name": "kbo-Klinik für Psychiatrie und Psychotherapie Haar | Atriumhaus",
+   "type": "CLINIC",
+   "lat": 48.123682,
+   "lon": 11.54516,
+   "address": "Bavariastraße 11, 80336 München",
+   "phone": "+49 89 76 78-0",
+   "openingHours": "Mo-Su,PH 00:00-24:00"
+  },
+  {
+   "id": "osm:node/13052420699",
+   "name": "kbo-Klinik für Psychiatrie und Psychotherapie Nord",
+   "type": "CLINIC",
+   "lat": 48.172397,
+   "lon": 11.580052,
+   "address": "Kölner Platz 1, 80804 München",
+   "phone": "+49 89 412 006-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/13052460527",
+   "name": "kbo-Tagesklinik und Institutsambulanz Nord",
+   "type": "CLINIC",
+   "lat": 48.175311,
+   "lon": 11.585103,
+   "address": "Leopoldstraße 175, 80804 München",
+   "phone": null,
+   "openingHours": "Mo-Fr 08:00-16:30"
+  },
+  {
+   "id": "osm:node/9071426218",
+   "name": "kpb Fachambulanz für Suchterkrankungen",
+   "type": "CLINIC",
+   "lat": 48.096285,
+   "lon": 11.514261,
+   "address": "Machtlfinger Straße 11, 81379 München",
+   "phone": "+49 89 724494-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12085302383",
+   "name": "Ärztehaus Nymphenburg Ambigon",
+   "type": "CLINIC",
+   "lat": 48.146936,
+   "lon": 11.502782,
+   "address": "Rosa-Bavarese-Straße 1, 80639 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/547496951",
+   "name": "Ärztehaus Pasing",
+   "type": "CLINIC",
+   "lat": 48.148406,
+   "lon": 11.461243,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4217489891",
+   "name": "Ärztehaus Theatinerstr. 36",
+   "type": "CLINIC",
+   "lat": 48.140151,
+   "lon": 11.576384,
+   "address": "80333",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5048320486",
+   "name": "Ärztezentrum Südseite",
+   "type": "CLINIC",
+   "lat": 48.092404,
+   "lon": 11.530378,
+   "address": "Baierbrunner Straße 85,87, 81379 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6761437975",
+   "name": "Ärztlicher Bereitschaftsdienst - KVB-Bereitschaftspraxis Helios-Klinikum München West",
+   "type": "CLINIC",
+   "lat": 48.14421,
+   "lon": 11.453635,
+   "address": null,
+   "phone": null,
+   "openingHours": "Mo,Tu,Th 18:00-21:00; We,Fr 16:00-21:00; Sa,Su,PH 09:00-21:00"
+  },
+  {
+   "id": "osm:node/1285286391",
+   "name": "Arabella-Klinik",
+   "type": "HOSPITAL",
+   "lat": 48.150596,
+   "lon": 11.618485,
+   "address": "Arabellastraße 5, 81925 München",
+   "phone": "+49 89 92 20 92 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1201919908",
+   "name": "Artemed Fachklinik München",
+   "type": "HOSPITAL",
+   "lat": 48.130317,
+   "lon": 11.554827,
+   "address": "Mozartstraße 14a-16, 80336 München",
+   "phone": "+49 89 514090",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/946815006",
+   "name": "Artemed Klinikum München Süd",
+   "type": "HOSPITAL",
+   "lat": 48.102918,
+   "lon": 11.548421,
+   "address": null,
+   "phone": "+49 89 724400",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1446522229",
+   "name": "Augenklinik Herzog Carl Theodor",
+   "type": "HOSPITAL",
+   "lat": 48.148569,
+   "lon": 11.550349,
+   "address": "Nymphenburger Straße 43",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1598964034",
+   "name": "Belegklinikfür Neurochirurgie, plastisch-ästhetische Chirurgie,Chirurgie und Orthopädie",
+   "type": "HOSPITAL",
+   "lat": 48.201844,
+   "lon": 11.587252,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1423551898",
+   "name": "Dr. Lubos Kliniken Bogenhausen",
+   "type": "HOSPITAL",
+   "lat": 48.148554,
+   "lon": 11.614587,
+   "address": "Denninger Straße 44, 81679 München",
+   "phone": "+49 89 92794 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/129210094",
+   "name": "Dr. Lubos Kliniken Pasing",
+   "type": "HOSPITAL",
+   "lat": 48.14649,
+   "lon": 11.457654,
+   "address": "Schmiedwegerl 2-6, 81241 München",
+   "phone": "+49 89 92794 2100",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/291898706",
+   "name": "Frauenklinik Dr. Geisenhofer",
+   "type": "HOSPITAL",
+   "lat": 48.151515,
+   "lon": 11.596049,
+   "address": "Hirschauer Straße 6, 80538 München",
+   "phone": "+49 89 38310",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/8116617",
+   "name": "HELIOS Klinikum München West",
+   "type": "HOSPITAL",
+   "lat": 48.144399,
+   "lon": 11.454166,
+   "address": null,
+   "phone": "+49 89 8892 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/127460320",
+   "name": "HNO-Klinik Bogenhausen Dr. Gaertner",
+   "type": "HOSPITAL",
+   "lat": 48.143832,
+   "lon": 11.606259,
+   "address": null,
+   "phone": "+49 89 998902-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/69564042",
+   "name": "Helios Klinik München Perlach",
+   "type": "HOSPITAL",
+   "lat": 48.102096,
+   "lon": 11.62931,
+   "address": "Schmidbauerstraße 44, 81737 München",
+   "phone": "+49 89 67802-1",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/332617267",
+   "name": "ISAR Klinikum",
+   "type": "HOSPITAL",
+   "lat": 48.1347,
+   "lon": 11.565024,
+   "address": "Sonnenstraße 24, 80331 München",
+   "phone": "+49 89 149903-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/946810886",
+   "name": "Internistisches Klinikum München Süd",
+   "type": "HOSPITAL",
+   "lat": 48.102393,
+   "lon": 11.547794,
+   "address": "Am Isarkanal 36, 81379 München",
+   "phone": "+49 89 724000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1423630775",
+   "name": "Josephinum",
+   "type": "HOSPITAL",
+   "lat": 48.145523,
+   "lon": 11.581378,
+   "address": null,
+   "phone": "+49 89 23688-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/448145655",
+   "name": "Klinik Augustinum",
+   "type": "HOSPITAL",
+   "lat": 48.122814,
+   "lon": 11.489265,
+   "address": null,
+   "phone": "+49 89 70970",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1134658711",
+   "name": "Klinik Menterschwaige",
+   "type": "HOSPITAL",
+   "lat": 48.079862,
+   "lon": 11.556775,
+   "address": "Geiselgasteigstraße 203, 81545 München",
+   "phone": "+49 89 642723 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1598962239",
+   "name": "Klinik mednord",
+   "type": "HOSPITAL",
+   "lat": 48.201897,
+   "lon": 11.58726,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1428000359",
+   "name": "Klinik und Poliklinik für Dermatologie und Allergologie am Biederstein, Technische Universität München",
+   "type": "HOSPITAL",
+   "lat": 48.164227,
+   "lon": 11.592825,
+   "address": "Biedersteiner Straße 29, 80802 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/8887372",
+   "name": "Klinikum Dritter Orden",
+   "type": "HOSPITAL",
+   "lat": 48.165741,
+   "lon": 11.5051,
+   "address": "Menzinger Straße 44, 80638 München",
+   "phone": "+49 89 1795-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/17012780",
+   "name": "Klinikum Großhadern",
+   "type": "HOSPITAL",
+   "lat": 48.110503,
+   "lon": 11.469457,
+   "address": "Marchioninistraße 15, 81377 München",
+   "phone": "+49 89 4400-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:relation/6172896",
+   "name": "Klinikum der Universität München",
+   "type": "HOSPITAL",
+   "lat": 48.110503,
+   "lon": 11.469457,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/23684048",
+   "name": "Klinikum rechts der Isar",
+   "type": "HOSPITAL",
+   "lat": 48.137864,
+   "lon": 11.601543,
+   "address": "Ismaninger Straße 22, München",
+   "phone": "+49 89 4140-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/162999335",
+   "name": "Krankenhaus Martha-Maria",
+   "type": "HOSPITAL",
+   "lat": 48.085431,
+   "lon": 11.534806,
+   "address": "Wolfratshauser Straße 109, 81479 München",
+   "phone": "+498972760",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1375946558",
+   "name": "Krankenhaus Neuwittelsbach",
+   "type": "HOSPITAL",
+   "lat": 48.156967,
+   "lon": 11.525449,
+   "address": null,
+   "phone": "+49 89 1304 0",
+   "openingHours": "Mo-Fr 07:30-16:00"
+  },
+  {
+   "id": "osm:way/198989981",
+   "name": "Krankenhaus der Barmherzigen Brüder",
+   "type": "HOSPITAL",
+   "lat": 48.156543,
+   "lon": 11.509494,
+   "address": "Romanstraße 93, 80639 München",
+   "phone": "+49 89 1797-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1205813455",
+   "name": "Krankenhaus für Naturheilweisen",
+   "type": "HOSPITAL",
+   "lat": 48.085,
+   "lon": 11.556481,
+   "address": "Seybothstraße 65, München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/8056138",
+   "name": "LMU Klinikum Campus Innenstadt",
+   "type": "HOSPITAL",
+   "lat": 48.131535,
+   "lon": 11.560729,
+   "address": "Ziemssenstraße 1, 80336 München",
+   "phone": "+49 89 44000",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5110996243",
+   "name": "Maria-Theresia-Klinik",
+   "type": "HOSPITAL",
+   "lat": 48.126672,
+   "lon": 11.549344,
+   "address": "Bavariaring 46, 80336 München",
+   "phone": "+49 89 7207-1",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/122727555",
+   "name": "Max-Planck-Institut für Psychiatrie",
+   "type": "HOSPITAL",
+   "lat": 48.173877,
+   "lon": 11.576444,
+   "address": "Kraepelinstraße 10, 80804 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1026169510",
+   "name": "München Klinik Bogenhausen",
+   "type": "HOSPITAL",
+   "lat": 48.155146,
+   "lon": 11.624772,
+   "address": "Englschalkinger Straße 77, 81925 München",
+   "phone": "+49 89 9270-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/13792215",
+   "name": "München Klinik Harlaching",
+   "type": "HOSPITAL",
+   "lat": 48.085652,
+   "lon": 11.557467,
+   "address": "Sanatoriumsplatz 2, 81545 München",
+   "phone": "+49 89 6210 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/9058187",
+   "name": "München Klinik Neuperlach",
+   "type": "HOSPITAL",
+   "lat": 48.094445,
+   "lon": 11.656037,
+   "address": "Oskar-Maria-Graf-Ring 51, 81737 München",
+   "phone": "+49 89 6794-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/30683541",
+   "name": "München Klinik Schwabing",
+   "type": "HOSPITAL",
+   "lat": 48.171936,
+   "lon": 11.578432,
+   "address": "Kölner Platz 1, 80804 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/8056619",
+   "name": "München Klinik Thalkirchner Straße",
+   "type": "HOSPITAL",
+   "lat": 48.128984,
+   "lon": 11.564256,
+   "address": "Thalkirchner Straße 48, 80337 München",
+   "phone": "+49 89 1476011",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1423551888",
+   "name": "Paracelsus Klinik München",
+   "type": "HOSPITAL",
+   "lat": 48.155301,
+   "lon": 11.631263,
+   "address": null,
+   "phone": "+49 89 92005-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/258124384",
+   "name": "Rotkreuzklinikum München",
+   "type": "HOSPITAL",
+   "lat": 48.153965,
+   "lon": 11.531827,
+   "address": "Winthirstraße 7, 80639 München",
+   "phone": "+49 89 13030",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/474050250",
+   "name": "Rotkreuzklinikum München Frauenklinik",
+   "type": "HOSPITAL",
+   "lat": 48.161354,
+   "lon": 11.531757,
+   "address": "Taxisstraße 3, 80637 München",
+   "phone": "+49 89 15706-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:relation/19647706",
+   "name": "Sana Klinik München",
+   "type": "HOSPITAL",
+   "lat": 48.103903,
+   "lon": 11.539702,
+   "address": "Steinerstraße 3, 81369 München",
+   "phone": "+49 89 72403-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/329675311",
+   "name": "Schön Klinik München Harlaching",
+   "type": "HOSPITAL",
+   "lat": 48.104045,
+   "lon": 11.567069,
+   "address": "Harlachinger Straße 51, 81547 München",
+   "phone": "+49 89 62110",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/386791408",
+   "name": "Schön Klinik München Schwabing",
+   "type": "HOSPITAL",
+   "lat": 48.171781,
+   "lon": 11.584996,
+   "address": "Parzivalplatz 4, 80804 München",
+   "phone": "+49 89 360 870",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/174549561",
+   "name": "TUM Klinikum Deutsches Herzzentrum",
+   "type": "HOSPITAL",
+   "lat": 48.153066,
+   "lon": 11.549789,
+   "address": "Lazarettstraße 36, 80636 München",
+   "phone": "+49 89 1218-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5447630249",
+   "name": "Zahnarztpraxis Feichtner",
+   "type": "HOSPITAL",
+   "lat": 48.112514,
+   "lon": 11.551118,
+   "address": "Brudermühlstraße 18, 81371 München",
+   "phone": "+49 89 723 27 53",
+   "openingHours": "Mo-Th 09:00-17:00; Fr 09:00-13:00"
+  },
+  {
+   "id": "osm:way/29327859",
+   "name": "kbo-Heckscher-Klinikum",
+   "type": "HOSPITAL",
+   "lat": 48.113683,
+   "lon": 11.582798,
+   "address": "Deisenhofener Straße 28, 81539 München",
+   "phone": "+49 89 9999-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8660058758",
+   "name": "kbo-Kinderzentrum München",
+   "type": "HOSPITAL",
+   "lat": 48.10614,
+   "lon": 11.477925,
+   "address": "Heiglhofstraße 69, 81377 München",
+   "phone": "+49 89 71009-0",
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/4217428795",
+   "name": "Arzthaus Theatinerstraße 29",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.14128,
+   "lon": 11.577031,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/417091000",
+   "name": "Conradia",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.154739,
+   "lon": 11.565997,
+   "address": "Görresstraße 11, 80798 München",
+   "phone": "+49 89 52055 0",
+   "openingHours": "Mo-Fr 06:30-19:00"
+  },
+  {
+   "id": "osm:node/6745561453",
+   "name": "Conradia",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.154255,
+   "lon": 11.566069,
+   "address": "Augustenstraße 115, 80798 München",
+   "phone": "+49 89 52055-0",
+   "openingHours": "Mo-Fr 06:30-19:00"
+  },
+  {
+   "id": "osm:way/258124377",
+   "name": "Facharztzentrum Nymphenburg/Neuhausen",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.154414,
+   "lon": 11.531274,
+   "address": "Volkartstraße 5, 80634 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6269909676",
+   "name": "Gesundheitszentrum Fürstenried",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.095291,
+   "lon": 11.495735,
+   "address": "Züricher Straße 92, 81476 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/8194400534",
+   "name": "TRIUNE Fachpraxis für Osteopathie & Naturheilkunde",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.144743,
+   "lon": 11.4599,
+   "address": "Josef-Retzer-Straße 57, 81241 München",
+   "phone": "+49 89 54311452",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/888551477",
+   "name": "Techniker Krankenkasse, Ärztehaus",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.141297,
+   "lon": 11.563208,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1845187079",
+   "name": "Truderinger Gesundheits Zentrum",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.124474,
+   "lon": 11.664778,
+   "address": "Truderinger Straße 272, 81825 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1775360394",
+   "name": "Ärzte im Schwabikum",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.163477,
+   "lon": 11.559767,
+   "address": "Adams-Lehmann-Straße 36",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/218437145",
+   "name": "Ärztehaus Harlaching",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.090777,
+   "lon": 11.556426,
+   "address": "Isenschmidstraße 19, 81545 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/97960318",
+   "name": "Ärztehaus am Guardinipark",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.119358,
+   "lon": 11.483376,
+   "address": "Guardinistraße 186, München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/157808637",
+   "name": "Ärztezentrum",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.087425,
+   "lon": 11.485193,
+   "address": "Neurieder Straße 14, 81475 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/5732640563",
+   "name": "Ärztezentrum / Therapiezentrum",
+   "type": "MEDICAL_CENTRE",
+   "lat": 48.125012,
+   "lon": 11.655369,
+   "address": "Kreillerstraße 151, 81825 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1943404776",
+   "name": "Bayerisches Landesamt für Verfassungsschutz",
+   "type": "POLICE",
+   "lat": 48.192033,
+   "lon": 11.571017,
+   "address": "Knorrstraße 139, München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1125431634",
+   "name": "Bayerisches Landeskriminalamt",
+   "type": "POLICE",
+   "lat": 48.160079,
+   "lon": 11.556186,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/1376703480",
+   "name": "Bayerisches Landeskriminalamt",
+   "type": "POLICE",
+   "lat": 48.147741,
+   "lon": 11.545495,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/35590357",
+   "name": "Bundespolizeidirektion München",
+   "type": "POLICE",
+   "lat": 48.158411,
+   "lon": 11.558394,
+   "address": "Infanteriestraße 6, 80797 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/12899110103",
+   "name": "Bundespolizeiinspektion München",
+   "type": "POLICE",
+   "lat": 48.144244,
+   "lon": 11.555834,
+   "address": "Denisstraße 1, 80335 München",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:way/321086356",
+   "name": "Bundespolizeiinspektion München",
+   "type": "POLICE",
+   "lat": 48.141072,
+   "lon": 11.558464,
+   "address": "Arnulfstraße 1a, 80335 München",
+   "phone": "+49 89 515550 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4801415223",
+   "name": "Bundespolizeirevier München-Ost",
+   "type": "POLICE",
+   "lat": 48.128015,
+   "lon": 11.605087,
+   "address": "Orleansplatz 10, 81667 München",
+   "phone": "+49 89 6661697-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/4801275000",
+   "name": "Kriminalfachdezernat 1, 4 und 8 München",
+   "type": "POLICE",
+   "lat": 48.133207,
+   "lon": 11.52732,
+   "address": "Hansastraße 24, 80686 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1686937429",
+   "name": "Kriminalpolizeiinspektion München-Ost",
+   "type": "POLICE",
+   "lat": 48.101824,
+   "lon": 11.583489,
+   "address": "Tegernseer Landstraße 210, 81549 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/492870858",
+   "name": "Polizei Station",
+   "type": "POLICE",
+   "lat": 48.178489,
+   "lon": 11.577656,
+   "address": "Freiligrathstraße 81, 80807 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/301079124",
+   "name": "Polizeihundeschule",
+   "type": "POLICE",
+   "lat": 48.190492,
+   "lon": 11.481589,
+   "address": "Angerlohstraße 111, 80997 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3445677913",
+   "name": "Polizeiinspektion München 11 (Altstadt)",
+   "type": "POLICE",
+   "lat": 48.136818,
+   "lon": 11.580192,
+   "address": "Hochbrückenstraße 7, 80331 München",
+   "phone": "+49 89 290800",
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/298033598",
+   "name": "Polizeiinspektion München 12 (Maxvorstadt)",
+   "type": "POLICE",
+   "lat": 48.146859,
+   "lon": 11.573969,
+   "address": "Türkenstraße 20, 80333 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/30564960",
+   "name": "Polizeiinspektion München 13 (Schwabing)",
+   "type": "POLICE",
+   "lat": 48.169382,
+   "lon": 11.587941,
+   "address": "Johann-Fichte-Straße 6, 80805 München",
+   "phone": "+49 89 36056 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/94552993",
+   "name": "Polizeiinspektion München 14 (Westend)",
+   "type": "POLICE",
+   "lat": 48.131892,
+   "lon": 11.554548,
+   "address": "Beethovenstraße 5, 80336 München",
+   "phone": "+49 89 543320",
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/286509141",
+   "name": "Polizeiinspektion München 15 (Sendling)",
+   "type": "POLICE",
+   "lat": 48.117855,
+   "lon": 11.51787,
+   "address": "Treffauerstraße 56, 81373 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/183873316",
+   "name": "Polizeiinspektion München 16 (Hauptbahnhof)",
+   "type": "POLICE",
+   "lat": 48.13936,
+   "lon": 11.555259,
+   "address": "Bayerstraße 14, 80335 München",
+   "phone": "+49 89 545829 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1687035399",
+   "name": "Polizeiinspektion München 21 (Au)",
+   "type": "POLICE",
+   "lat": 48.123854,
+   "lon": 11.584221,
+   "address": null,
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/268265406",
+   "name": "Polizeiinspektion München 22 (Bogenhausen)",
+   "type": "POLICE",
+   "lat": 48.13876,
+   "lon": 11.607363,
+   "address": "Prinzregentenplatz 16, 81675 München",
+   "phone": "+49 89 457271-0",
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/342989766",
+   "name": "Polizeiinspektion München 23 (Giesing)",
+   "type": "POLICE",
+   "lat": 48.104381,
+   "lon": 11.582701,
+   "address": "Chiemgaustraße 2, 81549 München",
+   "phone": "+49 89 69345-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/493928240",
+   "name": "Polizeiinspektion München 24",
+   "type": "POLICE",
+   "lat": 48.104025,
+   "lon": 11.642903,
+   "address": "Adenauerring 31, 81737 München",
+   "phone": "+49 89 630060",
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm:node/303853097",
+   "name": "Polizeiinspektion München 25 (Trudering-Riem)",
+   "type": "POLICE",
+   "lat": 48.134124,
+   "lon": 11.68721,
+   "address": "Werner-Eckert-Straße 12, 81829 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/6498825436",
+   "name": "Polizeiinspektion München 29 (Forstenried)",
+   "type": "POLICE",
+   "lat": 48.092421,
+   "lon": 11.506093,
+   "address": "Meglingerstraße 20, 81477 München",
+   "phone": "+49 89 78501-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/3329359394",
+   "name": "Polizeiinspektion München 41 (Laim)",
+   "type": "POLICE",
+   "lat": 48.14301,
+   "lon": 11.498938,
+   "address": "Rapotostraße 1, 80687 München",
+   "phone": "+49 89 54652 0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/1673844108",
+   "name": "Polizeiinspektion München 42 (Neuhausen)",
+   "type": "POLICE",
+   "lat": 48.149607,
+   "lon": 11.537244,
+   "address": "Landshuter Allee 38, 80637 München",
+   "phone": "+49 89 54265-0",
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/48445987",
+   "name": "Polizeiinspektion München 43 (Olympiapark)",
+   "type": "POLICE",
+   "lat": 48.18574,
+   "lon": 11.553423,
+   "address": "Moosacher Straße 77, 80809 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/96703873",
+   "name": "Polizeiinspektion München 44 (Moosach)",
+   "type": "POLICE",
+   "lat": 48.183078,
+   "lon": 11.505472,
+   "address": "Puchheimer Straße 14, 80997 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/582325307",
+   "name": "Polizeiinspektion München 45 (Pasing)",
+   "type": "POLICE",
+   "lat": 48.148356,
+   "lon": 11.444602,
+   "address": "Heimburgstraße 19",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:node/342343152",
+   "name": "Polizeiinspektion München 47 (Milbertshofen)",
+   "type": "POLICE",
+   "lat": 48.192179,
+   "lon": 11.570266,
+   "address": "Knorrstraße 139, 80937 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:relation/301240",
+   "name": "Polizeipräsidium München",
+   "type": "POLICE",
+   "lat": 48.138965,
+   "lon": 11.571967,
+   "address": "München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/35372536",
+   "name": "Verkehrspolizeiinspektion FFB Dienstsitz München",
+   "type": "POLICE",
+   "lat": 48.165718,
+   "lon": 11.452992,
+   "address": "Bergsonstraße 20, 81245 München",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm:way/87949885",
+   "name": "Verkehrspolizeiinspektion München Verkehrsüberwachung",
+   "type": "POLICE",
+   "lat": 48.120053,
+   "lon": 11.61429,
+   "address": "Bad-Schachener-Straße 4, 81671 München",
+   "phone": null,
+   "openingHours": null
+  }
+ ]
 }

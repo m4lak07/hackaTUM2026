@@ -149,13 +149,15 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             BackHandler(onBack = home)
             HelpListScreen(
                 places = help.places,
-                isSample = help.isSample,
+                attribution = help.attribution,
+                fetched = help.fetched,
                 hasLocation = help.myLocation != null,
                 locating = help.locating,
                 onUseLocation = {
                     if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
                 },
                 onOpenPlace = { launch(help.mapsIntent(it)) },
+                onCall = { place -> help.dialIntent(place)?.let(launch) },
                 onShowMap = { help.select(null); vm.go(Screen.HELP_MAP) },
                 onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
                 onBack = home,
@@ -171,6 +173,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             HelpMapScreen(
                 places = help.places,
                 myLocation = help.myLocation,
+                fetched = help.fetched,
                 selected = help.selected,
                 onSelect = help::select,
                 onNavigate = { launch(help.mapsIntent(it)) },
