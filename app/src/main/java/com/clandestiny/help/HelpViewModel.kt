@@ -25,6 +25,10 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var locating by mutableStateOf(false)
         private set
+    var selected by mutableStateOf<HelpPlace?>(null)
+        private set
+
+    fun select(place: HelpPlace?) { selected = place }
 
     private var raw: List<HelpPlace> = emptyList()
 

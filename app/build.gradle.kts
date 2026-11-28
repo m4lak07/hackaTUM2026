@@ -48,6 +48,7 @@ dependencies {
     implementation(libs.compose.material.icons)
     implementation(libs.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.osmdroid)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
 }

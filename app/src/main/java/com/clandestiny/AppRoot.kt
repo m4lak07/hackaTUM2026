@@ -16,6 +16,7 @@ import com.clandestiny.emergency.EmergencyScreen
 import com.clandestiny.emergency.EmergencyViewModel
 import com.clandestiny.decoy.CalculatorViewModel
 import com.clandestiny.help.HelpListScreen
+import com.clandestiny.help.HelpMapScreen
 import com.clandestiny.help.HelpViewModel
 import com.clandestiny.help.RegisterInfoScreen
 import com.clandestiny.home.ClandestinyLanding
@@ -171,9 +172,25 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
                 },
                 onOpenPlace = { launch(help.mapsIntent(it)) },
-                onShowMap = null,
+                onShowMap = { help.select(null); vm.go(Screen.HELP_MAP) },
                 onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
                 onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.HELP_MAP -> {
+            val help: HelpViewModel = viewModel()
+            val launch = rememberIntentLauncher()
+            val toHelp = { vm.go(Screen.HELP) }
+            BackHandler(onBack = toHelp)
+            HelpMapScreen(
+                places = help.places,
+                myLocation = help.myLocation,
+                selected = help.selected,
+                onSelect = help::select,
+                onNavigate = { launch(help.mapsIntent(it)) },
+                onBack = toHelp,
                 onQuickExit = onQuickExit,
             )
         }

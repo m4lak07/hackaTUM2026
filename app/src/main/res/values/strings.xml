@@ -87,4 +87,8 @@
     <string name="register_how_body">Every application is checked by hand before the place appears in the app. We confirm that the organisation is a public body and that its address and opening hours are correct. Checked places show a "Verified" label.</string>
     <string name="register_status_title">Current status</string>
     <string name="register_status_body">Applications can\'t be sent from the app yet. This screen explains the process so organisations know what to expect.</string>
+
+    <string name="map_you_are_here">You are here</string>
+    <string name="map_hint">Tap a pin to see the place. The map needs internet; the list works offline.</string>
+    <string name="map_navigate">Navigate in maps app</string>
 </resources>
