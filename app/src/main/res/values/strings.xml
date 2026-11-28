@@ -94,4 +94,23 @@
     <string name="map_you_are_here">You are here</string>
     <string name="map_hint">Tap a pin to see the place. The map needs internet; the list works offline.</string>
     <string name="map_navigate">Navigate in maps app</string>
+
+    <string name="ok">OK</string>
+    <string name="voice_lang_en">English</string>
+    <string name="voice_lang_de">Deutsch</string>
+    <string name="voice_dictate">Dictate</string>
+    <string name="voice_stop">Stop</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_note">Dictated text is added to the box above. Check and edit it before saving. No audio is recorded or stored.</string>
+    <string name="voice_online_title">Use online speech recognition?</string>
+    <string name="voice_online_body">This phone can\'t turn speech into text on the device. Your phone\'s speech service (for example Google) can do it online: your voice is sent to that service. Clandestiny doesn\'t store any audio.</string>
+    <string name="voice_online_body_language">On-device speech recognition for this language isn\'t installed on this phone. You can download it (no audio is sent), or use your phone\'s online speech service (for example Google): your voice is then sent to that service. Clandestiny doesn\'t store any audio.</string>
+    <string name="voice_online_yes">Use online</string>
+    <string name="voice_download">Download language</string>
+    <string name="voice_unavailable">Speech recognition isn\'t available on this phone. Please type your entry.</string>
+    <string name="voice_err_no_match">Didn\'t catch that. Try again.</string>
+    <string name="voice_err_language">This language isn\'t available for speech recognition on this phone.</string>
+    <string name="voice_err_permission">Microphone permission is needed for dictation.</string>
+    <string name="voice_err_network">The online speech service couldn\'t be reached.</string>
+    <string name="voice_err_other">Dictation stopped. Try again or type instead.</string>
 </resources>

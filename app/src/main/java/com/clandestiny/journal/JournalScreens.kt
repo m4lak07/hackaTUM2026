@@ -16,6 +16,13 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -57,26 +64,49 @@ fun JournalScreen(entries: List<JournalEntry>?, onNew: () -> Unit, onBack: () ->
     }
 }
 
+/** Voice dictation state for the new-entry screen. */
+data class VoiceUi(
+    val language: VoiceLanguage,
+    val listening: Boolean,
+    val partial: String,
+    val error: VoiceError?,
+    val unavailable: Boolean,
+    val askOnlineConsent: Boolean,
+    val languageMissing: Boolean,
+    val canDownloadLanguage: Boolean,
+)
+
 @Composable
 fun NewEntryScreen(
     text: String,
     withLocation: Boolean,
     saving: Boolean,
     canSave: Boolean,
+    voice: VoiceUi,
     onTextChange: (String) -> Unit,
     onToggleLocation: (Boolean) -> Unit,
+    onLanguage: (VoiceLanguage) -> Unit,
+    onDictate: () -> Unit,
+    onStopDictation: () -> Unit,
+    onOnlineConsent: (Boolean) -> Unit,
+    onDownloadLanguage: () -> Unit,
+    onDismissVoiceMessage: () -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
     AppScaffold(stringResource(R.string.journal_new), onQuickExit, onBack) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             OutlinedTextField(
                 value = text,
                 onValueChange = onTextChange,
                 label = { Text(stringResource(R.string.journal_text_label)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
             )
+            VoiceControls(voice, onLanguage, onDictate, onStopDictation)
             Row(
                 Modifier.fillMaxWidth().toggleable(value = withLocation, role = Role.Checkbox, onValueChange = onToggleLocation),
                 verticalAlignment = Alignment.CenterVertically,
@@ -89,6 +119,84 @@ fun NewEntryScreen(
             }
             NoteText(stringResource(R.string.journal_note))
         }
+    }
+
+    if (voice.askOnlineConsent) {
+        AlertDialog(
+            onDismissRequest = { onOnlineConsent(false) },
+            title = { Text(stringResource(R.string.voice_online_title)) },
+            text = {
+                Text(stringResource(if (voice.languageMissing) R.string.voice_online_body_language else R.string.voice_online_body))
+            },
+            confirmButton = { TextButton(onClick = { onOnlineConsent(true) }) { Text(stringResource(R.string.voice_online_yes)) } },
+            dismissButton = {
+                Row {
+                    if (voice.languageMissing && voice.canDownloadLanguage) {
+                        TextButton(onClick = onDownloadLanguage) { Text(stringResource(R.string.voice_download)) }
+                    }
+                    TextButton(onClick = { onOnlineConsent(false) }) { Text(stringResource(R.string.cancel)) }
+                }
+            },
+        )
+    }
+    if (voice.unavailable) {
+        AlertDialog(
+            onDismissRequest = onDismissVoiceMessage,
+            text = { Text(stringResource(R.string.voice_unavailable)) },
+            confirmButton = { TextButton(onClick = onDismissVoiceMessage) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+}
+
+@Composable
+private fun VoiceControls(
+    voice: VoiceUi,
+    onLanguage: (VoiceLanguage) -> Unit,
+    onDictate: () -> Unit,
+    onStop: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            VoiceLanguage.entries.forEach { l ->
+                FilterChip(
+                    selected = voice.language == l,
+                    onClick = { onLanguage(l) },
+                    enabled = !voice.listening,
+                    label = {
+                        Text(stringResource(if (l == VoiceLanguage.ENGLISH) R.string.voice_lang_en else R.string.voice_lang_de))
+                    },
+                )
+            }
+            Spacer(Modifier.weight(1f))
+            if (voice.listening) {
+                OutlinedButton(onClick = onStop) { Text(stringResource(R.string.voice_stop)) }
+            } else {
+                OutlinedButton(onClick = onDictate) { Text(stringResource(R.string.voice_dictate)) }
+            }
+        }
+        if (voice.listening) {
+            Text(
+                voice.partial.ifBlank { stringResource(R.string.voice_listening) },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        voice.error?.let {
+            Text(
+                stringResource(
+                    when (it) {
+                        VoiceError.NO_MATCH -> R.string.voice_err_no_match
+                        VoiceError.LANGUAGE_UNAVAILABLE -> R.string.voice_err_language
+                        VoiceError.NO_PERMISSION -> R.string.voice_err_permission
+                        VoiceError.NETWORK -> R.string.voice_err_network
+                        VoiceError.OTHER -> R.string.voice_err_other
+                    }
+                ),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        NoteText(stringResource(R.string.voice_note))
     }
 }
 
