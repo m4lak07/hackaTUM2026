@@ -27,12 +27,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.veila.R
+import com.veila.region.HelpNumber
 import com.veila.ui.AppScaffold
 import com.veila.ui.theme.AppShape
 import com.veila.ui.theme.AppText
 
 @Composable
 fun EmergencyScreen(
+    helpNumbers: List<HelpNumber>,
     contact: EmergencyContact,
     preparing: Boolean,
     onDial: (String) -> Unit,
@@ -47,8 +49,9 @@ fun EmergencyScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            BigButton(stringResource(R.string.emergency_call_110), stringResource(R.string.emergency_110_hint)) { onDial("110") }
-            BigButton(stringResource(R.string.emergency_call_112), stringResource(R.string.emergency_112_hint)) { onDial("112") }
+            helpNumbers.forEach { n ->
+                BigButton(stringResource(R.string.emergency_call, n.label, n.number)) { onDial(n.number) }
+            }
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Text(stringResource(R.string.emergency_contact), style = MaterialTheme.typography.titleMedium)
             if (contact.isSet) {
@@ -78,17 +81,14 @@ fun EmergencyScreen(
 }
 
 @Composable
-private fun BigButton(label: String, hint: String, onClick: () -> Unit) {
+private fun BigButton(label: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         shape = AppShape.tile,
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(label, style = AppText.homeTile)
-            Text(hint, style = MaterialTheme.typography.bodySmall)
-        }
+        Text(label, style = AppText.homeTile)
     }
 }
 

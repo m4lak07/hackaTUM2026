@@ -48,10 +48,7 @@
     <string name="no_app_found">No app on this phone can do this.</string>
 
     <string name="emergency">Emergency</string>
-    <string name="emergency_call_110">Call police: 110</string>
-    <string name="emergency_110_hint">Police in Germany</string>
-    <string name="emergency_call_112">Call emergency: 112</string>
-    <string name="emergency_112_hint">Ambulance and fire, works across the EU</string>
+    <string name="emergency_call">Call %1$s: %2$s</string>
     <string name="emergency_contact">Trusted contact</string>
     <string name="emergency_sms">Text %1$s</string>
     <string name="emergency_email">Email %1$s</string>

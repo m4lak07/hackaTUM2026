@@ -252,9 +252,11 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.EMERGENCY -> {
             val em: EmergencyViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
             val launch = rememberIntentLauncher(vm::markHandoff)
             BackHandler(onBack = home)
             EmergencyScreen(
+                helpNumbers = region.guide?.help.orEmpty(),
                 contact = em.contact,
                 preparing = em.preparing,
                 onDial = { launch(em.dial(it)) },
