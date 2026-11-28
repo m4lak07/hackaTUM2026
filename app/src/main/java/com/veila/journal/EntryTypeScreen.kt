@@ -1,6 +1,7 @@
 package com.veila.journal
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,13 +53,18 @@ fun EntryTypeScreen(
     }
 }
 
-/** One pictogram tile: the type's icon in a filled circle, its title, nothing else. */
+/** One pictogram tile: the type's icon in a solid-filled circle, its title, nothing else. A
+ *  bordered tile + a solid (not pale-container) icon circle, so it reads clearly against the
+ *  page instead of blending into it - [MaterialTheme.colorScheme.surfaceVariant] and
+ *  `primaryContainer` are both very pale in this app's light theme and sat almost flush with the
+ *  white background otherwise. */
 @Composable
 private fun EntryTypeChoiceTile(title: String, @DrawableRes icon: Int, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = AppShape.tile,
         color = MaterialTheme.colorScheme.surfaceVariant,
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -68,13 +74,13 @@ private fun EntryTypeChoiceTile(title: String, @DrawableRes icon: Int, onClick: 
         ) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(56.dp),
             ) {
                 Icon(
                     painterResource(icon),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.padding(14.dp),
                 )
             }
