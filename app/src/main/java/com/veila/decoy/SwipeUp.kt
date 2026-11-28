@@ -9,19 +9,28 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
 /**
- * Calls [onSwipeUp] after a long upward swipe anywhere on this element.
- * Observes pointer events without consuming them, so the decoy's own buttons still work.
+ * Calls [onSwipeUp] after an upward swipe of at least [distance] on this element.
+ * With [fromBottom], only swipes that start within that distance of the element's bottom count.
+ * Observes pointer events without consuming them, so buttons underneath still work.
  */
-fun Modifier.onSwipeUp(onSwipeUp: () -> Unit): Modifier = composed {
+fun Modifier.onSwipeUp(
+    fromBottom: Dp? = null,
+    distance: Dp = 160.dp,
+    onSwipeUp: () -> Unit,
+): Modifier = composed {
     val action by rememberUpdatedState(onSwipeUp)
-    val threshold = with(LocalDensity.current) { 160.dp.toPx() }
+    val density = LocalDensity.current
+    val threshold = with(density) { distance.toPx() }
+    val zone = fromBottom?.let { with(density) { it.toPx() } }
     pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            if (zone != null && down.position.y < size.height - zone) return@awaitEachGesture
             var dx = 0f
             var dy = 0f
             while (true) {

@@ -37,7 +37,7 @@ private val OPERATORS = setOf("÷", "×", "−", "+", "=")
 @Composable
 fun CalculatorLanding(display: String, onKey: (String) -> Unit, onSwipeUp: (() -> Unit)?) {
     val base = Modifier.fillMaxSize()
-    Surface(if (onSwipeUp != null) base.onSwipeUp(onSwipeUp) else base) {
+    Surface(if (onSwipeUp != null) base.onSwipeUp(onSwipeUp = onSwipeUp) else base) {
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Bottom),
