@@ -2,6 +2,7 @@ package com.veila.journal
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import com.veila.ui.PressCard
 import com.veila.journal.pdf.PdfExportDialogs
 import androidx.compose.material3.OutlinedIconButton
 import java.time.LocalDate
@@ -24,7 +25,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import com.veila.ui.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -33,10 +34,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.veila.ui.TextButton
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.OutlinedButton
+import com.veila.ui.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -314,7 +315,7 @@ private fun EntryDetailDialog(onDismiss: () -> Unit, content: @Composable Column
 private fun LegacyEntryCard(e: JournalEntry, fmt: DateFormat, isFirst: Boolean, isLast: Boolean) {
     var expanded by remember { mutableStateOf(false) }
     TimelineRow(icon = entryTypeIcon(e.type), isFirst = isFirst, isLast = isLast) {
-        Card(Modifier.fillMaxWidth().clickable { expanded = true }) {
+        PressCard(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(fmt.format(Date(e.createdAt)), style = MaterialTheme.typography.titleSmall)
@@ -380,7 +381,7 @@ private fun ChainEntryCard(
         } else null
     }
     TimelineRow(icon = entryTypeIcon(record.type), isFirst = isFirst, isLast = isLast) {
-        Card(Modifier.fillMaxWidth().clickable(enabled = !deleted) { expanded = true }) {
+        PressCard(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth(), enabled = !deleted) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(formatDeviceTime(fmt, record.deviceTimeIso), style = MaterialTheme.typography.titleSmall)
