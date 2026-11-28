@@ -117,11 +117,14 @@ private fun chainEntry(
         return PdfEntry(time, timeConfirmed, title, emptyList(), listOf(PdfBlock.Note(PdfText.DELETED.format(PDF_DATE.format(deletedAt)))), proof)
     }
     val m = r.metadata
+    // Older imports kept the sender as the screenshot's label; newer ones have a "sender" field.
+    val oldSender = if (r.type == EntryType.IMPORT && m["sender"] == null) r.files.firstOrNull()?.label else null
     val details = buildList {
         m["where"]?.let { add("Where: $it") }
         m["who"]?.let { add("Who was there: $it") }
-        if (r.type == EntryType.IMPORT) r.files.firstOrNull()?.label?.let { add("Sender: $it") }
+        (m["sender"] ?: oldSender)?.let { add("Sender: $it") }
         listOfNotNull(m["examWhen"], m["examPlace"]).takeIf { it.isNotEmpty() }?.let { add("Examination: " + it.joinToString(", ")) }
+        m["injuries"]?.let { add("Injuries: $it") }
         location(m["lat"]?.toDoubleOrNull(), m["lon"]?.toDoubleOrNull())?.let { add(it) }
     }
     val blocks = buildList {
@@ -130,8 +133,9 @@ private fun chainEntry(
                 ?.let { read(it.vaultRef) }?.let { String(it, Charsets.UTF_8).trim() }
                 ?.takeIf { it.isNotBlank() }?.let { add(PdfBlock.Text(it)) }
             EntryType.PHOTO -> r.files.forEach { f -> add(PdfBlock.Image(f.label) { read(f.vaultRef) }) }
-            // The import's file label is the sender, already shown above - no caption on the image.
-            EntryType.IMPORT -> r.files.forEach { f -> add(PdfBlock.Image(null) { read(f.vaultRef) }) }
+            EntryType.IMPORT -> r.files.forEach { f ->
+                add(PdfBlock.Image(f.label.takeIf { it != oldSender }) { read(f.vaultRef) })
+            }
             EntryType.AUDIO -> add(PdfBlock.Note(PdfText.AUDIO_NOT_INCLUDED.format(formatDuration(m["durationMs"]?.toLongOrNull() ?: 0))))
             EntryType.MEDICAL -> Unit
         }

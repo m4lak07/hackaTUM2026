@@ -89,6 +89,19 @@ class PdfEntriesTest {
         assertEquals("Record abcdef12 · SHA-256 01234567…89abcdef", e.proof)
     }
 
+    @Test fun medicalInjuriesAndImportSenderAreDetails() {
+        val chain = listOf(
+            record("m", "2026-11-10T12:00:00+01:00", type = EntryType.MEDICAL,
+                metadata = mapOf("examWhen" to "Monday", "examPlace" to "Klinikum", "injuries" to "Bruise")),
+            record("i", "2026-11-11T12:00:00+01:00", type = EntryType.IMPORT,
+                files = listOf(ContentFile("s1", "x", "Screenshot 1")), metadata = mapOf("sender" to "Unknown")),
+        )
+        val (med, imp) = build(chain)
+        assertEquals(listOf("Examination: Monday, Klinikum", "Injuries: Bruise"), med.details)
+        assertEquals(listOf("Sender: Unknown"), imp.details)
+        assertEquals("Screenshot 1", (imp.blocks.single() as PdfBlock.Image).label)
+    }
+
     @Test fun fitImageScalesOnlyDown() {
         assertEquals(200f to 100f, fitImage(200, 100, 483f, 700f))
         assertEquals(483f to 241.5f, fitImage(966, 483, 483f, 700f))
