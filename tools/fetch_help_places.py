@@ -59,7 +59,7 @@ def main():
     req = urllib.request.Request(
         ENDPOINT,
         data=urllib.parse.urlencode({"data": QUERY}).encode(),
-        headers={"User-Agent": "clandestiny-data-fetch/1.0"},
+        headers={"User-Agent": "veila-data-fetch/1.0"},
     )
     with urllib.request.urlopen(req, timeout=240) as resp:
         data = json.load(resp)

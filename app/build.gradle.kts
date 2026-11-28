@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.clandestiny"
+    namespace = "com.veila"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.clandestiny"
+        applicationId = "com.veila"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
