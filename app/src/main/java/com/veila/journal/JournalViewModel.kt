@@ -14,13 +14,29 @@ import com.veila.BuildConfig
 import com.veila.core.AesGcmCrypto
 import com.veila.core.KeystoreKeys
 import com.veila.core.LocationHelper
+import com.veila.core.RecordSigner
 import com.veila.core.SharedFiles
+import com.veila.journal.chain.ChainRecord
+import com.veila.journal.chain.ChainResult
+import com.veila.journal.chain.ChainStore
+import com.veila.journal.chain.ChainVerifier
+import com.veila.journal.chain.ContentFile
+import com.veila.journal.chain.EntrySource
+import com.veila.journal.chain.TimestampClient
+import com.veila.journal.chain.TimestampRecord
+import com.veila.journal.chain.TsaConfig
+import com.veila.journal.chain.canonicalBytes
+import com.veila.journal.chain.sha256Hex
 import com.veila.region.Region
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
+import java.util.Base64
+import java.util.UUID
 
 /** Journal state and actions. Screens read the state and call these functions. */
 class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
@@ -30,8 +46,22 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     private val media by lazy {
         MediaVault(File(app.filesDir, "journal_media"), AesGcmCrypto { KeystoreKeys.getOrCreate("journal") })
     }
+    private val chainStore by lazy {
+        ChainStore(File(app.filesDir, "journal_chain.dat"), AesGcmCrypto { KeystoreKeys.getOrCreate("journal") })
+    }
+    private val signingKeyPair by lazy { KeystoreKeys.getOrCreateSigningKeyPair("journal_sign") }
 
+    /** Legacy entries saved before this feature existed - read-only, not part of the signed chain. */
     var entries by mutableStateOf<List<JournalEntry>?>(null)
+        private set
+
+    /** Every tamper-evident record, in append order (oldest first) - the order the chain is
+     *  actually defined over. Includes tombstones and timestamp-attachment follow-ups. */
+    var chainEntries by mutableStateOf<List<ChainRecord>?>(null)
+        private set
+
+    /** Null while there's nothing to verify yet; otherwise the result of the last check. */
+    var chainStatus by mutableStateOf<ChainResult?>(null)
         private set
     var draft by mutableStateOf("")
         private set
@@ -56,8 +86,111 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                 all = withContext(Dispatchers.IO) { store.all() }
             }
             entries = all
+            reloadChain()
+            startTimestampRetryLoop()
         }
     }
+
+    /** Re-reads the chain log and re-verifies it - called after load, every save, and every
+     *  delete, so the UI never shows a stale verification state. */
+    private suspend fun reloadChain() {
+        val chain = withContext(Dispatchers.IO) { chainStore.allInAppendOrder() }
+        chainEntries = chain
+        chainStatus = if (chain.isEmpty()) null else {
+            withContext(Dispatchers.IO) { ChainVerifier.verify(chain, signingKeyPair.public) }
+        }
+    }
+
+    private fun storeContent(bytes: ByteArray, label: String?): ContentFile =
+        ContentFile(media.put(bytes), sha256Hex(bytes), label)
+
+    private fun nowIsoTimes(): Pair<String, String> {
+        val now = OffsetDateTime.now()
+        return now.toString() to now.withOffsetSameInstant(ZoneOffset.UTC).toString()
+    }
+
+    /**
+     * Appends one new signed, hashed record to the chain. Must run on Dispatchers.IO (file I/O).
+     * Everything here - hash, signature, append - happens before this returns; the timestamp is
+     * filled in later, by a separate follow-up record (see [retryPendingTimestamps]), never by
+     * rewriting this one.
+     */
+    private fun appendRecord(
+        type: EntryType,
+        source: EntrySource,
+        files: List<ContentFile>,
+        metadata: Map<String, String>,
+        refersTo: String? = null,
+        timestamp: TimestampRecord? = null,
+    ): ChainRecord {
+        val (deviceIso, utcIso) = nowIsoTimes()
+        val id = UUID.randomUUID().toString()
+        val prevHash = chainStore.lastRecordHash()
+        val appVersion = BuildConfig.VERSION_NAME
+        val hash = sha256Hex(canonicalBytes(id, type, source, deviceIso, utcIso, appVersion, prevHash, files, metadata, refersTo))
+        val signature = Base64.getEncoder().encodeToString(RecordSigner.sign(signingKeyPair.private, hash.toByteArray(Charsets.UTF_8)))
+        val record = ChainRecord(id, type, source, deviceIso, utcIso, appVersion, prevHash, files, metadata, hash, signature, timestamp, refersTo)
+        chainStore.append(record)
+        return record
+    }
+
+    private var timestampLoopStarted = false
+
+    /** Retries every ~15s while this ViewModel is alive - "retry silently while the app is
+     *  unlocked." Never backdates: the confirmed time is always the TSA's own genTime, verbatim. */
+    fun startTimestampRetryLoop() {
+        if (timestampLoopStarted) return
+        timestampLoopStarted = true
+        viewModelScope.launch(Dispatchers.IO) {
+            while (true) {
+                runCatching { retryPendingTimestampsBlocking() }
+                withContext(Dispatchers.Main) { reloadChain() }
+                delay(15_000)
+            }
+        }
+    }
+
+    /** A record with no [TimestampRecord] of its own gets one via a separate follow-up record
+     *  referencing it - records are never rewritten once appended. */
+    private fun retryPendingTimestampsBlocking() {
+        val all = chainStore.allInAppendOrder()
+        val alreadyAttached = all.mapNotNull { it.refersTo }.toSet()
+        val pending = all.filter { it.refersTo == null && it.id !in alreadyAttached }
+        for (target in pending) {
+            val hashBytes = target.recordHash.toByteArray(Charsets.UTF_8)
+            val request = TimestampClient.buildRequest(hashBytes)
+            val response = runCatching { TimestampClient.send(TsaConfig.url, request) }.getOrNull() ?: continue
+            val confirmed = TimestampClient.parseAndVerify(request, response, hashBytes) ?: continue
+            appendRecord(target.type, target.source, emptyList(), mapOf("kind" to "timestamp"), refersTo = target.id, timestamp = confirmed)
+        }
+    }
+
+    /** The timestamp-attachment record for [id], if one has arrived yet - null means still
+     *  "Waiting for time confirmation…", offline or not yet retried. */
+    fun timestampFor(id: String): TimestampRecord? =
+        chainEntries?.firstOrNull { it.refersTo == id && it.metadata["kind"] == "timestamp" }?.timestamp
+
+    fun isDeleted(id: String): Boolean =
+        chainEntries?.any { it.refersTo == id && it.metadata["kind"] == "deleted" } == true
+
+    /** Real entries only - never the tombstones/timestamp-attachments themselves - newest first. */
+    fun visibleChainEntries(): List<ChainRecord> = chainEntries.orEmpty().filter { it.refersTo == null }.asReversed()
+
+    /** Removes the content, keeps a signed, chained "deleted" record. Warn first in the UI. */
+    fun deleteChainEntry(id: String, onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val target = chainStore.allInAppendOrder().firstOrNull { it.id == id }
+                target?.files?.forEach { media.delete(it.vaultRef) }
+                appendRecord(target?.type ?: EntryType.NOTE, target?.source ?: EntrySource.CAPTURED, emptyList(), mapOf("kind" to "deleted"), refersTo = id)
+            }
+            reloadChain()
+            onDone()
+        }
+    }
+
+    /** Decrypted content bytes for display (e.g. the note text, or a photo to render). */
+    fun readContent(ref: String): ByteArray? = media.get(ref)
 
     /**
      * Invented sample entries for the demo, one of each type, so the timeline is never empty
@@ -144,18 +277,12 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         saving = true
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                val file = media.put(PlaceholderMedia.png("Imported message (simulated)"))
-                store.add(
-                    JournalEntry(
-                        createdAt = System.currentTimeMillis(),
-                        type = EntryType.IMPORT,
-                        regionName = regionName,
-                        imported = true,
-                        media = listOf(MediaRef(file, MediaKind.SCREENSHOT, label = importSender.trim().ifBlank { null })),
-                    )
-                )
+                val file = storeContent(PlaceholderMedia.png("Imported message (simulated)"), importSender.trim().ifBlank { null })
+                val metadata = buildMap { regionName?.let { put("region", it) } }
+                appendRecord(EntryType.IMPORT, EntrySource.IMPORTED, listOf(file), metadata)
             }
             startNewImport()
+            reloadChain()
             onSaved()
         }
     }
@@ -171,20 +298,18 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val loc = if (withLocation) LocationHelper.current(app) else null
             withContext(Dispatchers.IO) {
-                store.add(
-                    JournalEntry(
-                        createdAt = System.currentTimeMillis(),
-                        text = draft.trim(),
-                        lat = loc?.lat,
-                        lon = loc?.lon,
-                        type = EntryType.NOTE,
-                        regionName = regionName,
-                        happenedWhere = whereText.trim().ifBlank { null },
-                        whoWasThere = whoText.trim().ifBlank { null },
-                    )
-                )
+                val text = draft.trim()
+                val files = buildList { if (text.isNotBlank()) add(storeContent(text.toByteArray(Charsets.UTF_8), "text")) }
+                val metadata = buildMap {
+                    regionName?.let { put("region", it) }
+                    whereText.trim().takeIf { it.isNotBlank() }?.let { put("where", it) }
+                    whoText.trim().takeIf { it.isNotBlank() }?.let { put("who", it) }
+                    loc?.let { put("lat", it.lat.toString()); put("lon", it.lon.toString()) }
+                }
+                appendRecord(EntryType.NOTE, EntrySource.CAPTURED, files, metadata)
             }
             startNewEntry()
+            reloadChain()
             onSaved()
         }
     }
@@ -218,16 +343,12 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         saving = true
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                store.add(
-                    JournalEntry(
-                        createdAt = System.currentTimeMillis(),
-                        type = EntryType.PHOTO,
-                        regionName = regionName,
-                        media = photoMedia,
-                    )
-                )
+                val files = photoMedia.map { ref -> ContentFile(ref.file, sha256Hex(media.get(ref.file) ?: ByteArray(0)), ref.label) }
+                val metadata = buildMap { regionName?.let { put("region", it) } }
+                appendRecord(EntryType.PHOTO, EntrySource.CAPTURED, files, metadata)
             }
             startNewPhoto()
+            reloadChain()
             onSaved()
         }
     }
@@ -266,16 +387,15 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         saving = true
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                store.add(
-                    JournalEntry(
-                        createdAt = System.currentTimeMillis(),
-                        type = EntryType.AUDIO,
-                        regionName = regionName,
-                        durationMs = audioDurationMs,
-                    )
-                )
+                val file = storeContent("Simulated audio recording, ${audioDurationMs}ms".toByteArray(Charsets.UTF_8), "audio")
+                val metadata = buildMap {
+                    regionName?.let { put("region", it) }
+                    put("durationMs", audioDurationMs.toString())
+                }
+                appendRecord(EntryType.AUDIO, EntrySource.CAPTURED, listOf(file), metadata)
             }
             startNewAudio()
+            reloadChain()
             onSaved()
         }
     }
@@ -301,17 +421,17 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         saving = true
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                store.add(
-                    JournalEntry(
-                        createdAt = System.currentTimeMillis(),
-                        type = EntryType.MEDICAL,
-                        regionName = regionName,
-                        happenedAt = examWhen.trim().ifBlank { null },
-                        examPlace = examWhere.trim().ifBlank { null },
-                    )
-                )
+                val text = "When: ${examWhen.trim()}\nWhere: ${examWhere.trim()}".toByteArray(Charsets.UTF_8)
+                val file = storeContent(text, "exam")
+                val metadata = buildMap {
+                    regionName?.let { put("region", it) }
+                    examWhen.trim().takeIf { it.isNotBlank() }?.let { put("examWhen", it) }
+                    examWhere.trim().takeIf { it.isNotBlank() }?.let { put("examPlace", it) }
+                }
+                appendRecord(EntryType.MEDICAL, EntrySource.CAPTURED, listOf(file), metadata)
             }
             startNewMedical()
+            reloadChain()
             onSaved()
         }
     }

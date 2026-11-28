@@ -18,4 +18,9 @@ class MediaVault(private val dir: File, private val crypto: Crypto) {
 
     fun get(name: String): ByteArray? =
         runCatching { crypto.decrypt(File(dir, name).readBytes()) }.getOrNull()
+
+    /** Shreds the content: used for deletion, where the chain record stays but its bytes don't. */
+    fun delete(name: String) {
+        File(dir, name).delete()
+    }
 }
