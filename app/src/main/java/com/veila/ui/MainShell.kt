@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.veila.R
-import com.veila.ui.theme.VeilaColors
 
 /** The app's main sections. The first four sit in the bottom bar; settings is top right. */
 enum class ShellTab { EXPERT, EMERGENCY, EVIDENCE, MAP, SETTINGS }
@@ -177,7 +176,7 @@ private fun ShellNavBar(items: List<NavItem>, selectedIndex: Int?, onClick: (Nav
         label = "bubbleShown",
     )
     val bubbleColor by animateColorAsState(
-        if (items[lastIndex].tab == ShellTab.EMERGENCY) VeilaColors.Emergency else colors.primary,
+        if (items[lastIndex].tab == ShellTab.EMERGENCY) colors.error else colors.primary,
         label = "bubbleColor",
     )
     val barColor = colors.surface
@@ -224,7 +223,7 @@ private fun ShellNavBar(items: List<NavItem>, selectedIndex: Int?, onClick: (Nav
 private fun NavButton(item: NavItem, selected: Boolean, width: Dp, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val idleTint = when (item.tab) {
-        ShellTab.EMERGENCY -> VeilaColors.Emergency
+        ShellTab.EMERGENCY -> colors.error
         null -> colors.tertiary // exit to calculator
         else -> colors.secondary
     }

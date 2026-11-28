@@ -8,15 +8,22 @@ import androidx.compose.ui.graphics.Color
 // (or VeilaColors for the few fixed brand colours).
 object VeilaColors {
     /** Signature colour. */
-    val Signature = Color(0xFFB01884)
+    val Signature = Color(0xFFB01984)
     /** Darker accent. */
     val DarkAccent = Color(0xFF560450)
     /** Lighter accent. */
     val LightAccent = Color(0xFFF5D7E3)
-    /** Emergency button. */
-    val Emergency = Color(0xFFBB310B)
+    /** Emergency button. Screens use MaterialTheme.colorScheme.error, which is this in light mode. */
+    val Emergency = Color(0xFFBB310C)
     /** Extra accent (used for the "back to calculator" exit). */
-    val Extra = Color(0xFF3A4A32)
+    val Extra = Color(0xFF3A4932)
+
+    // Dark-mode palette.
+    val SignatureDark = Color(0xFF9D2677)
+    val SecondaryDark = Color(0xFFC37DBA)
+    val NightBg = Color(0xFF111827)
+    val EmergencyDark = Color(0xFFA03015)
+    val ExtraDark = Color(0xFF7B8A74)
 }
 
 // Derived tints, all from the palette above.
@@ -28,12 +35,14 @@ private val InkSoft = Color(0xFF5E4A58)
 private val Moss = Color(0xFFDCE5D4)       // light Extra
 private val EmberLight = Color(0xFFFFDBD0) // light Emergency
 
-private val Night = Color(0xFF161014)
-private val NightLow = Color(0xFF21161E)
-private val NightMid = Color(0xFF2A1D26)
-private val NightHigh = Color(0xFF34262F)
-private val NightHighest = Color(0xFF3E2F38)
-private val Orchid = Color(0xFFF0A3D3)     // signature, lifted for dark mode
+// Dark-mode surfaces: stepped lighter navy from NightBg.
+private val NightLow = Color(0xFF161E2E)
+private val NightMid = Color(0xFF1B2435)
+private val NightHigh = Color(0xFF212B3D)
+private val NightHigher = Color(0xFF283346)
+private val NightHighest = Color(0xFF2F3B4F)
+private val NightText = Color(0xFFF3E6EE)
+private val NightTextSoft = Color(0xFFC9BAC5)
 
 val LightColors = lightColorScheme(
     primary = VeilaColors.Signature,
@@ -68,33 +77,33 @@ val LightColors = lightColorScheme(
 )
 
 val DarkColors = darkColorScheme(
-    primary = Orchid,
-    onPrimary = VeilaColors.DarkAccent,
-    primaryContainer = Color(0xFF7C1563),
+    primary = VeilaColors.SignatureDark,
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF5E1747),
     onPrimaryContainer = VeilaColors.LightAccent,
-    secondary = VeilaColors.LightAccent,
-    onSecondary = VeilaColors.DarkAccent,
-    secondaryContainer = Color(0xFF4B2244),
+    secondary = VeilaColors.SecondaryDark,
+    onSecondary = VeilaColors.NightBg,
+    secondaryContainer = Color(0xFF3F2440),
     onSecondaryContainer = VeilaColors.LightAccent,
-    tertiary = Color(0xFFBCCBB0),
-    onTertiary = Color(0xFF1F2A19),
-    tertiaryContainer = VeilaColors.Extra,
-    onTertiaryContainer = Color(0xFFD8E7CB),
-    background = Night,
-    onBackground = Color(0xFFF1DEE8),
-    surface = Night,
-    onSurface = Color(0xFFF1DEE8),
+    tertiary = VeilaColors.ExtraDark,
+    onTertiary = VeilaColors.NightBg,
+    tertiaryContainer = Color(0xFF3A4535),
+    onTertiaryContainer = Color(0xFFD8E2D2),
+    background = VeilaColors.NightBg,
+    onBackground = NightText,
+    surface = VeilaColors.NightBg,
+    onSurface = NightText,
     surfaceVariant = NightHighest,
-    onSurfaceVariant = Color(0xFFD7C0CD),
-    surfaceContainerLowest = Night,
+    onSurfaceVariant = NightTextSoft,
+    surfaceContainerLowest = VeilaColors.NightBg,
     surfaceContainerLow = NightLow,
     surfaceContainer = NightMid,
     surfaceContainerHigh = NightHigh,
-    surfaceContainerHighest = NightHighest,
-    outline = Color(0xFF9F8A96),
-    outlineVariant = Color(0xFF4E3E48),
-    error = Color(0xFFFFB4A1),
-    onError = Color(0xFF5F1600),
-    errorContainer = Color(0xFF8A2507),
-    onErrorContainer = EmberLight,
+    surfaceContainerHighest = NightHigher,
+    outline = Color(0xFF6B7488),
+    outlineVariant = Color(0xFF353F52),
+    error = VeilaColors.EmergencyDark,
+    onError = Color.White,
+    errorContainer = Color(0xFF5A1A0B),
+    onErrorContainer = Color(0xFFFFDBD0),
 )
