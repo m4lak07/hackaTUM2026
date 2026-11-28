@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain HTTP stays blocked everywhere except the RFC 3161 timestamp service, which only
+     speaks HTTP. That is safe: we send it only a hash (never content), and every reply is
+     checked against its own signature before it is trusted (see TimestampClient).
+     If TsaConfig.url changes to another HTTP-only service, add its domain here. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">timestamp.digicert.com</domain>
+    </domain-config>
+</network-security-config>
