@@ -18,6 +18,9 @@ private val NightSurface = Color(0xFF211F26)
 private val ErrorRed = Color(0xFFB3261E)
 private val ErrorRedLight = Color(0xFFF2B8B5)
 
+/** "Rusty Spice" from the Veila palette. Marks the emergency button. */
+val EmergencyRed = Color(0xFFBB310B)
+
 val LightColors = lightColorScheme(
     primary = Plum,
     onPrimary = Color.White,

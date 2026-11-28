@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -24,14 +25,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
+import com.veila.ui.theme.EmergencyRed
 
-/** The five main pages, in bottom-bar order (left to right). */
+/**
+ * The five main pages. The first four are in the bottom bar in this order (left to right),
+ * followed by the calculator button; Settings sits top-right.
+ */
 enum class MainTab(@param:DrawableRes val icon: Int, @param:StringRes val label: Int) {
-    SETTINGS(R.drawable.ic_nav_settings, R.string.settings),
+    LEGAL(R.drawable.ic_nav_legal, R.string.legal_info),
     EMERGENCY(R.drawable.ic_nav_emergency, R.string.emergency),
     JOURNAL(R.drawable.ic_nav_add_entry, R.string.journal),
     HELP(R.drawable.ic_nav_location, R.string.help),
-    LEGAL(R.drawable.ic_nav_legal, R.string.legal_info),
+    SETTINGS(R.drawable.ic_nav_settings, R.string.settings),
 }
 
 /**
@@ -44,8 +49,8 @@ data class MainNav(val selected: MainTab, val onSelect: (MainTab) -> Unit, val i
 val LocalMainNav = staticCompositionLocalOf<MainNav?> { null }
 
 /**
- * Shared screen frame: logo top-left, calculator button top-right (quick exit to the
- * calculator), the five main pages at the bottom. Deeper screens add a back arrow and title.
+ * Shared screen frame: logo top-left, Settings top-right, the main pages and the calculator
+ * button (quick exit to the calculator) at the bottom. Deeper screens add a back arrow and title.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,8 +73,13 @@ fun AppScaffold(
                         )
                     },
                     actions = {
-                        IconButton(onClick = onQuickExit) {
-                            Icon(painterResource(R.drawable.ic_calculator), stringResource(R.string.calculator))
+                        if (nav != null) {
+                            IconButton(onClick = { nav.onSelect(MainTab.SETTINGS) }) {
+                                Icon(painterResource(MainTab.SETTINGS.icon), stringResource(MainTab.SETTINGS.label))
+                            }
+                        } else {
+                            // No bottom bar here (first place pick): keep the way out to the calculator.
+                            IconButton(onClick = onQuickExit) { CalculatorIcon() }
                         }
                     },
                 )
@@ -89,17 +99,32 @@ fun AppScaffold(
         bottomBar = {
             if (nav != null) {
                 NavigationBar {
-                    MainTab.entries.forEach { tab ->
+                    MainTab.entries.filter { it != MainTab.SETTINGS }.forEach { tab ->
                         NavigationBarItem(
                             selected = tab == nav.selected,
                             onClick = { nav.onSelect(tab) },
-                            icon = { Icon(painterResource(tab.icon), stringResource(tab.label)) },
+                            icon = {
+                                Icon(
+                                    painterResource(tab.icon), stringResource(tab.label),
+                                    tint = if (tab == MainTab.EMERGENCY) EmergencyRed else LocalContentColor.current,
+                                )
+                            },
                             alwaysShowLabel = false,
                         )
                     }
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = onQuickExit,
+                        icon = { CalculatorIcon() },
+                        alwaysShowLabel = false,
+                    )
                 }
             }
         },
         content = content,
     )
 }
+
+@Composable
+private fun CalculatorIcon() =
+    Icon(painterResource(R.drawable.ic_calculator), stringResource(R.string.calculator))
