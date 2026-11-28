@@ -5,4 +5,5 @@
     <string name="emergency_default_message">Ich brauche Hilfe. Bitte melde dich bei mir oder ruf die Polizei.</string>
     <string name="emergency_location_label">Mein Standort:</string>
     <string name="emergency_email_subject">Ich brauche Hilfe</string>
+    <string name="legal_info_not_advice">Dies sind rechtliche Informationen, keine Rechtsberatung.</string>
 </resources>

@@ -21,6 +21,10 @@ data class LegalAdviceEntryPayload(
     val deviceTimeIso: String,
     val metadata: Map<String, String>,
     val fileContentsBase64: List<String> = emptyList(),
+    /** Text-only cases: the entry's own written text (note, exam details). */
+    val text: String? = null,
+    /** How many photos / recordings / other files of this entry were left out (text-only cases). */
+    val filesLeftOut: Int = 0,
 )
 
 @Serializable
@@ -29,6 +33,22 @@ data class LegalAdviceEnvelopePayload(
     val question: String?,
     /** Collected separately from the timeline, per brief §4 - only used for a conflict-of-interest check. */
     val conflictNames: String?,
+    /** Null = sent anonymously. */
+    val senderName: String? = null,
+    /** Random AES-256 key (base64) the lawyer uses to encrypt the reply; only she and the app have it. */
+    val replyKeyBase64: String? = null,
+    val format: Int = 1,
+)
+
+/** What the lawyer's page encrypts with [LegalAdviceEnvelopePayload.replyKeyBase64]: the fixed
+ *  answer template, without the lawyer's name. */
+@Serializable
+data class LegalAdviceReplyPayload(
+    val documentsWell: String = "",
+    val missingOrUnclear: String = "",
+    val nextSteps: String = "",
+    val expectedOutcome: String = "",
+    val furtherHelp: String = "",
 )
 
 /**

@@ -4,7 +4,7 @@
 -- Security model:
 --   * helpers is private. Anonymous visitors (role anon) may only INSERT a pending row for a region
 --     that is accepting sign-ups, with consent. They cannot SELECT, UPDATE or DELETE anything.
---   * public_helpers(region) is the only way to read: verified + consenting rows, public fields only.
+--   * public_helpers(region) is kept for the team's own use but is not callable from the API.
 --   * You verify by hand in the dashboard (Table Editor -> helpers -> status = verified/rejected).
 --   * The website only ever uses the anon key. Never put the service_role key in the website.
 --
@@ -214,4 +214,5 @@ revoke all on function public.public_helpers(text) from public, anon, authentica
 grant execute on function public.helper_signup_limit_reached() to anon;
 grant execute on function public.helper_region_accepting(text) to anon;
 grant execute on function public.helper_text_items_ok(text[], int) to anon;
-grant execute on function public.public_helpers(text) to anon, authenticated;
+-- public_helpers is not granted to anyone: the app never shows lawyers to users
+-- (see revoke_public_helpers.sql for existing projects).

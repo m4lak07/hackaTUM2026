@@ -26,9 +26,8 @@ expect() { # label want(ok|blocked) output
 }
 
 # Stop early if schema.sql has not been run: a missing table would otherwise look like "blocked".
-probe=$(curl -s -X POST "$API/rpc/public_helpers" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-  -H "Content-Type: application/json" -d '{"p_region":"DE"}')
-case "$probe" in *PGRST20*) echo "SETUP: schema.sql has not been run in this Supabase project yet (SQL Editor). No checks run."; exit 2;; esac
+probe=$(curl -s "$API/helpers?select=id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+case "$probe" in *PGRST205*) echo "SETUP: schema.sql has not been run in this Supabase project yet (SQL Editor). No checks run."; exit 2;; esac
 
 expect "anon can submit a valid pending Munich entry" ok \
   "$(call POST helpers "$(row "test-$TS@example.invalid" DE '' true)")"
@@ -38,16 +37,8 @@ case "$out" in *"row-level security"*)
 expect "anon can submit a valid pending Mumbai entry" ok "$out"
 expect "anon cannot read the helpers table" blocked "$(call GET 'helpers?select=*')"
 expect "anon cannot read helper_regions" blocked "$(call GET 'helper_regions?select=*')"
-out=$(curl -s -X POST "$API/rpc/public_helpers" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-  -H "Content-Type: application/json" -d '{"p_region":"DE"}')
-case "$out" in *example.invalid*) echo "FAIL  public_helpers shows the pending Munich entry"; FAILS=$((FAILS+1));;
-  \[*) echo "PASS  public_helpers does not show the pending Munich entry";;
-  *) echo "FAIL  public_helpers call failed: $out"; FAILS=$((FAILS+1));; esac
-out=$(curl -s -X POST "$API/rpc/public_helpers" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-  -H "Content-Type: application/json" -d '{"p_region":"IN"}')
-case "$out" in *example.invalid*) echo "FAIL  public_helpers shows the pending Mumbai entry"; FAILS=$((FAILS+1));;
-  \[*) echo "PASS  public_helpers does not show the pending Mumbai entry";;
-  *) echo "FAIL  public_helpers call failed: $out"; FAILS=$((FAILS+1));; esac
+expect "anon cannot call public_helpers (lawyer directory removed)" blocked \
+  "$(call POST rpc/public_helpers '{"p_region":"DE"}')"
 expect "anon cannot insert status = verified" blocked \
   "$(call POST helpers "$(row "test-$TS-v@example.invalid" DE ',"status":"verified"' true)")"
 expect "anon cannot update entries to verified" blocked \

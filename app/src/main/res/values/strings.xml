@@ -238,7 +238,7 @@
 
     <string name="legal_tab_general_title">Rules and tips for your place</string>
     <string name="legal_tab_general_sub">General legal information - not advice about your situation.</string>
-    <string name="legal_tab_advice_sub">Get a free first assessment from a real lawyer, based on your journal.</string>
+    <string name="legal_tab_advice_sub">Ask a lawyer for a short first assessment, based on entries you choose.</string>
 
     <string name="legal_advice">Get legal advice</string>
     <string name="legal_advice_demo_banner">DEMO: no lawyer receives this. Nothing is sent off this device.</string>
@@ -247,7 +247,7 @@
     <string name="legal_advice_unavailable_body">Getting legal advice through Veila is only available in Germany for now.</string>
     <string name="legal_advice_unavailable_help">See help nearby</string>
 
-    <string name="legal_advice_intro_body1">A real, admitted lawyer can read the timeline entries you choose and send back a short written first assessment, free of charge. This is legal information about how it works, not legal advice itself.</string>
+    <string name="legal_advice_intro_body1">An admitted lawyer can read the timeline entries you choose and may send back a short written first assessment. This is information about how it works, not legal advice itself.</string>
     <string name="legal_advice_intro_body2">Only the lawyer who receives your entries can read them. Sending is always optional, and you choose exactly what to include.</string>
     <string name="legal_advice_intro_body3">This is not an emergency service.</string>
     <string name="legal_advice_intro_medical_note">Medical evidence can fade or disappear quickly. If you want a medical exam, don\'t wait for this answer first.</string>
@@ -314,4 +314,32 @@
     <string name="help_sort">Sort</string>
     <string name="help_sort_name">Sort by name</string>
     <string name="help_sort_distance">Sort by distance (nearest first)</string>
+    <string name="legal_info_not_advice">This is legal information, not legal advice.</string>
+
+    <!-- Legal advice: real (uploaded) cases -->
+    <string name="legal_advice_prototype_line">Prototype, test data only.</string>
+    <string name="legal_advice_prototype_not_sent">Prototype, test data only. Nothing is sent yet.</string>
+    <string name="legal_advice_text_only">Only text is sent: what you wrote and the details you added. Photos and recordings are not included, and neither is your exact location.</string>
+    <string name="legal_advice_text_only_left_out">%1$d photo(s), recording(s) or file(s) in these entries will not be included.</string>
+    <string name="legal_advice_sender_title">Who is sending</string>
+    <string name="legal_advice_send_without_name">Send without my name</string>
+    <string name="legal_advice_send_with_name">Include my name</string>
+    <string name="legal_advice_name_label">Your name</string>
+    <string name="legal_advice_identify_warning">Even if you don\'t include your name, what you wrote in your entries may identify you.</string>
+    <string name="legal_advice_sending">Sending…</string>
+    <string name="legal_advice_error_offline">Couldn\'t connect. Check your internet connection and try again. Nothing was sent.</string>
+    <string name="legal_advice_error_offline_short">Couldn\'t connect. Check your internet connection and try again.</string>
+    <string name="legal_advice_error_no_lawyer">No lawyer is set up to receive cases right now. Nothing was sent.</string>
+    <string name="legal_advice_error_rate">Too many requests right now. Please try again later. Nothing was sent.</string>
+    <string name="legal_advice_error_failed">Something went wrong. Nothing was sent.</string>
+    <string name="legal_advice_case_code">Case code: %1$s</string>
+    <string name="legal_advice_case_code_no_name">The lawyer sees this code, not your name.</string>
+    <string name="legal_advice_case_code_named">The lawyer sees this code and the name you included.</string>
+    <string name="legal_advice_reply_not_guaranteed">A reply is not guaranteed. You can check here whether one has arrived.</string>
+    <string name="legal_advice_check_reply">Check for reply</string>
+    <string name="legal_advice_checking">Checking…</string>
+    <string name="legal_advice_reply_none_yet">No reply yet. You can check again later.</string>
+    <string name="legal_advice_reply_failed">Couldn\'t check for a reply right now. Please try again later.</string>
+    <string name="legal_advice_reply_title">Reply from the lawyer</string>
+    <string name="legal_advice_reply_received">Received %1$s</string>
 </resources>

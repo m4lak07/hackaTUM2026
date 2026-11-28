@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1A0118" />
+    <title>Veila cases</title>
+  </head>
+  <body class="lawyer-page">
+    <nav class="top-link top-left"><a href="/">← Back to sign-up</a></nav>
+    <h1 class="brand">Veila</h1>
+    <main>
+      <header>
+        <p class="lead">Cases for the Veila lawyer. Prototype, test data only.</p>
+      </header>
+
+      <p id="status" class="banner error" role="alert" hidden></p>
+
+      <!-- 1. sign in -->
+      <form id="signin" novalidate hidden>
+        <fieldset>
+          <legend>Sign in</legend>
+          <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+        </fieldset>
+        <button type="submit">Sign in</button>
+      </form>
+
+      <!-- 2. this browser's key -->
+      <section id="setup" hidden>
+        <fieldset>
+          <legend>Set up this browser</legend>
+          <p>
+            Cases are encrypted for a key that lives only in this browser. Creating it here also publishes
+            its public half so the app can encrypt new cases for you. The private key can't be exported:
+            if you clear this site's data or use another browser, cases sent before can't be opened there.
+          </p>
+        </fieldset>
+        <button type="button" id="create-key">Create key for this browser</button>
+      </section>
+
+      <!-- 3. cases -->
+      <section id="cases" hidden>
+        <fieldset>
+          <legend>Cases</legend>
+          <p class="hint" id="cases-hint"></p>
+          <div id="case-list" class="case-list"></div>
+        </fieldset>
+        <button type="button" id="refresh" class="secondary">Refresh</button>
+      </section>
+
+      <!-- 4. one case -->
+      <section id="case" hidden>
+        <fieldset>
+          <legend id="case-title">Case</legend>
+          <div id="case-body"></div>
+        </fieldset>
+        <form id="reply" novalidate>
+          <fieldset>
+            <legend>Reply</legend>
+            <p class="hint">Encrypted in this browser before it is saved. The person sees your answer, not your name.</p>
+            <label>What the timeline documents well <textarea name="documentsWell" rows="3" maxlength="4000"></textarea></label>
+            <label>What is missing or unclear <textarea name="missingOrUnclear" rows="3" maxlength="4000"></textarea></label>
+            <label>Next steps, in order <textarea name="nextSteps" rows="3" maxlength="4000"></textarea></label>
+            <label>What can realistically be expected <textarea name="expectedOutcome" rows="3" maxlength="4000"></textarea></label>
+            <label>Where to get further free help <textarea name="furtherHelp" rows="3" maxlength="4000"></textarea></label>
+          </fieldset>
+          <p id="reply-state" class="hint"></p>
+          <button type="submit" id="send-reply">Save encrypted reply</button>
+        </form>
+        <button type="button" id="back" class="secondary">Back to cases</button>
+      </section>
+
+      <button type="button" id="signout" class="secondary" hidden>Sign out</button>
+    </main>
+    <script type="module" src="/src/lawyer/main.ts"></script>
+  </body>
+</html>

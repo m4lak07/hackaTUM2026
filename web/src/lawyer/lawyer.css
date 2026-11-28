@@ -1,0 +1,43 @@
+/* Lawyer page additions to style.css (same glass card, no animated background). */
+.lawyer-page textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  resize: vertical;
+}
+.lawyer-page textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px var(--focus); }
+.lawyer-page h3 { margin: 20px 0 8px; font-size: 1rem; }
+.lawyer-page button.secondary {
+  margin-top: 12px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--field-border);
+  box-shadow: none;
+}
+.case-list { display: grid; gap: 10px; }
+.case-item {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.case-item:hover { transform: none; background: var(--field-focus); }
+.case-code { font-weight: 650; letter-spacing: 0.04em; }
+.case-meta { color: var(--text-soft); font-weight: 400; font-size: 0.9rem; }
+.case-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry { padding: 12px 0; border-top: 1px solid var(--line); }
+.entry-head { margin: 0 0 4px; font-weight: 600; }
+.entry p { margin: 0 0 4px; }

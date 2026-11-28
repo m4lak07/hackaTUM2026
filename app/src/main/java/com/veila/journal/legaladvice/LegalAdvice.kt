@@ -45,7 +45,17 @@ data class LegalAdviceRequest(
     val envelopeCiphertextBase64: String,
     val wrappedKeyBase64: String,
     val answer: LegalAdviceAnswer? = null,
+    /** Set only when the case was really uploaded (see LegalAdviceApi). */
+    val caseCode: String? = null,
+    /** Unguessable per-case secret; the server keeps only its SHA-256. Needed to fetch the reply. */
+    val replySecret: String? = null,
+    /** The AES key the reply is encrypted with (also inside the encrypted case for the lawyer). */
+    val replyKeyBase64: String? = null,
+    val sentWithName: Boolean = false,
 ) {
+    /** Uploaded to the real case server, as opposed to the earlier on-device demo. */
+    val isUploaded: Boolean get() = caseCode != null && replySecret != null && replyKeyBase64 != null
+
     /** Withdrawing is possible before AND after the lawyer opens it (brief §4) - after that the
      *  UI must honestly say records may have to be kept, not hide the option. Once answered or
      *  already withdrawn there is nothing left to withdraw. */

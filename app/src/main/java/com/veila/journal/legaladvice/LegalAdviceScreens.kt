@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -18,6 +19,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,17 +37,26 @@ import com.veila.journal.EntryType
 import com.veila.journal.chain.ChainRecord
 import com.veila.ui.AppScaffold
 
-/** The mandated "nothing real happens here yet" banner. Shown on every screen of this flow. */
+/** Small prototype note on every screen of this flow. "Nothing is sent yet" only while the app
+ *  is not connected to the case server (then it really sends nothing). */
 @Composable
-private fun DemoBanner() {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-        Text(
-            stringResource(R.string.legal_advice_demo_banner),
-            Modifier.padding(12.dp),
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
+private fun DemoBanner(connected: Boolean) {
+    Text(
+        stringResource(if (connected) R.string.legal_advice_prototype_line else R.string.legal_advice_prototype_not_sent),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
+
+@Composable
+private fun failureText(failure: ApiFailure): String = stringResource(
+    when (failure) {
+        ApiFailure.OFFLINE -> R.string.legal_advice_error_offline
+        ApiFailure.NO_LAWYER_KEY -> R.string.legal_advice_error_no_lawyer
+        ApiFailure.RATE_LIMITED -> R.string.legal_advice_error_rate
+        ApiFailure.FAILED -> R.string.legal_advice_error_failed
+    }
+)
 
 @Composable
 private fun entryTypeLabel(type: EntryType): String = stringResource(
@@ -77,13 +88,13 @@ fun LegalAdviceUnavailableScreen(onSeeHelp: () -> Unit, onBack: () -> Unit, onQu
 
 /** Screen 1 of 3: what happens, what's sent, who can read it, the emergency note. */
 @Composable
-fun LegalAdviceIntroScreen(onContinue: () -> Unit, onEmergency: () -> Unit, onBack: () -> Unit, onQuickExit: () -> Unit) {
+fun LegalAdviceIntroScreen(connected: Boolean, onContinue: () -> Unit, onEmergency: () -> Unit, onBack: () -> Unit, onQuickExit: () -> Unit) {
     AppScaffold(stringResource(R.string.legal_advice), onQuickExit, onBack) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            DemoBanner()
+            DemoBanner(connected)
             Text(stringResource(R.string.legal_advice_intro_body1))
             Text(stringResource(R.string.legal_advice_intro_body2))
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
@@ -113,6 +124,14 @@ fun LegalAdviceSelectScreen(
     conflictNames: String,
     reviewing: Boolean,
     sending: Boolean,
+    connected: Boolean,
+    includeName: Boolean,
+    senderName: String,
+    filesLeftOut: Int,
+    sendError: ApiFailure?,
+    canSend: Boolean,
+    onIncludeNameChange: (Boolean) -> Unit,
+    onSenderNameChange: (String) -> Unit,
     onToggle: (String) -> Unit,
     onSelectAll: () -> Unit,
     onQuestionChange: (String) -> Unit,
@@ -129,7 +148,7 @@ fun LegalAdviceSelectScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            DemoBanner()
+            DemoBanner(connected)
             if (reviewing) {
                 Text(
                     stringResource(R.string.legal_advice_review_entries_count, selectedIds.size),
@@ -147,12 +166,52 @@ fun LegalAdviceSelectScreen(
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
+                if (connected) {
+                    Text(stringResource(R.string.legal_advice_text_only), style = MaterialTheme.typography.bodyMedium)
+                    if (filesLeftOut > 0) {
+                        Text(stringResource(R.string.legal_advice_text_only_left_out, filesLeftOut), style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text(stringResource(R.string.legal_advice_sender_title), style = MaterialTheme.typography.titleSmall)
+                    Row(
+                        Modifier.fillMaxWidth().selectable(!includeName, role = Role.RadioButton) { onIncludeNameChange(false) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = !includeName, onClick = null)
+                        Text(stringResource(R.string.legal_advice_send_without_name), Modifier.padding(start = 8.dp))
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().selectable(includeName, role = Role.RadioButton) { onIncludeNameChange(true) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = includeName, onClick = null)
+                        Text(stringResource(R.string.legal_advice_send_with_name), Modifier.padding(start = 8.dp))
+                    }
+                    if (includeName) {
+                        OutlinedTextField(
+                            value = senderName,
+                            onValueChange = onSenderNameChange,
+                            label = { Text(stringResource(R.string.legal_advice_name_label)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                        Text(
+                            stringResource(R.string.legal_advice_identify_warning),
+                            Modifier.padding(12.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
                 Text(stringResource(R.string.legal_advice_consent_text), style = MaterialTheme.typography.bodyMedium)
+                sendError?.let {
+                    Text(failureText(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                }
                 Button(
                     onClick = onConsentSend,
-                    enabled = !sending,
+                    enabled = if (connected) canSend else !sending,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) { Text(stringResource(if (sending) R.string.journal_saving else R.string.legal_advice_consent_button)) }
+                ) { Text(stringResource(if (sending) R.string.legal_advice_sending else R.string.legal_advice_consent_button)) }
                 OutlinedButton(onClick = onCancelReview, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.legal_advice_back_to_select))
                 }
@@ -207,6 +266,10 @@ private fun statusLabelRes(status: LegalAdviceStatus): Int = when (status) {
 @Composable
 fun LegalAdviceStatusScreen(
     request: LegalAdviceRequest,
+    connected: Boolean,
+    checkingReply: Boolean,
+    replyCheck: LegalAdviceViewModel.ReplyCheck?,
+    onCheckReply: () -> Unit,
     onWithdraw: () -> Unit,
     onSimulateAdvance: () -> Unit,
     onBack: () -> Unit,
@@ -218,14 +281,41 @@ fun LegalAdviceStatusScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            DemoBanner()
+            DemoBanner(connected && request.isUploaded)
             Text(stringResource(statusLabelRes(request.status)), style = MaterialTheme.typography.titleLarge)
 
-            if (request.status == LegalAdviceStatus.ANSWERED && request.answer != null) {
-                AnswerCard(request.answer)
+            if (request.isUploaded) {
+                Text(stringResource(R.string.legal_advice_case_code, request.caseCode!!), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(if (request.sentWithName) R.string.legal_advice_case_code_named else R.string.legal_advice_case_code_no_name),
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
 
-            if (request.canWithdraw) {
+            if (request.status == LegalAdviceStatus.ANSWERED && request.answer != null) {
+                AnswerCard(request.answer, real = request.isUploaded)
+            } else if (request.isUploaded) {
+                Text(stringResource(R.string.legal_advice_reply_not_guaranteed), style = MaterialTheme.typography.bodyMedium)
+                replyCheck?.let {
+                    Text(
+                        stringResource(
+                            when (it) {
+                                LegalAdviceViewModel.ReplyCheck.NONE_YET -> R.string.legal_advice_reply_none_yet
+                                LegalAdviceViewModel.ReplyCheck.OFFLINE -> R.string.legal_advice_error_offline_short
+                                LegalAdviceViewModel.ReplyCheck.FAILED -> R.string.legal_advice_reply_failed
+                            }
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                Button(onClick = onCheckReply, enabled = !checkingReply, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    Text(stringResource(if (checkingReply) R.string.legal_advice_checking else R.string.legal_advice_check_reply))
+                }
+            }
+
+            // Withdraw and the demo status buttons belong to the on-device demo only: an uploaded
+            // case can't be withdrawn from the server in this prototype, so the button is not shown.
+            if (request.canWithdraw && !request.isUploaded) {
                 if (request.status == LegalAdviceStatus.OPENED) {
                     Text(stringResource(R.string.legal_advice_withdraw_after_opened), style = MaterialTheme.typography.bodySmall)
                 }
@@ -234,7 +324,7 @@ fun LegalAdviceStatusScreen(
                 }
             }
 
-            when (request.status) {
+            if (!request.isUploaded) when (request.status) {
                 LegalAdviceStatus.SENT -> Button(onClick = onSimulateAdvance, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.legal_advice_simulate_to_opened))
                 }
@@ -268,22 +358,28 @@ fun LegalAdviceStatusScreen(
 }
 
 @Composable
-private fun AnswerCard(answer: LegalAdviceAnswer) {
+private fun AnswerCard(answer: LegalAdviceAnswer, real: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-            Text(
-                stringResource(R.string.legal_advice_answer_placeholder_banner),
-                Modifier.padding(12.dp),
-                style = MaterialTheme.typography.titleSmall,
-            )
+        if (real) {
+            Text(stringResource(R.string.legal_advice_reply_title), style = MaterialTheme.typography.titleMedium)
+        } else {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+                Text(
+                    stringResource(R.string.legal_advice_answer_placeholder_banner),
+                    Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
         }
         LabeledAnswerText(R.string.legal_advice_answer_documents_well_label, answer.documentsWell)
         LabeledAnswerText(R.string.legal_advice_answer_missing_label, answer.missingOrUnclear)
         LabeledAnswerText(R.string.legal_advice_answer_next_steps_label, answer.nextSteps)
         LabeledAnswerText(R.string.legal_advice_answer_outcome_label, answer.expectedOutcome)
         LabeledAnswerText(R.string.legal_advice_answer_further_help_label, answer.furtherHelp)
+        // Users never see the lawyer's name: real replies show only the date.
         Text(
-            stringResource(R.string.legal_advice_answer_signature, answer.lawyerName, answer.barChamber, answer.dateIso),
+            if (answer.lawyerName.isBlank()) stringResource(R.string.legal_advice_reply_received, answer.dateIso.take(10))
+            else stringResource(R.string.legal_advice_answer_signature, answer.lawyerName, answer.barChamber, answer.dateIso),
             style = MaterialTheme.typography.bodySmall,
         )
     }
@@ -291,6 +387,7 @@ private fun AnswerCard(answer: LegalAdviceAnswer) {
 
 @Composable
 private fun LabeledAnswerText(labelRes: Int, value: String) {
+    if (value.isBlank()) return
     Column {
         Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall)
         Text(value)

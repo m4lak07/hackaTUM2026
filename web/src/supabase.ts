@@ -20,6 +20,10 @@ export const secretKeyRejected = !!anonKey && isSecretKey(anonKey);
 export const supabaseConfigured =
   !!url && !!anonKey && !url.includes("your-project") && !anonKey.includes("your-") && !secretKeyRejected;
 
+/** For the lawyer page, which needs its own client with a persisted sign-in session. */
+export const supabaseUrl = supabaseConfigured ? url! : null;
+export const supabaseKey = supabaseConfigured ? anonKey! : null;
+
 export const supabase: SupabaseClient | null = supabaseConfigured
   ? createClient(url!, anonKey!, { auth: { persistSession: false, autoRefreshToken: false } })
   : null;

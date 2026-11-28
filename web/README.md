@@ -17,8 +17,8 @@ are shown as "Coming soon".
 
 Supabase dashboard → **Table Editor** → `helpers`. New rows have `status = pending`.
 Check the registration with the registering authority, then set `status` to `verified` or
-`rejected`. `verified_at` fills in automatically. Only verified rows whose owner consented are
-returned by `public_helpers(region)`, and only the public fields (no registration number).
+`rejected`. `verified_at` fills in automatically. Lawyers are never shown to app users:
+`public_helpers` is not callable from the API (`supabase/revoke_public_helpers.sql`).
 
 ## Opening another city
 
@@ -49,3 +49,18 @@ returned by `public_helpers(region)`, and only the public fields (no registratio
 `src/background/fluid.ts` is adapted from
 [WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) by Pavel Dobryakov
 (MIT licence, kept at the top of the file). The gradient blobs in `src/background/blobs.ts` are our own.
+
+## Lawyer cases (prototype)
+
+`lawyer.html` is the demo lawyer's page: sign in with Supabase Auth (account created by the team,
+public sign-ups off), create a key for this browser, read cases from the app and save a reply.
+
+- Setup: run `supabase/cases.sql`, then `insert into public.lawyers (user_id) values ('<user id>');`
+- The private key is generated in the browser, stored there as a non-extractable key, and never
+  uploaded. Clearing the site data loses it; cases encrypted for it can't be opened any more.
+- The app encrypts text-only cases with the lawyer's public key (`LegalAdviceEnvelope`), uploads
+  ciphertext only, and fetches the encrypted reply with a per-case secret ("Check for reply").
+- `src/lawyer/envelope.ts` is the browser side of the app's envelope format; `crypto-check/` proves
+  Kotlin and the browser can open each other's ciphertext.
+- `npm run test:db` also runs `supabase/cases_test.sql` (anon, a non-lawyer account and another
+  lawyer can't read cases or replies).
