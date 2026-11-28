@@ -1,20 +1,9 @@
 package com.veila
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.veila.decoy.onSwipeUp
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +16,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.veila.core.LOCATION_PERMISSIONS
 import com.veila.core.LocationHelper
 import com.veila.decoy.CalculatorLanding
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.veila.decoy.onSwipeUp
 import com.veila.emergency.ContactChannel
 import com.veila.emergency.ContactEditScreen
 import com.veila.emergency.EmergencyScreen
@@ -44,6 +43,12 @@ import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.LegalGateScreen
 import com.veila.journal.chain.ExportScreen
+import com.veila.journal.legaladvice.LegalAdviceIntroScreen
+import com.veila.journal.legaladvice.LegalAdviceSelectScreen
+import com.veila.journal.legaladvice.LegalAdviceStatus
+import com.veila.journal.legaladvice.LegalAdviceStatusScreen
+import com.veila.journal.legaladvice.LegalAdviceUnavailableScreen
+import com.veila.journal.legaladvice.LegalAdviceViewModel
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
@@ -53,6 +58,7 @@ import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoRepository
 import com.veila.legal.LegalTopic
 import com.veila.legal.LegalInfoScreen
+import com.veila.legal.LegalTabScreen
 import com.veila.onboarding.FirstRunNote
 import com.veila.region.Region
 import com.veila.region.RegionIntents
@@ -60,15 +66,14 @@ import com.veila.region.RegionNumbers
 import com.veila.region.RegionPickerScreen
 import com.veila.region.RegionViewModel
 import com.veila.settings.SettingsScreen
-import com.veila.ui.LocalMainNav
-import com.veila.ui.MainNav
-import com.veila.ui.MainTab
+import com.veila.ui.MainShell
+import com.veila.ui.ShellTab
 import com.veila.ui.rememberIntentLauncher
 import kotlinx.coroutines.launch
 
 /**
- * Glue between state and screens: picks the screen for [AppViewModel.screen] and wires
- * ViewModel state and functions into it. Screens themselves hold no logic.
+ * Glue between state and screens. Main screens are framed by [MainShell] (logo, settings and
+ * the bottom bar); the calculator, first-run note and place picker stand alone.
  */
 @Composable
 fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
@@ -83,37 +88,40 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         label = "calculator-swipe",
     ) { screen ->
         if (screen == Screen.CALCULATOR) {
-            Screens(vm, screen, onQuickExit)
+            AppScreens(vm, screen, onQuickExit)
         } else {
             // Swiping up from the bottom of any app screen goes back to the calculator.
             Box(Modifier.fillMaxSize().onSwipeUp(fromBottom = 120.dp, distance = 80.dp, onSwipeUp = onQuickExit)) {
-                Frame(vm, screen, onQuickExit)
+                Framed(vm, screen, onQuickExit)
             }
         }
     }
 }
 
 @Composable
-private fun Frame(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
-    val region: RegionViewModel = viewModel()
-    // The bottom bar shows inside the main app; not during first run or the first, mandatory place pick.
-    val nav = when {
-        screen == Screen.FIRST_RUN -> null
-        screen == Screen.REGION_PICKER && region.region == null -> null
-        else -> MainNav(
-            selected = tabOf(screen, vm.contactReturn),
+private fun Framed(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
+    val tab = screen.shellTab(vm.contactReturn)
+    if (tab == null) {
+        AppScreens(vm, screen, onQuickExit)
+    } else {
+        MainShell(
+            selected = tab,
             onSelect = { vm.go(it.rootScreen()) },
-            isTabRoot = screen in TAB_ROOTS,
-        )
+            onQuickExit = onQuickExit,
+        ) { AppScreens(vm, screen, onQuickExit) }
     }
-    CompositionLocalProvider(LocalMainNav provides nav) { Screens(vm, screen, onQuickExit) }
 }
 
-/** [screen] is passed in (not read from [vm]) so the outgoing side of the animation keeps its content. */
+/**
+ * Picks the screen for [AppViewModel.screen] and wires ViewModel state and functions into it.
+ * Screens themselves hold no logic.
+ */
 @Composable
-private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
-    // The Journal page is the landing page; the other main pages go back to it.
+private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
+    // "Home" is the Evidence section, the middle of the bottom bar.
     val home = { vm.go(Screen.JOURNAL) }
+    val toLegalTab = { vm.go(Screen.LEGAL_TAB) }
+    // [screen] is passed in (not read from vm) so the outgoing side of the animation keeps its content.
     when (screen) {
         Screen.FIRST_RUN -> FirstRunNote(onDone = vm::firstRunDone)
 
@@ -123,6 +131,31 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
             onKey = vm::calculatorKey,
             onSwipeUp = if (vm.swipeEntryEnabled) vm::swipeEnter else null,
         )
+
+        // Older entry points still say HOME; it is the Evidence section now.
+        Screen.HOME -> LaunchedEffect(Unit) { vm.go(Screen.JOURNAL) }
+
+        // The Law tab's own landing page: general info on top, personal advice from a real
+        // lawyer on the bottom - see LegalTabScreen.
+        Screen.LEGAL_TAB -> {
+            val region: RegionViewModel = viewModel()
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { legalAdvice.load() }
+            BackHandler(onBack = home)
+            LegalTabScreen(
+                onGeneralInfo = { vm.go(Screen.LEGAL_INFO) },
+                onPersonalAdvice = {
+                    when {
+                        region.region != Region.DE -> vm.go(Screen.LEGAL_ADVICE_UNAVAILABLE)
+                        legalAdvice.request?.status?.let { it != LegalAdviceStatus.WITHDRAWN } == true ->
+                            vm.go(Screen.LEGAL_ADVICE_STATUS)
+                        else -> vm.go(Screen.LEGAL_ADVICE_INTRO)
+                    }
+                },
+                onBack = home,
+                onQuickExit = onQuickExit,
+            )
+        }
 
         Screen.SETTINGS -> {
             val region: RegionViewModel = viewModel()
@@ -151,7 +184,7 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
                 },
                 onSaveMessage = em::saveMessage,
                 onResetMessage = em::resetMessage,
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -159,6 +192,7 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
+            // The Evidence section is the start page: back from here leaves, like the old landing page.
             BackHandler(onBack = onQuickExit)
             JournalScreen(
                 entries = journal.entries,
@@ -172,7 +206,7 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
                 onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
                 onExport = { journal.startExport(); vm.go(Screen.JOURNAL_EXPORT) },
                 onDelete = { journal.deleteChainEntry(it) },
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -196,14 +230,14 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
             val context = LocalContext.current
             val info = remember(region.region) { loadLegalInfo(context, region.region) }
             val launch = rememberIntentLauncher(vm::markHandoff)
-            BackHandler(onBack = home)
+            BackHandler(onBack = toLegalTab)
             LegalInfoScreen(
                 region = region.region,
                 info = info,
                 numbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
                 onCallNumber = { launch(RegionIntents.dial(it)) },
-                onBack = home,
+                onBack = toLegalTab,
                 onQuickExit = onQuickExit,
             )
         }
@@ -438,7 +472,7 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
                 onDial = { launch(em.dial(it)) },
                 onSms = { em.messageContact(ContactChannel.SMS, launch) },
                 onEditContact = { em.startEdit(); vm.goContact(Screen.EMERGENCY) },
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -464,7 +498,7 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
             HelpCategoriesScreen(
                 onCategory = { help.open(it); vm.go(Screen.HELP_CATEGORY) },
                 onRegisterInfo = { vm.go(Screen.REGISTER_INFO) },
-                onBack = home,
+                onBack = null,
                 onQuickExit = onQuickExit,
             )
         }
@@ -519,29 +553,72 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
             BackHandler(onBack = toHelp)
             RegisterInfoScreen(onBack = toHelp, onQuickExit = onQuickExit)
         }
+
+        Screen.LEGAL_ADVICE_UNAVAILABLE -> {
+            BackHandler(onBack = toLegalTab)
+            LegalAdviceUnavailableScreen(
+                onSeeHelp = { vm.go(Screen.HELP) },
+                onBack = toLegalTab,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_ADVICE_INTRO -> {
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            BackHandler(onBack = toLegalTab)
+            LegalAdviceIntroScreen(
+                onContinue = { legalAdvice.startNewRequest(); vm.go(Screen.LEGAL_ADVICE_SELECT) },
+                onEmergency = { vm.go(Screen.EMERGENCY) },
+                onBack = toLegalTab,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_ADVICE_SELECT -> {
+            val journal: JournalViewModel = viewModel()
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { journal.load() }
+            val toIntro = { vm.go(Screen.LEGAL_ADVICE_INTRO) }
+            // While reviewing, back returns to selecting rather than leaving the flow.
+            BackHandler(onBack = if (legalAdvice.reviewing) legalAdvice::cancelReview else toIntro)
+            LegalAdviceSelectScreen(
+                entries = journal.visibleChainEntries(),
+                selectedIds = legalAdvice.selectedIds,
+                question = legalAdvice.question,
+                conflictNames = legalAdvice.conflictNames,
+                reviewing = legalAdvice.reviewing,
+                sending = legalAdvice.sending,
+                onToggle = legalAdvice::toggleSelect,
+                onSelectAll = { legalAdvice.selectAll(journal.visibleChainEntries().map { it.id }) },
+                onQuestionChange = legalAdvice::onQuestionChange,
+                onConflictNamesChange = legalAdvice::onConflictNamesChange,
+                onReview = legalAdvice::startReview,
+                onCancelReview = legalAdvice::cancelReview,
+                onConsentSend = {
+                    legalAdvice.send(journal.visibleChainEntries(), journal::readContent) {
+                        vm.go(Screen.LEGAL_ADVICE_STATUS)
+                    }
+                },
+                onBack = toIntro,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.LEGAL_ADVICE_STATUS -> {
+            val legalAdvice: LegalAdviceViewModel = viewModel()
+            LaunchedEffect(Unit) { legalAdvice.load() }
+            BackHandler(onBack = toLegalTab)
+            legalAdvice.request?.let { req ->
+                LegalAdviceStatusScreen(
+                    request = req,
+                    onWithdraw = legalAdvice::withdraw,
+                    onSimulateAdvance = legalAdvice::simulateAdvanceStatus,
+                    onBack = toLegalTab,
+                    onQuickExit = onQuickExit,
+                )
+            }
+        }
     }
-}
-
-private const val SWIPE_MS = 90
-
-private val TAB_ROOTS = setOf(Screen.SETTINGS, Screen.EMERGENCY, Screen.JOURNAL, Screen.HELP, Screen.LEGAL_INFO)
-
-private fun MainTab.rootScreen(): Screen = when (this) {
-    MainTab.SETTINGS -> Screen.SETTINGS
-    MainTab.EMERGENCY -> Screen.EMERGENCY
-    MainTab.JOURNAL -> Screen.JOURNAL
-    MainTab.HELP -> Screen.HELP
-    MainTab.LEGAL -> Screen.LEGAL_INFO
-}
-
-/** Which bottom-bar page a screen belongs to. */
-private fun tabOf(screen: Screen, contactReturn: Screen): MainTab = when (screen) {
-    Screen.SETTINGS, Screen.REGION_PICKER -> MainTab.SETTINGS
-    Screen.EMERGENCY -> MainTab.EMERGENCY
-    Screen.HELP, Screen.HELP_CATEGORY, Screen.HELP_MAP, Screen.REGISTER_INFO -> MainTab.HELP
-    Screen.LEGAL_INFO -> MainTab.LEGAL
-    Screen.CONTACT -> if (contactReturn == Screen.CONTACT) MainTab.JOURNAL else tabOf(contactReturn, contactReturn)
-    else -> MainTab.JOURNAL
 }
 
 private fun EntryType.captureScreen(): Screen = when (this) {
@@ -554,3 +631,27 @@ private fun EntryType.captureScreen(): Screen = when (this) {
 
 private fun loadLegalInfo(context: android.content.Context, region: Region?): LegalInfo =
     region?.let { LegalInfoRepository(context).load(it) } ?: LegalInfo()
+
+/** Which shell section a screen belongs to; null for screens shown without the shell. */
+private fun Screen.shellTab(contactReturn: Screen): ShellTab? = when (this) {
+    Screen.FIRST_RUN, Screen.CALCULATOR, Screen.REGION_PICKER -> null
+    Screen.SETTINGS -> ShellTab.SETTINGS
+    Screen.LEGAL_TAB, Screen.LEGAL_INFO, Screen.LEGAL_ADVICE_UNAVAILABLE, Screen.LEGAL_ADVICE_INTRO,
+    Screen.LEGAL_ADVICE_SELECT, Screen.LEGAL_ADVICE_STATUS -> ShellTab.EXPERT
+    Screen.EMERGENCY -> ShellTab.EMERGENCY
+    Screen.CONTACT -> if (contactReturn == Screen.EMERGENCY) ShellTab.EMERGENCY else ShellTab.EVIDENCE
+    Screen.HELP, Screen.HELP_CATEGORY, Screen.HELP_MAP, Screen.REGISTER_INFO -> ShellTab.MAP
+    Screen.HOME, Screen.JOURNAL, Screen.ENTRY_TYPE, Screen.ENTRY_LEGAL_GATE, Screen.ENTRY_NOTE,
+    Screen.ENTRY_IMPORT, Screen.ENTRY_PHOTO, Screen.ENTRY_AUDIO, Screen.ENTRY_MEDICAL,
+    Screen.JOURNAL_SHARE, Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
+}
+
+private const val SWIPE_MS = 90
+
+private fun ShellTab.rootScreen(): Screen = when (this) {
+    ShellTab.EXPERT -> Screen.LEGAL_TAB
+    ShellTab.EMERGENCY -> Screen.EMERGENCY
+    ShellTab.EVIDENCE -> Screen.JOURNAL
+    ShellTab.MAP -> Screen.HELP
+    ShellTab.SETTINGS -> Screen.SETTINGS
+}

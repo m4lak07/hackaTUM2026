@@ -36,6 +36,8 @@ import com.veila.region.RegionNumber
 import com.veila.ui.AppScaffold
 import com.veila.ui.theme.AppShape
 import com.veila.ui.theme.AppText
+import com.veila.ui.theme.VeilaColors
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun EmergencyScreen(
@@ -47,7 +49,7 @@ fun EmergencyScreen(
     onSms: () -> Unit,
     onEditMessage: () -> Unit,
     onEditContact: () -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onQuickExit: () -> Unit,
 ) {
     AppScaffold(stringResource(R.string.emergency), onQuickExit, onBack) { padding ->
@@ -105,7 +107,7 @@ private fun BigButton(label: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         shape = AppShape.tile,
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+        colors = ButtonDefaults.buttonColors(containerColor = VeilaColors.Emergency, contentColor = Color.White),
         modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
     ) {
         Text(label, style = AppText.homeTile)

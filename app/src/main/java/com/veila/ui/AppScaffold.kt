@@ -1,56 +1,33 @@
 package com.veila.ui
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.veila.R
-import com.veila.ui.theme.EmergencyRed
 
 /**
- * The five main pages. The first four are in the bottom bar in this order (left to right),
- * followed by the calculator button; Settings sits top-right.
- */
-enum class MainTab(@param:DrawableRes val icon: Int, @param:StringRes val label: Int) {
-    LEGAL(R.drawable.ic_nav_legal, R.string.legal_info),
-    EMERGENCY(R.drawable.ic_nav_emergency, R.string.emergency),
-    JOURNAL(R.drawable.ic_nav_add_entry, R.string.journal),
-    HELP(R.drawable.ic_nav_location, R.string.help),
-    SETTINGS(R.drawable.ic_nav_settings, R.string.settings),
-}
-
-/**
- * Bottom-bar state for the current screen. [isTabRoot] is true on the five main pages,
- * which show no title or back arrow. Null (no bottom bar) on screens outside the main app,
- * such as the mandatory first place pick.
- */
-data class MainNav(val selected: MainTab, val onSelect: (MainTab) -> Unit, val isTabRoot: Boolean)
-
-val LocalMainNav = staticCompositionLocalOf<MainNav?> { null }
-
-/**
- * Shared screen frame: logo top-left, Settings top-right, the main pages and the calculator
- * button (quick exit to the calculator) at the bottom. Deeper screens add a back arrow and title.
+ * Shared screen frame: title, optional back arrow, and the always-visible quick exit button.
+ * Inside [MainShell] the shell already has the logo, settings and exit, so this only draws a
+ * slim page title (with the back arrow) on the shell's page colour.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,71 +37,57 @@ fun AppScaffold(
     onBack: (() -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val nav = LocalMainNav.current
+    if (LocalInShell.current) {
+        Scaffold(
+            containerColor = Color.Transparent,
+            contentWindowInsets = WindowInsets(0),
+            topBar = { ShellPageTitle(title, onBack) },
+            content = content,
+        )
+        return
+    }
     Scaffold(
         topBar = {
-            Column {
-                TopAppBar(
-                    title = {
-                        Image(
-                            painterResource(R.drawable.veila_logo),
-                            contentDescription = stringResource(R.string.app_name),
-                            modifier = Modifier.height(32.dp),
-                        )
-                    },
-                    actions = {
-                        if (nav != null) {
-                            IconButton(onClick = { nav.onSelect(MainTab.SETTINGS) }) {
-                                Icon(painterResource(MainTab.SETTINGS.icon), stringResource(MainTab.SETTINGS.label))
-                            }
-                        } else {
-                            // No bottom bar here (first place pick): keep the way out to the calculator.
-                            IconButton(onClick = onQuickExit) { CalculatorIcon() }
+            TopAppBar(
+                title = { Text(title) },
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
                         }
-                    },
-                )
-                if (nav?.isTabRoot != true && onBack != null) {
-                    TopAppBar(
-                        title = { Text(title) },
-                        navigationIcon = {
-                            IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
-                            }
-                        },
-                        windowInsets = WindowInsets(0),
-                    )
-                }
-            }
-        },
-        bottomBar = {
-            if (nav != null) {
-                NavigationBar {
-                    MainTab.entries.filter { it != MainTab.SETTINGS }.forEach { tab ->
-                        NavigationBarItem(
-                            selected = tab == nav.selected,
-                            onClick = { nav.onSelect(tab) },
-                            icon = {
-                                Icon(
-                                    painterResource(tab.icon), stringResource(tab.label),
-                                    tint = if (tab == MainTab.EMERGENCY) EmergencyRed else LocalContentColor.current,
-                                )
-                            },
-                            alwaysShowLabel = false,
-                        )
                     }
-                    NavigationBarItem(
-                        selected = false,
-                        onClick = onQuickExit,
-                        icon = { CalculatorIcon() },
-                        alwaysShowLabel = false,
-                    )
-                }
-            }
+                },
+                actions = {
+                    FilledTonalButton(onClick = onQuickExit) { Text(stringResource(R.string.quick_exit)) }
+                },
+            )
         },
         content = content,
     )
 }
 
 @Composable
-private fun CalculatorIcon() =
-    Icon(painterResource(R.drawable.ic_calculator), stringResource(R.string.calculator))
+private fun ShellPageTitle(title: String, onBack: (() -> Unit)?) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .padding(start = if (onBack != null) 4.dp else 20.dp, end = 20.dp, top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (onBack != null) {
+            IconButton(onClick = onBack) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    stringResource(R.string.back),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.secondary,
+        )
+    }
+}

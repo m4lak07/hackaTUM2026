@@ -44,9 +44,7 @@ fun LegalGateScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SafetyNoticeCard()
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Column(Modifier.padding(16.dp)) { LegalInfoBody(info, onOpenSource, only = topic) }
-            }
+            LegalInfoBody(info, onOpenSource, only = topic)
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.legal_gate_continue))
             }

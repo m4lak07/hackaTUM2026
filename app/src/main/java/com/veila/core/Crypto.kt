@@ -77,6 +77,30 @@ object KeystoreKeys {
         )
         return gen.generateKeyPair()
     }
+
+    /**
+     * An RSA-OAEP key pair, private half non-exportable in the Keystore. Used by the
+     * legal-advice feature to stand in for a lawyer's own key pair: in production this would be
+     * generated and held by the lawyer-facing backend, never on a user's device. There is no
+     * backend in this prototype, so this is a DEMO-only stand-in that makes the envelope
+     * encryption real and round-trippable without inventing a server.
+     */
+    fun getOrCreateEncryptionKeyPair(alias: String): KeyPair {
+        val ks = KeyStore.getInstance(PROVIDER).apply { load(null) }
+        (ks.getEntry(alias, null) as? KeyStore.PrivateKeyEntry)?.let {
+            return KeyPair(it.certificate.publicKey, it.privateKey)
+        }
+        val gen = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_RSA, PROVIDER)
+        gen.initialize(
+            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_ECB)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_RSA_OAEP)
+                .setDigests(KeyProperties.DIGEST_SHA256)
+                .setKeySize(2048)
+                .build()
+        )
+        return gen.generateKeyPair()
+    }
 }
 
 /** SHA256withECDSA over a Keystore-backed (or any) EC key pair. */

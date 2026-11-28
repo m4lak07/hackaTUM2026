@@ -57,7 +57,7 @@ fun SettingsScreen(
     onSaveMessage: () -> Unit,
     onResetMessage: () -> Unit,
 
-    onBack: () -> Unit,
+    onBack: (() -> Unit)? = null,
     onQuickExit: () -> Unit,
 ) {
     AppScaffold(stringResource(R.string.settings), onQuickExit, onBack) { padding ->

@@ -7,3 +7,9 @@ local.properties
 *.iml
 .DS_Store
 captures/
+
+# web sign-up site
+web/node_modules/
+web/dist/
+web/.env.local
+web/.env*.local

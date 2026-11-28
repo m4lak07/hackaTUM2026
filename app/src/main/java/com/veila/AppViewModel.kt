@@ -18,10 +18,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 enum class Screen {
-    FIRST_RUN, CALCULATOR, SETTINGS, JOURNAL,
-    REGION_PICKER, LEGAL_INFO, ENTRY_TYPE, ENTRY_LEGAL_GATE,
+    FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL,
+    REGION_PICKER, LEGAL_TAB, LEGAL_INFO, ENTRY_TYPE, ENTRY_LEGAL_GATE,
     ENTRY_NOTE, ENTRY_IMPORT, ENTRY_PHOTO, ENTRY_AUDIO, ENTRY_MEDICAL,
     EMERGENCY, CONTACT, JOURNAL_SHARE, JOURNAL_EXPORT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
+    LEGAL_ADVICE_UNAVAILABLE, LEGAL_ADVICE_INTRO, LEGAL_ADVICE_SELECT, LEGAL_ADVICE_STATUS,
 }
 
 /** Navigation, the calculator disguise and the PIN. Feature state lives in each feature's own ViewModel. */
@@ -74,7 +75,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         go(Screen.ENTRY_LEGAL_GATE)
     }
 
-    /** Choosing a place is mandatory, right after the first-run note, before the Journal page. */
+    /** Choosing a place is mandatory, right after the first-run note, before Home. */
     fun firstRunDone() {
         settings.firstRunNoteSeen = true
         goRegionPicker(Screen.JOURNAL)

@@ -1,0 +1,298 @@
+package com.veila.journal.legaladvice
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.veila.R
+import com.veila.journal.EntryType
+import com.veila.journal.chain.ChainRecord
+import com.veila.ui.AppScaffold
+
+/** The mandated "nothing real happens here yet" banner. Shown on every screen of this flow. */
+@Composable
+private fun DemoBanner() {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+        Text(
+            stringResource(R.string.legal_advice_demo_banner),
+            Modifier.padding(12.dp),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+@Composable
+private fun entryTypeLabel(type: EntryType): String = stringResource(
+    when (type) {
+        EntryType.NOTE -> R.string.timeline_type_note
+        EntryType.IMPORT -> R.string.timeline_type_import
+        EntryType.PHOTO -> R.string.timeline_type_photo
+        EntryType.AUDIO -> R.string.timeline_type_audio
+        EntryType.MEDICAL -> R.string.timeline_type_medical
+    }
+)
+
+/** Region isn't Germany: no backend/selection flow exists for other places yet. */
+@Composable
+fun LegalAdviceUnavailableScreen(onSeeHelp: () -> Unit, onBack: () -> Unit, onQuickExit: () -> Unit) {
+    AppScaffold(stringResource(R.string.legal_advice), onQuickExit, onBack) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.legal_advice_unavailable_title), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.legal_advice_unavailable_body))
+            Button(onClick = onSeeHelp, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.legal_advice_unavailable_help))
+            }
+        }
+    }
+}
+
+/** Screen 1 of 3: what happens, what's sent, who can read it, the emergency note. */
+@Composable
+fun LegalAdviceIntroScreen(onContinue: () -> Unit, onEmergency: () -> Unit, onBack: () -> Unit, onQuickExit: () -> Unit) {
+    AppScaffold(stringResource(R.string.legal_advice), onQuickExit, onBack) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            DemoBanner()
+            Text(stringResource(R.string.legal_advice_intro_body1))
+            Text(stringResource(R.string.legal_advice_intro_body2))
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.legal_advice_intro_body3))
+                    TextButton(onClick = onEmergency) { Text(stringResource(R.string.legal_advice_intro_emergency_link)) }
+                }
+            }
+            Text(stringResource(R.string.legal_advice_intro_medical_note), style = MaterialTheme.typography.bodySmall)
+            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.legal_advice_intro_continue))
+            }
+        }
+    }
+}
+
+/**
+ * Screen 2 of 3: select entries, an optional question and conflict-check names, then an
+ * internal review step with the exact summary of what will be sent and the explicit consent
+ * tap - two sub-steps of one screen, per the brief's "3 screens".
+ */
+@Composable
+fun LegalAdviceSelectScreen(
+    entries: List<ChainRecord>,
+    selectedIds: Set<String>,
+    question: String,
+    conflictNames: String,
+    reviewing: Boolean,
+    sending: Boolean,
+    onToggle: (String) -> Unit,
+    onSelectAll: () -> Unit,
+    onQuestionChange: (String) -> Unit,
+    onConflictNamesChange: (String) -> Unit,
+    onReview: () -> Unit,
+    onCancelReview: () -> Unit,
+    onConsentSend: () -> Unit,
+    onBack: () -> Unit,
+    onQuickExit: () -> Unit,
+) {
+    val title = stringResource(if (reviewing) R.string.legal_advice_review_title else R.string.legal_advice_select_title)
+    AppScaffold(title, onQuickExit, if (reviewing) onCancelReview else onBack) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            DemoBanner()
+            if (reviewing) {
+                Text(
+                    stringResource(R.string.legal_advice_review_entries_count, selectedIds.size),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                entries.filter { it.id in selectedIds }.forEach { entry ->
+                    Text("• ${entryTypeLabel(entry.type)} — ${entry.deviceTimeIso}")
+                }
+                question.takeIf { it.isNotBlank() }?.let { Text(stringResource(R.string.legal_advice_review_question, it)) }
+                conflictNames.takeIf { it.isNotBlank() }?.let { Text(stringResource(R.string.legal_advice_review_names, it)) }
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                    Text(
+                        stringResource(R.string.legal_advice_confidentiality_note),
+                        Modifier.padding(12.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Text(stringResource(R.string.legal_advice_consent_text), style = MaterialTheme.typography.bodyMedium)
+                Button(
+                    onClick = onConsentSend,
+                    enabled = !sending,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) { Text(stringResource(if (sending) R.string.journal_saving else R.string.legal_advice_consent_button)) }
+                OutlinedButton(onClick = onCancelReview, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.legal_advice_back_to_select))
+                }
+            } else {
+                if (entries.isEmpty()) {
+                    Text(stringResource(R.string.legal_advice_select_empty))
+                } else {
+                    OutlinedButton(onClick = onSelectAll, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.legal_advice_select_all))
+                    }
+                    entries.forEach { entry ->
+                        val checked = entry.id in selectedIds
+                        Row(
+                            Modifier.fillMaxWidth().toggleable(checked, role = Role.Checkbox, onValueChange = { onToggle(entry.id) }),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = checked, onCheckedChange = null)
+                            Text("${entryTypeLabel(entry.type)} — ${entry.deviceTimeIso}", Modifier.padding(start = 8.dp))
+                        }
+                    }
+                }
+                OutlinedTextField(
+                    value = question,
+                    onValueChange = onQuestionChange,
+                    label = { Text(stringResource(R.string.legal_advice_question_label)) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = conflictNames,
+                    onValueChange = onConflictNamesChange,
+                    label = { Text(stringResource(R.string.legal_advice_conflict_names_label)) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(stringResource(R.string.legal_advice_conflict_names_why), style = MaterialTheme.typography.bodySmall)
+                Button(onClick = onReview, enabled = selectedIds.isNotEmpty(), modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.legal_advice_review_button))
+                }
+            }
+        }
+    }
+}
+
+private fun statusLabelRes(status: LegalAdviceStatus): Int = when (status) {
+    LegalAdviceStatus.SENT -> R.string.legal_advice_status_sent
+    LegalAdviceStatus.OPENED -> R.string.legal_advice_status_opened
+    LegalAdviceStatus.ANSWERED -> R.string.legal_advice_status_answered
+    LegalAdviceStatus.WITHDRAWN -> R.string.legal_advice_status_withdrawn
+}
+
+/** Screen 3 of 3: current status, the fixed-template answer once ready, withdraw and the
+ *  demo-only status-advance controls. */
+@Composable
+fun LegalAdviceStatusScreen(
+    request: LegalAdviceRequest,
+    onWithdraw: () -> Unit,
+    onSimulateAdvance: () -> Unit,
+    onBack: () -> Unit,
+    onQuickExit: () -> Unit,
+) {
+    var confirmingWithdraw by remember { mutableStateOf(false) }
+    AppScaffold(stringResource(R.string.legal_advice_status_title), onQuickExit, onBack) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            DemoBanner()
+            Text(stringResource(statusLabelRes(request.status)), style = MaterialTheme.typography.titleLarge)
+
+            if (request.status == LegalAdviceStatus.ANSWERED && request.answer != null) {
+                AnswerCard(request.answer)
+            }
+
+            if (request.canWithdraw) {
+                if (request.status == LegalAdviceStatus.OPENED) {
+                    Text(stringResource(R.string.legal_advice_withdraw_after_opened), style = MaterialTheme.typography.bodySmall)
+                }
+                OutlinedButton(onClick = { confirmingWithdraw = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.legal_advice_withdraw_button))
+                }
+            }
+
+            when (request.status) {
+                LegalAdviceStatus.SENT -> Button(onClick = onSimulateAdvance, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.legal_advice_simulate_to_opened))
+                }
+                LegalAdviceStatus.OPENED -> Button(onClick = onSimulateAdvance, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.legal_advice_simulate_to_answered))
+                }
+                else -> {}
+            }
+        }
+    }
+    if (confirmingWithdraw) {
+        AlertDialog(
+            onDismissRequest = { confirmingWithdraw = false },
+            title = { Text(stringResource(R.string.legal_advice_withdraw_confirm_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        if (request.status == LegalAdviceStatus.OPENED) R.string.legal_advice_withdraw_after_opened
+                        else R.string.legal_advice_withdraw_before_opened
+                    )
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { confirmingWithdraw = false; onWithdraw() }) {
+                    Text(stringResource(R.string.legal_advice_withdraw_confirm_yes))
+                }
+            },
+            dismissButton = { TextButton(onClick = { confirmingWithdraw = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
+@Composable
+private fun AnswerCard(answer: LegalAdviceAnswer) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+            Text(
+                stringResource(R.string.legal_advice_answer_placeholder_banner),
+                Modifier.padding(12.dp),
+                style = MaterialTheme.typography.titleSmall,
+            )
+        }
+        LabeledAnswerText(R.string.legal_advice_answer_documents_well_label, answer.documentsWell)
+        LabeledAnswerText(R.string.legal_advice_answer_missing_label, answer.missingOrUnclear)
+        LabeledAnswerText(R.string.legal_advice_answer_next_steps_label, answer.nextSteps)
+        LabeledAnswerText(R.string.legal_advice_answer_outcome_label, answer.expectedOutcome)
+        LabeledAnswerText(R.string.legal_advice_answer_further_help_label, answer.furtherHelp)
+        Text(
+            stringResource(R.string.legal_advice_answer_signature, answer.lawyerName, answer.barChamber, answer.dateIso),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+@Composable
+private fun LabeledAnswerText(labelRes: Int, value: String) {
+    Column {
+        Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall)
+        Text(value)
+    }
+}

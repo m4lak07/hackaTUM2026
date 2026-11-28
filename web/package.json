@@ -1,0 +1,21 @@
+{
+  "name": "veila-helper-signup",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:db": "sh supabase/run_local_tests.sh",
+    "test:remote": "sh supabase/test_remote.sh"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@fontsource/belleza": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2"
+  }
+}
