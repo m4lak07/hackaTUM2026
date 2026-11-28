@@ -24,6 +24,14 @@ object SharedFiles {
         return FileProvider.getUriForFile(context, authority(context), file)
     }
 
+    /** Same as [writeText] but for already-encrypted bytes (the verifiable export package). */
+    fun writeBytes(context: Context, name: String, bytes: ByteArray): Uri {
+        val folder = dir(context).apply { mkdirs() }
+        val file = File(folder, name)
+        file.writeBytes(bytes)
+        return FileProvider.getUriForFile(context, authority(context), file)
+    }
+
     /** Deletes every temporary shared file. */
     fun clear(context: Context) {
         dir(context).deleteRecursively()

@@ -56,6 +56,18 @@
     <string name="chain_delete_action">Delete…</string>
     <string name="chain_content_removed">Content removed on request. A signed deletion record is kept.</string>
 
+    <string name="export_title">Export (verified)</string>
+    <string name="export_warning_title">Before you export</string>
+    <string name="export_warning_body">Sending this file can reveal the app to whoever receives it. Consider sending the password a different way than the file itself - a separate message, or in person.</string>
+    <string name="export_explain">Builds an encrypted package with the original files, a readable timeline, the signed records, the public key, time confirmations, and a small program anyone can run to check all of it - on a different computer, without trusting this app.</string>
+    <string name="export_build">Build export</string>
+    <string name="export_preparing">Preparing…</string>
+    <string name="export_passphrase_shown_once">This password is shown only once. Write it down or copy it now.</string>
+    <string name="export_copy_passphrase">Copy password</string>
+    <string name="export_send_password_separately">Send this password a different way than the file - a separate message, or in person.</string>
+    <string name="export_share_file">Share the exported file</string>
+    <string name="export_passphrase_copied">Password copied.</string>
+
     <string name="save">Save</string>
     <string name="no_app_found">No app on this phone can do this.</string>
 

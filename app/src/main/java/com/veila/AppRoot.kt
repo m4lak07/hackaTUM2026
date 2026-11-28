@@ -34,6 +34,7 @@ import com.veila.journal.AudioEntryScreen
 import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.LegalGateScreen
+import com.veila.journal.chain.ExportScreen
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
@@ -130,6 +131,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 // A place is always chosen by now - it's required right after the first-run note.
                 onNew = { journal.startNewEntry(); vm.go(Screen.ENTRY_TYPE) },
                 onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
+                onExport = { journal.startExport(); vm.go(Screen.JOURNAL_EXPORT) },
                 onDelete = { journal.deleteChainEntry(it) },
                 onBack = home,
                 onQuickExit = onQuickExit,
@@ -345,6 +347,39 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onConfirm = { journal.shareJournal(em.contact.email, subject, body, launch) },
                 onCancelConfirm = journal::cancelShare,
                 onSetUpContact = { em.startEdit(); vm.goContact(Screen.JOURNAL_SHARE) },
+                onBack = toJournal,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.JOURNAL_EXPORT -> {
+            val journal: JournalViewModel = viewModel()
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val context = androidx.compose.ui.platform.LocalContext.current
+            var exportedUri by remember { mutableStateOf<android.net.Uri?>(null) }
+            val toJournal = { vm.go(Screen.JOURNAL) }
+            BackHandler(onBack = toJournal)
+            ExportScreen(
+                preparing = journal.exportPreparing,
+                passphrase = journal.exportPassphrase,
+                chainFailure = journal.exportChainFailure,
+                onBuild = { journal.buildExport { uri, _ -> exportedUri = uri } },
+                onShareFile = {
+                    exportedUri?.let { uri ->
+                        val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "application/octet-stream"
+                            putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        launch(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }
+                },
+                onCopyPassphrase = {
+                    journal.exportPassphrase?.let { pass ->
+                        val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
+                        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("password", pass))
+                    }
+                },
                 onBack = toJournal,
                 onQuickExit = onQuickExit,
             )

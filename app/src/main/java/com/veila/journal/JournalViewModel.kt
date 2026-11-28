@@ -22,6 +22,7 @@ import com.veila.journal.chain.ChainStore
 import com.veila.journal.chain.ChainVerifier
 import com.veila.journal.chain.ContentFile
 import com.veila.journal.chain.EntrySource
+import com.veila.journal.chain.ExportBuilder
 import com.veila.journal.chain.TimestampClient
 import com.veila.journal.chain.TimestampRecord
 import com.veila.journal.chain.TsaConfig
@@ -191,6 +192,48 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     /** Decrypted content bytes for display (e.g. the note text, or a photo to render). */
     fun readContent(ref: String): ByteArray? = media.get(ref)
+
+    // --- Verified export: a separate, heavier flow from "Share journal" above. Encrypted
+    // package with originals, a PDF timeline, the manifest, signatures, the public key, every
+    // timestamp token, and deletion records - verifiable on another machine. ---
+    var exportPreparing by mutableStateOf(false)
+        private set
+    var exportPassphrase by mutableStateOf<String?>(null)
+        private set
+    var exportChainFailure by mutableStateOf<ChainResult.Failed?>(null)
+        private set
+
+    fun startExport() {
+        exportPreparing = false
+        exportPassphrase = null
+        exportChainFailure = null
+    }
+
+    /** Verifies the chain first and refuses to export a broken one; otherwise builds the
+     *  package, generates a one-time passphrase, and hands back a shareable URI. */
+    fun buildExport(onReady: (Uri, String) -> Unit) {
+        if (exportPreparing) return
+        exportPreparing = true
+        exportChainFailure = null
+        viewModelScope.launch {
+            val chain = withContext(Dispatchers.IO) { chainStore.allInAppendOrder() }
+            val result = withContext(Dispatchers.IO) { ChainVerifier.verify(chain, signingKeyPair.public) }
+            if (result is ChainResult.Failed) {
+                exportChainFailure = result
+                exportPreparing = false
+                return@launch
+            }
+            val passphrase = ExportBuilder.generatePassphrase()
+            val uri = withContext(Dispatchers.IO) {
+                val zip = ExportBuilder.buildZip(chain, media::get, signingKeyPair.public)
+                val encrypted = ExportBuilder.encrypt(zip, passphrase)
+                SharedFiles.writeBytes(app, "notes_${java.time.LocalDate.now()}.dat", encrypted)
+            }
+            exportPassphrase = passphrase
+            exportPreparing = false
+            onReady(uri, passphrase)
+        }
+    }
 
     /**
      * Invented sample entries for the demo, one of each type, so the timeline is never empty

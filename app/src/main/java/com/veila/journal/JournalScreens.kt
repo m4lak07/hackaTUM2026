@@ -54,6 +54,7 @@ fun JournalScreen(
     readContent: (String) -> ByteArray?,
     onNew: () -> Unit,
     onShare: () -> Unit,
+    onExport: () -> Unit,
     onDelete: (String) -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -68,6 +69,11 @@ fun JournalScreen(
             if (chainEntries.isNotEmpty()) NoteText(stringResource(R.string.chain_meaning_note))
             if (chainStatus is ChainResult.Failed) {
                 ChainFailureBanner(chainStatus)
+            }
+            if (chainEntries.isNotEmpty()) {
+                OutlinedButton(onClick = onExport, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.export_title))
+                }
             }
             if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
                 OutlinedButton(onClick = onShare, modifier = Modifier.fillMaxWidth()) {
