@@ -27,13 +27,18 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var draft by mutableStateOf("")
         private set
+    var whereText by mutableStateOf("")
+        private set
+    var whoText by mutableStateOf("")
+        private set
     var withLocation by mutableStateOf(false)
         private set
     var saving by mutableStateOf(false)
         private set
 
-    val canSave: Boolean get() = draft.isNotBlank() && !saving
-
+    /** A written note has no required field: any one of them is enough to save. */
+    val canSave: Boolean
+        get() = !saving && (draft.isNotBlank() || whereText.isNotBlank() || whoText.isNotBlank())
 
     fun load() {
         viewModelScope.launch { entries = withContext(Dispatchers.IO) { store.all() } }
@@ -41,24 +46,39 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun startNewEntry() {
         draft = ""
+        whereText = ""
+        whoText = ""
         withLocation = false
         saving = false
     }
 
     fun onDraftChange(text: String) { draft = text }
+    fun onWhereChange(text: String) { whereText = text }
+    fun onWhoChange(text: String) { whoText = text }
 
     fun hasLocationPermission(): Boolean = LocationHelper.hasPermission(app)
 
     fun toggleLocation(on: Boolean) { withLocation = on && hasLocationPermission() }
 
-    /** Saves the draft. Location is best effort: if it fails or times out, the entry is saved without it. */
-    fun save(onSaved: () -> Unit) {
+    /** Saves the written note. Location is best effort: if it fails or times out, it saves without it. */
+    fun save(regionName: String?, onSaved: () -> Unit) {
         if (!canSave) return
         saving = true
         viewModelScope.launch {
             val loc = if (withLocation) LocationHelper.current(app) else null
             withContext(Dispatchers.IO) {
-                store.add(JournalEntry(System.currentTimeMillis(), draft.trim(), loc?.lat, loc?.lon))
+                store.add(
+                    JournalEntry(
+                        createdAt = System.currentTimeMillis(),
+                        text = draft.trim(),
+                        lat = loc?.lat,
+                        lon = loc?.lon,
+                        type = EntryType.NOTE,
+                        regionName = regionName,
+                        happenedWhere = whereText.trim().ifBlank { null },
+                        whoWasThere = whoText.trim().ifBlank { null },
+                    )
+                )
             }
             startNewEntry()
             onSaved()

@@ -135,17 +135,21 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             BackHandler(onBack = toTypes)
             NewEntryScreen(
                 text = journal.draft,
+                whereText = journal.whereText,
+                whoText = journal.whoText,
                 withLocation = journal.withLocation,
                 saving = journal.saving,
                 canSave = journal.canSave,
                 regionGuide = region.guide,
                 onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_NOTE) },
                 onTextChange = journal::onDraftChange,
+                onWhereChange = journal::onWhereChange,
+                onWhoChange = journal::onWhoChange,
                 onToggleLocation = { on ->
                     if (on && !journal.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
                     else journal.toggleLocation(on)
                 },
-                onSave = { journal.save(onSaved = { vm.go(Screen.JOURNAL) }) },
+                onSave = { journal.save(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )

@@ -65,12 +65,16 @@ fun JournalScreen(entries: List<JournalEntry>?, onNew: () -> Unit, onBack: () ->
 @Composable
 fun NewEntryScreen(
     text: String,
+    whereText: String,
+    whoText: String,
     withLocation: Boolean,
     saving: Boolean,
     canSave: Boolean,
     regionGuide: RegionGuide?,
     onChangeRegion: () -> Unit,
     onTextChange: (String) -> Unit,
+    onWhereChange: (String) -> Unit,
+    onWhoChange: (String) -> Unit,
     onToggleLocation: (Boolean) -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
@@ -83,6 +87,7 @@ fun NewEntryScreen(
         ) {
             RegionHeader(regionGuide, onChangeRegion)
             SafetyNoticeCard()
+            Text(stringResource(R.string.entry_note_sub))
             OutlinedTextField(
                 value = text,
                 onValueChange = onTextChange,
@@ -90,6 +95,18 @@ fun NewEntryScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
             )
             NoteText(stringResource(R.string.journal_keyboard_voice_note))
+            OutlinedTextField(
+                value = whereText,
+                onValueChange = onWhereChange,
+                label = { Text(stringResource(R.string.note_where)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = whoText,
+                onValueChange = onWhoChange,
+                label = { Text(stringResource(R.string.note_who)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
             Row(
                 Modifier.fillMaxWidth().toggleable(value = withLocation, role = Role.Checkbox, onValueChange = onToggleLocation),
                 verticalAlignment = Alignment.CenterVertically,
