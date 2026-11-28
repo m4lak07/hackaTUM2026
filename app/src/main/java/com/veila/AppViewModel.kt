@@ -10,6 +10,7 @@ import com.veila.core.PIN_MAX
 import com.veila.core.PIN_MIN
 import com.veila.core.Settings
 import com.veila.decoy.CalculatorEngine
+import com.veila.journal.EntryType
 import com.veila.settings.PinFormMessage
 import com.veila.settings.PinFormState
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +19,8 @@ import kotlinx.coroutines.withContext
 
 enum class Screen {
     FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL,
-    REGION_PICKER, LEGAL_INFO, ENTRY_TYPE, ENTRY_NOTE, ENTRY_IMPORT, ENTRY_PHOTO, ENTRY_AUDIO, ENTRY_MEDICAL,
+    REGION_PICKER, LEGAL_INFO, ENTRY_TYPE, ENTRY_LEGAL_GATE,
+    ENTRY_NOTE, ENTRY_IMPORT, ENTRY_PHOTO, ENTRY_AUDIO, ENTRY_MEDICAL,
     EMERGENCY, CONTACT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
 }
 
@@ -51,6 +53,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun goRegionPicker(returnTo: Screen) {
         regionReturn = returnTo
         go(Screen.REGION_PICKER)
+    }
+
+    /** Which entry type the legal gate screen is currently showing. Only meaningful while
+     *  [screen] is [Screen.ENTRY_LEGAL_GATE]. */
+    var legalGateFor by mutableStateOf(EntryType.NOTE)
+        private set
+
+    fun goLegalGate(type: EntryType) {
+        legalGateFor = type
+        go(Screen.ENTRY_LEGAL_GATE)
     }
 
     /** Choosing a place is mandatory, right after the first-run note, before Home. */

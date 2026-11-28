@@ -26,11 +26,13 @@ import com.veila.journal.EntryTypeScreen
 import com.veila.journal.AudioEntryScreen
 import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
+import com.veila.journal.LegalGateScreen
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
 import com.veila.onboarding.FirstRunNote
+import com.veila.region.CardTopic
 import com.veila.region.LegalInfoScreen
 import com.veila.region.RegionGuides
 import com.veila.region.RegionIntents
@@ -138,12 +140,27 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                     when (type) {
                         EntryType.NOTE -> vm.go(Screen.ENTRY_NOTE)
                         EntryType.IMPORT -> { journal.startNewImport(); vm.go(Screen.ENTRY_IMPORT) }
-                        EntryType.PHOTO -> { journal.startNewPhoto(); vm.go(Screen.ENTRY_PHOTO) }
-                        EntryType.AUDIO -> { journal.startNewAudio(); vm.go(Screen.ENTRY_AUDIO) }
-                        EntryType.MEDICAL -> { journal.startNewMedical(); vm.go(Screen.ENTRY_MEDICAL) }
+                        // Photo/Audio/Medical show the full-screen legal gate first.
+                        EntryType.PHOTO -> { journal.startNewPhoto(); vm.goLegalGate(type) }
+                        EntryType.AUDIO -> { journal.startNewAudio(); vm.goLegalGate(type) }
+                        EntryType.MEDICAL -> { journal.startNewMedical(); vm.goLegalGate(type) }
                     }
                 },
                 onBack = toList,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.ENTRY_LEGAL_GATE -> {
+            val region: RegionViewModel = viewModel()
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val toTypes = { vm.go(Screen.ENTRY_TYPE) }
+            BackHandler(onBack = toTypes)
+            LegalGateScreen(
+                card = vm.legalGateFor.legalTopic()?.let { region.guide?.card(it) },
+                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onContinue = { vm.go(vm.legalGateFor.captureScreen()) },
+                onBack = toTypes,
                 onQuickExit = onQuickExit,
             )
         }
@@ -365,4 +382,20 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             RegisterInfoScreen(onBack = toHelp, onQuickExit = onQuickExit)
         }
     }
+}
+
+private fun EntryType.captureScreen(): Screen = when (this) {
+    EntryType.NOTE -> Screen.ENTRY_NOTE
+    EntryType.IMPORT -> Screen.ENTRY_IMPORT
+    EntryType.PHOTO -> Screen.ENTRY_PHOTO
+    EntryType.AUDIO -> Screen.ENTRY_AUDIO
+    EntryType.MEDICAL -> Screen.ENTRY_MEDICAL
+}
+
+/** Note/Import have no legal card topic - they skip the legal gate entirely. */
+private fun EntryType.legalTopic(): CardTopic? = when (this) {
+    EntryType.PHOTO -> CardTopic.PHOTOS
+    EntryType.AUDIO -> CardTopic.AUDIO
+    EntryType.MEDICAL -> CardTopic.MEDICAL
+    EntryType.NOTE, EntryType.IMPORT -> null
 }
