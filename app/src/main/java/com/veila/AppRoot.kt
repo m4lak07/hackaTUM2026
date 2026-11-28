@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,8 +27,6 @@ import com.veila.help.categoryTitle
 import com.veila.help.HelpMapScreen
 import com.veila.help.HelpViewModel
 import com.veila.help.RegisterInfoScreen
-import com.veila.home.VeilaLanding
-import com.veila.home.HomeTile
 import com.veila.journal.EntryType
 import com.veila.journal.EntryTypeScreen
 import com.veila.journal.AudioEntryScreen
@@ -51,6 +50,9 @@ import com.veila.region.RegionNumbers
 import com.veila.region.RegionPickerScreen
 import com.veila.region.RegionViewModel
 import com.veila.settings.SettingsScreen
+import com.veila.ui.LocalMainNav
+import com.veila.ui.MainNav
+import com.veila.ui.MainTab
 import com.veila.ui.rememberIntentLauncher
 import kotlinx.coroutines.launch
 
@@ -60,7 +62,24 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
-    val home = { vm.go(Screen.HOME) }
+    val region: RegionViewModel = viewModel()
+    // The bottom bar shows inside the main app; not during first run or the first, mandatory place pick.
+    val nav = when {
+        vm.screen == Screen.FIRST_RUN || vm.screen == Screen.CALCULATOR -> null
+        vm.screen == Screen.REGION_PICKER && region.region == null -> null
+        else -> MainNav(
+            selected = tabOf(vm.screen, vm.contactReturn),
+            onSelect = { vm.go(it.rootScreen()) },
+            isTabRoot = vm.screen in TAB_ROOTS,
+        )
+    }
+    CompositionLocalProvider(LocalMainNav provides nav) { Screens(vm, onQuickExit) }
+}
+
+@Composable
+private fun Screens(vm: AppViewModel, onQuickExit: () -> Unit) {
+    // The Journal page is the landing page; the other main pages go back to it.
+    val home = { vm.go(Screen.JOURNAL) }
     when (vm.screen) {
         Screen.FIRST_RUN -> FirstRunNote(onDone = vm::firstRunDone)
 
@@ -70,20 +89,6 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             onKey = vm::calculatorKey,
             onSwipeUp = if (vm.swipeEntryEnabled) vm::swipeEnter else null,
         )
-
-        Screen.HOME -> {
-            BackHandler(onBack = onQuickExit)
-            VeilaLanding(
-                tiles = listOf(
-                    HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
-                    HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },
-                    HomeTile(stringResource(R.string.journal)) { vm.go(Screen.JOURNAL) },
-                    HomeTile(stringResource(R.string.legal_info)) { vm.go(Screen.LEGAL_INFO) },
-                    HomeTile(stringResource(R.string.settings)) { vm.go(Screen.SETTINGS) },
-                ),
-                onQuickExit = onQuickExit,
-            )
-        }
 
         Screen.SETTINGS -> {
             val region: RegionViewModel = viewModel()
@@ -120,7 +125,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
-            BackHandler(onBack = home)
+            BackHandler(onBack = onQuickExit)
             JournalScreen(
                 entries = journal.entries,
                 chainEntries = journal.visibleChainEntries(),
@@ -481,6 +486,26 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             RegisterInfoScreen(onBack = toHelp, onQuickExit = onQuickExit)
         }
     }
+}
+
+private val TAB_ROOTS = setOf(Screen.SETTINGS, Screen.EMERGENCY, Screen.JOURNAL, Screen.HELP, Screen.LEGAL_INFO)
+
+private fun MainTab.rootScreen(): Screen = when (this) {
+    MainTab.SETTINGS -> Screen.SETTINGS
+    MainTab.EMERGENCY -> Screen.EMERGENCY
+    MainTab.JOURNAL -> Screen.JOURNAL
+    MainTab.HELP -> Screen.HELP
+    MainTab.LEGAL -> Screen.LEGAL_INFO
+}
+
+/** Which bottom-bar page a screen belongs to. */
+private fun tabOf(screen: Screen, contactReturn: Screen): MainTab = when (screen) {
+    Screen.SETTINGS, Screen.REGION_PICKER -> MainTab.SETTINGS
+    Screen.EMERGENCY -> MainTab.EMERGENCY
+    Screen.HELP, Screen.HELP_CATEGORY, Screen.HELP_MAP, Screen.REGISTER_INFO -> MainTab.HELP
+    Screen.LEGAL_INFO -> MainTab.LEGAL
+    Screen.CONTACT -> if (contactReturn == Screen.CONTACT) MainTab.JOURNAL else tabOf(contactReturn, contactReturn)
+    else -> MainTab.JOURNAL
 }
 
 private fun EntryType.captureScreen(): Screen = when (this) {

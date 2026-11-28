@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 enum class Screen {
-    FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL,
+    FIRST_RUN, CALCULATOR, SETTINGS, JOURNAL,
     REGION_PICKER, LEGAL_INFO, ENTRY_TYPE, ENTRY_LEGAL_GATE,
     ENTRY_NOTE, ENTRY_IMPORT, ENTRY_PHOTO, ENTRY_AUDIO, ENTRY_MEDICAL,
     EMERGENCY, CONTACT, JOURNAL_SHARE, JOURNAL_EXPORT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
@@ -74,10 +74,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         go(Screen.ENTRY_LEGAL_GATE)
     }
 
-    /** Choosing a place is mandatory, right after the first-run note, before Home. */
+    /** Choosing a place is mandatory, right after the first-run note, before the Journal page. */
     fun firstRunDone() {
         settings.firstRunNoteSeen = true
-        goRegionPicker(Screen.HOME)
+        goRegionPicker(Screen.JOURNAL)
     }
 
     /** Set when we opened the dialer, SMS, email or maps app, so leaving for it doesn't lock. */
@@ -129,7 +129,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun enter() {
         calculator.clear()
         display = calculator.display
-        go(Screen.HOME)
+        go(Screen.JOURNAL)
     }
 
     fun onNewPin(v: String) { pinForm = pinForm.copy(newPin = v, message = null) }
