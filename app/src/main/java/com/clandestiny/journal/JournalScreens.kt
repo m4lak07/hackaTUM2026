@@ -68,7 +68,7 @@ fun JournalScreen(entries: List<JournalEntry>?, onNew: () -> Unit, onBack: () ->
 data class VoiceUi(
     val language: VoiceLanguage,
     val listening: Boolean,
-    val partial: String,
+    val finishing: Boolean,
     val error: VoiceError?,
     val unavailable: Boolean,
     val askOnlineConsent: Boolean,
@@ -103,6 +103,8 @@ fun NewEntryScreen(
             OutlinedTextField(
                 value = text,
                 onValueChange = onTextChange,
+                // While dictating, the recognizer writes into the box; edit once it has stopped.
+                readOnly = voice.listening,
                 label = { Text(stringResource(R.string.journal_text_label)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
             )
@@ -169,14 +171,14 @@ private fun VoiceControls(
             }
             Spacer(Modifier.weight(1f))
             if (voice.listening) {
-                OutlinedButton(onClick = onStop) { Text(stringResource(R.string.voice_stop)) }
+                Button(onClick = onStop, enabled = !voice.finishing) { Text(stringResource(R.string.voice_stop)) }
             } else {
                 OutlinedButton(onClick = onDictate) { Text(stringResource(R.string.voice_dictate)) }
             }
         }
         if (voice.listening) {
             Text(
-                voice.partial.ifBlank { stringResource(R.string.voice_listening) },
+                stringResource(if (voice.finishing) R.string.voice_finishing else R.string.voice_listening),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -189,7 +191,7 @@ private fun VoiceControls(
                         VoiceError.LANGUAGE_UNAVAILABLE -> R.string.voice_err_language
                         VoiceError.NO_PERMISSION -> R.string.voice_err_permission
                         VoiceError.NETWORK -> R.string.voice_err_network
-                        VoiceError.OTHER -> R.string.voice_err_other
+                        VoiceError.BUSY, VoiceError.OTHER -> R.string.voice_err_other
                     }
                 ),
                 color = MaterialTheme.colorScheme.error,

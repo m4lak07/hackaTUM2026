@@ -9,7 +9,9 @@ import androidx.lifecycle.viewModelScope
 import com.clandestiny.core.AesGcmCrypto
 import com.clandestiny.core.KeystoreKeys
 import com.clandestiny.core.LocationHelper
+import com.clandestiny.core.Settings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -34,14 +36,18 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     // --- Voice input. Text only; no audio is ever stored. ---
     private val voice = VoiceInput(app)
+    private val settings = Settings(app)
 
     var voiceLanguage by mutableStateOf(
-        if (Locale.getDefault().language == "de") VoiceLanguage.GERMAN else VoiceLanguage.ENGLISH
+        settings.voiceLanguage?.let { runCatching { VoiceLanguage.valueOf(it) }.getOrNull() }
+            ?: if (Locale.getDefault().language == "de") VoiceLanguage.GERMAN else VoiceLanguage.ENGLISH
     )
         private set
+    /** True from tapping Dictate until dictation has fully ended. */
     var listening by mutableStateOf(false)
         private set
-    var partialSpeech by mutableStateOf("")
+    /** True after Stop while the last words are still being turned into text. */
+    var finishing by mutableStateOf(false)
         private set
     var voiceError by mutableStateOf<VoiceError?>(null)
         private set
@@ -58,9 +64,17 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     /** Consent for online recognition, for this session only. */
     private var onlineConsent = false
+    /** Text confirmed so far; the phrase being spoken is shown after it. */
+    private var dictationBase = ""
+    /** The user wants to keep dictating (until Stop). Recognition restarts after each phrase. */
+    private var keepListening = false
+    private var usingOnDevice = true
+    private var silentRounds = 0
+    private var heardSomething = false
 
     fun selectVoiceLanguage(l: VoiceLanguage) {
         voiceLanguage = l
+        settings.voiceLanguage = l.name
         onDeviceLanguageMissing = false
     }
 
@@ -69,9 +83,9 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         voiceError = null
         voiceUnavailable = false
         when {
-            voice.onDeviceAvailable() && !onDeviceLanguageMissing -> listen(onDevice = true)
+            voice.onDeviceAvailable() && !onDeviceLanguageMissing -> beginDictation(onDevice = true)
             !voice.onlineAvailable() -> voiceUnavailable = true
-            onlineConsent -> listen(onDevice = false)
+            onlineConsent -> beginDictation(onDevice = false)
             else -> askOnlineConsent = true
         }
     }
@@ -84,7 +98,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     fun answerOnlineConsent(useOnline: Boolean) {
         askOnlineConsent = false
         onlineConsent = useOnline
-        if (useOnline) listen(onDevice = false)
+        if (useOnline) beginDictation(onDevice = false)
     }
 
     fun dismissVoiceMessage() {
@@ -92,45 +106,102 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         voiceError = null
     }
 
+    /** Stop button: keep everything heard so far, including the phrase being spoken. */
     fun stopVoice() {
-        voice.stop()
-        listening = false
-        partialSpeech = ""
+        if (!listening) return
+        keepListening = false
+        finishing = true
+        voice.finish()
+        // Some recognizers never answer after stop; don't leave the user waiting.
+        viewModelScope.launch {
+            delay(FINISH_TIMEOUT_MS)
+            if (finishing) endDictation()
+        }
     }
 
-    private fun listen(onDevice: Boolean) {
+    /** Leaving the screen or locking: stop at once. Text already shown in the box stays. */
+    fun cancelVoice() {
+        keepListening = false
+        voice.cancel()
+        endDictation()
+    }
+
+    private fun beginDictation(onDevice: Boolean) {
+        usingOnDevice = onDevice
+        dictationBase = draft
+        keepListening = true
+        silentRounds = 0
+        heardSomething = false
         listening = true
-        partialSpeech = ""
+        finishing = false
+        listenOnce()
+    }
+
+    private fun listenOnce() {
         voice.start(
-            voiceLanguage, onDevice,
-            onPartial = { partialSpeech = it },
-            onFinal = { text ->
-                if (text.isNotBlank()) draft = listOf(draft.trimEnd(), text).filter { it.isNotEmpty() }.joinToString(" ")
-                listening = false
-                partialSpeech = ""
+            voiceLanguage, usingOnDevice,
+            onPartial = { phrase ->
+                heardSomething = true
+                draft = appendDictation(dictationBase, phrase)
+            },
+            onFinal = { phrase ->
+                if (phrase.isBlank()) silentRounds++ else { silentRounds = 0; heardSomething = true }
+                dictationBase = appendDictation(dictationBase, phrase)
+                draft = dictationBase
+                continueOrEnd()
             },
             onError = { e ->
-                listening = false
-                partialSpeech = ""
-                if (onDevice && e == VoiceError.LANGUAGE_UNAVAILABLE) {
-                    // Treat as "on-device not available": say so and ask before going online.
-                    onDeviceLanguageMissing = true
-                    if (onlineConsent && voice.onlineAvailable()) listen(onDevice = false) else askOnlineConsent = true
-                } else {
-                    voiceError = e
+                // Keep a phrase that was shown but never confirmed.
+                dictationBase = draft
+                when {
+                    usingOnDevice && e == VoiceError.LANGUAGE_UNAVAILABLE -> {
+                        // Treat as "on-device not available": say so and ask before going online.
+                        endDictation()
+                        onDeviceLanguageMissing = true
+                        if (onlineConsent && voice.onlineAvailable()) beginDictation(onDevice = false)
+                        else askOnlineConsent = true
+                    }
+                    e == VoiceError.NO_MATCH -> {
+                        silentRounds++
+                        if (!keepListening && !heardSomething) voiceError = e
+                        continueOrEnd()
+                    }
+                    e == VoiceError.BUSY && keepListening -> viewModelScope.launch {
+                        delay(300)
+                        if (keepListening) listenOnce() else endDictation()
+                    }
+                    else -> {
+                        voiceError = e
+                        endDictation()
+                    }
                 }
             },
         )
     }
 
-    override fun onCleared() = voice.stop()
+    private fun continueOrEnd() {
+        if (keepListening && silentRounds < MAX_SILENT_ROUNDS) {
+            listenOnce()
+        } else {
+            if (keepListening && !heardSomething) voiceError = VoiceError.NO_MATCH
+            endDictation()
+        }
+    }
+
+    private fun endDictation() {
+        keepListening = false
+        listening = false
+        finishing = false
+    }
+
+    override fun onCleared() = voice.cancel()
 
     fun load() {
         viewModelScope.launch { entries = withContext(Dispatchers.IO) { store.all() } }
     }
 
     fun startNewEntry() {
-        stopVoice()
+        cancelVoice()
         voiceError = null
         draft = ""
         withLocation = false
@@ -155,5 +226,11 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
             startNewEntry()
             onSaved()
         }
+    }
+
+    private companion object {
+        /** After this many silent rounds in a row, dictation ends by itself. */
+        const val MAX_SILENT_ROUNDS = 3
+        const val FINISH_TIMEOUT_MS = 3_000L
     }
 }

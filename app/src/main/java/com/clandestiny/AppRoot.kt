@@ -92,7 +92,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.JOURNAL_NEW -> {
             val journal: JournalViewModel = viewModel()
-            val toList = { journal.stopVoice(); vm.go(Screen.JOURNAL) }
+            val toList = { journal.cancelVoice(); vm.go(Screen.JOURNAL) }
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
                 journal.toggleLocation(true)
             }
@@ -101,7 +101,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
             }
             val context = LocalContext.current
             // Stop listening whenever this screen goes away (including quick exit and locking).
-            DisposableEffect(Unit) { onDispose { journal.stopVoice() } }
+            DisposableEffect(Unit) { onDispose { journal.cancelVoice() } }
             BackHandler(onBack = toList)
             NewEntryScreen(
                 text = journal.draft,
@@ -111,7 +111,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 voice = VoiceUi(
                     language = journal.voiceLanguage,
                     listening = journal.listening,
-                    partial = journal.partialSpeech,
+                    finishing = journal.finishing,
                     error = journal.voiceError,
                     unavailable = journal.voiceUnavailable,
                     askOnlineConsent = journal.askOnlineConsent,
