@@ -229,12 +229,20 @@ private fun TimelineRow(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val lineColor = MaterialTheme.colorScheme.outlineVariant
+    // The icon circle sits at a fixed offset from the lane's top (not the lane's vertical centre -
+    // the lane's height is the whole row's height, which is usually much taller than the icon).
+    // isFirst/isLast must stop the line exactly at that same offset, or it dangles short of the
+    // very first/last icon instead of touching it.
+    val iconTopPadding = 10.dp
+    val iconSize = 36.dp
+    val iconCenterOffset = iconTopPadding + iconSize / 2
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-        Box(Modifier.width(40.dp).fillMaxHeight()) {
+        Box(Modifier.width(48.dp).fillMaxHeight()) {
             Canvas(Modifier.fillMaxSize()) {
                 val x = size.width / 2
-                val top = if (isFirst) size.height / 2 else 0f
-                val bottom = if (isLast) size.height / 2 else size.height
+                val centerY = iconCenterOffset.toPx()
+                val top = if (isFirst) centerY else 0f
+                val bottom = if (isLast) centerY else size.height
                 if (bottom > top) {
                     drawLine(lineColor, Offset(x, top), Offset(x, bottom), strokeWidth = 4f, cap = StrokeCap.Round)
                 }
@@ -242,13 +250,13 @@ private fun TimelineRow(
             Surface(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp).size(28.dp),
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = iconTopPadding).size(iconSize),
             ) {
                 Icon(
                     painterResource(icon),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(5.dp),
+                    modifier = Modifier.padding(6.dp),
                 )
             }
         }
@@ -284,15 +292,15 @@ private fun LegacyEntryCard(e: JournalEntry, fmt: DateFormat, isFirst: Boolean, 
         Card(Modifier.fillMaxWidth().clickable { expanded = true }) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(fmt.format(Date(e.createdAt)), style = MaterialTheme.typography.labelMedium)
-                    Text(entryTypeLabel(e.type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(fmt.format(Date(e.createdAt)), style = MaterialTheme.typography.titleSmall)
+                    Text(entryTypeLabel(e.type), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     if (e.imported) {
-                        Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                        Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.tertiary)
                     }
                 }
                 Text(stringResource(R.string.chain_legacy_notice), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (e.text.isNotBlank()) {
-                    Text(e.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(e.text, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 if (e.media.isNotEmpty()) {
                     val labels = e.media.mapNotNull { it.label }
@@ -353,10 +361,10 @@ private fun ChainEntryCard(
         Card(Modifier.fillMaxWidth().clickable(enabled = !deleted) { expanded = true }) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(formatDeviceTime(fmt, record.deviceTimeIso), style = MaterialTheme.typography.labelMedium)
-                    Text(entryTypeLabel(record.type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(formatDeviceTime(fmt, record.deviceTimeIso), style = MaterialTheme.typography.titleSmall)
+                    Text(entryTypeLabel(record.type), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     if (record.source == EntrySource.IMPORTED) {
-                        Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                        Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.tertiary)
                     }
                 }
                 Text(
@@ -369,7 +377,7 @@ private fun ChainEntryCard(
                     Text(stringResource(R.string.chain_content_removed), style = MaterialTheme.typography.bodySmall)
                 } else {
                     if (noteText != null) {
-                        Text(noteText, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(noteText, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     if (record.files.isNotEmpty()) {
                         val labels = record.files.mapNotNull { it.label }
