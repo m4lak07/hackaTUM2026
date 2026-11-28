@@ -102,9 +102,18 @@ fun JournalScreen(
                     Text(stringResource(R.string.export_title))
                 }
             }
-            if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
-                // Journal as PDF: Download (left) and Send (right), on the right side of the row.
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            // "History" on the left, the journal-as-PDF buttons (Download, Send) on the right.
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.journal_history_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
                     OutlinedIconButton(onClick = onPdfDownload) {
                         Icon(painterResource(R.drawable.ic_download), stringResource(R.string.pdf_download_cd), Modifier.size(20.dp))
                     }
@@ -113,7 +122,6 @@ fun JournalScreen(
                     }
                 }
             }
-            Text(stringResource(R.string.journal_history_title), style = MaterialTheme.typography.titleLarge)
             if (isEmpty) Text(stringResource(R.string.journal_empty))
             // One continuous timeline line runs across both groups below - chain entries (newest)
             // then legacy entries - so isFirst/isLast are computed against the combined sequence,
@@ -317,7 +325,8 @@ private fun LegacyEntryCard(e: JournalEntry, fmt: DateFormat, isFirst: Boolean, 
                 }
                 Text(stringResource(R.string.chain_legacy_notice), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (e.text.isNotBlank()) {
-                    Text(e.text, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    // One-line preview; the full text is in the detail dialog.
+                    Text(e.text.replace('\n', ' '), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -390,7 +399,8 @@ private fun ChainEntryCard(
                     Text(stringResource(R.string.chain_content_removed), style = MaterialTheme.typography.bodySmall)
                 } else {
                     if (noteText != null) {
-                        Text(noteText, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        // One-line preview; the full text is in the detail dialog.
+                        Text(noteText.replace('\n', ' '), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     // A plain clickable Text, not TextButton - TextButton enforces a 40dp
                     // minimum touch height internally that no outer modifier can shrink.
