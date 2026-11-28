@@ -37,7 +37,14 @@ import java.io.ByteArrayInputStream
 
 /** A photo from the encrypted vault, decrypted and scaled down in memory only. */
 @Composable
-fun VaultImage(ref: String, readContent: (String) -> ByteArray?, description: String?, modifier: Modifier = Modifier) {
+fun VaultImage(
+    ref: String,
+    readContent: (String) -> ByteArray?,
+    description: String?,
+    modifier: Modifier = Modifier,
+    /** Screenshots are shown whole (Fit, taller); photos fill the frame (Crop). */
+    whole: Boolean = false,
+) {
     val bitmap by produceState<Bitmap?>(null, ref) {
         value = withContext(Dispatchers.IO) { readContent(ref)?.let { decodeThumbnail(it, 1080) } }
     }
@@ -45,8 +52,8 @@ fun VaultImage(ref: String, readContent: (String) -> ByteArray?, description: St
     Image(
         b.asImageBitmap(),
         contentDescription = description,
-        contentScale = ContentScale.Crop,
-        modifier = modifier.fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(12.dp)),
+        contentScale = if (whole) ContentScale.Fit else ContentScale.Crop,
+        modifier = modifier.fillMaxWidth().heightIn(max = if (whole) 480.dp else 260.dp).clip(RoundedCornerShape(12.dp)),
     )
 }
 

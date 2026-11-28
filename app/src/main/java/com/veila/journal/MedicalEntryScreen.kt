@@ -26,11 +26,13 @@ import com.veila.ui.AppScaffold
 fun MedicalEntryScreen(
     whenText: String,
     whereText: String,
+    injuriesText: String,
     saving: Boolean,
     canSave: Boolean,
     region: Region?,
     onWhenChange: (String) -> Unit,
     onWhereChange: (String) -> Unit,
+    onInjuriesChange: (String) -> Unit,
     onOpenLegalInfo: () -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
@@ -55,6 +57,14 @@ fun MedicalEntryScreen(
                 value = whereText,
                 onValueChange = onWhereChange,
                 label = { Text(stringResource(R.string.medical_where)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = injuriesText,
+                onValueChange = onInjuriesChange,
+                label = { Text(stringResource(R.string.medical_injuries)) },
+                placeholder = { Text(stringResource(R.string.medical_injuries_hint)) },
+                minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
             Button(onClick = onSave, enabled = canSave, modifier = Modifier.fillMaxWidth()) {

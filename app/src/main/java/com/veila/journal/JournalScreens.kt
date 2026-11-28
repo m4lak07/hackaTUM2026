@@ -406,10 +406,12 @@ private fun ChainEntryCard(
             record.metadata["who"]?.let { SmallLine(it) }
             record.metadata["examWhen"]?.let { SmallLine(it) }
             record.metadata["examPlace"]?.let { SmallLine(it) }
+            record.metadata["injuries"]?.let { SmallLine(it) }
+            record.metadata["sender"]?.let { SmallLine(it) }
             record.metadata["durationMs"]?.toLongOrNull()?.let { SmallLine(stringResource(R.string.audio_length, formatDuration(it))) }
             if (noteText != null) Text(noteText)
             if (record.type == EntryType.PHOTO || record.type == EntryType.IMPORT) {
-                record.files.forEach { f -> VaultImage(f.vaultRef, readContent, f.label) }
+                record.files.forEach { f -> VaultImage(f.vaultRef, readContent, f.label, whole = record.type == EntryType.IMPORT) }
             }
             if (record.type == EntryType.AUDIO) {
                 record.files.firstOrNull()?.let { VaultAudioButton(it.vaultRef, readContent) }

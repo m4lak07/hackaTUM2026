@@ -330,14 +330,24 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val region: RegionViewModel = viewModel()
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
+            val shotPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
+                vm.endHandoff()
+                journal.addImportShots(uris)
+            }
             ImportEntryScreen(
                 senderText = journal.importSender,
-                added = journal.importAdded,
+                shots = journal.importShots,
+                error = journal.importError,
                 saving = journal.saving,
                 canSave = journal.canSaveImport,
                 region = region.region,
+                readContent = journal::readContent,
                 onSenderChange = journal::onImportSenderChange,
-                onImport = journal::simulateImport,
+                onAddScreenshots = {
+                    vm.markHandoff()
+                    shotPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onRemoveScreenshot = journal::removeImportShot,
                 onSave = { journal.saveImport(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
@@ -450,11 +460,13 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             MedicalEntryScreen(
                 whenText = journal.examWhen,
                 whereText = journal.examWhere,
+                injuriesText = journal.examInjuries,
                 saving = journal.saving,
                 canSave = journal.canSaveMedical,
                 region = region.region,
                 onWhenChange = journal::onExamWhenChange,
                 onWhereChange = journal::onExamWhereChange,
+                onInjuriesChange = journal::onExamInjuriesChange,
                 onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onSave = { journal.saveMedical(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,

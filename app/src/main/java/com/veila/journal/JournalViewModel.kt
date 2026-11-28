@@ -247,31 +247,63 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     var importSender by mutableStateOf("")
         private set
-    var importAdded by mutableStateOf(false)
+    /** Screenshots picked for the entry being written, already encrypted in the vault. */
+    var importShots by mutableStateOf<List<MediaRef>>(emptyList())
+        private set
+    var importError by mutableStateOf(false)
         private set
 
-    val canSaveImport: Boolean get() = !saving && importAdded
+    val canSaveImport: Boolean get() = !saving && importShots.isNotEmpty()
 
     fun startNewImport() {
+        val leftovers = importShots
+        importShots = emptyList()
+        if (leftovers.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { leftovers.forEach { media.delete(it.file) } }
         importSender = ""
-        importAdded = false
+        importError = false
         saving = false
     }
 
     fun onImportSenderChange(text: String) { importSender = text }
 
-    /** Simulated: a real import would pick a message/screenshot. This just marks one "added". */
-    fun simulateImport() { importAdded = true }
+    /** Screenshots from the photo picker. The originals stay where they are; Veila keeps
+     *  encrypted copies of the exact bytes (not re-encoded), so the hash is of the original. */
+    fun addImportShots(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch {
+            val added = withContext(Dispatchers.IO) {
+                uris.mapNotNull { uri ->
+                    runCatching { app.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?.let { MediaRef(media.put(it), MediaKind.IMAGE, simulated = false) }
+                }
+            }
+            importError = added.size < uris.size
+            importShots = importShots + added
+        }
+    }
+
+    fun removeImportShot(ref: MediaRef) {
+        importShots = importShots - ref
+        viewModelScope.launch(Dispatchers.IO) { media.delete(ref.file) }
+    }
 
     fun saveImport(regionName: String?, onSaved: () -> Unit) {
         if (!canSaveImport) return
         saving = true
+        val shots = importShots
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                val file = storeContent(PlaceholderMedia.png("Imported message (simulated)"), importSender.trim().ifBlank { null })
-                val metadata = buildMap { regionName?.let { put("region", it) } }
-                appendRecord(EntryType.IMPORT, EntrySource.IMPORTED, listOf(file), metadata)
+                val files = shots.mapIndexed { i, ref ->
+                    ContentFile(ref.file, sha256Hex(media.get(ref.file) ?: ByteArray(0)), "Screenshot ${i + 1}")
+                }
+                val metadata = buildMap {
+                    regionName?.let { put("region", it) }
+                    importSender.trim().takeIf { it.isNotBlank() }?.let { put("sender", it) }
+                }
+                appendRecord(EntryType.IMPORT, EntrySource.IMPORTED, files, metadata)
             }
+            importShots = emptyList() // saved now, so not a draft to discard
             startNewImport()
             reloadChain()
             onSaved()
@@ -457,29 +489,34 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var examWhere by mutableStateOf("")
         private set
+    var examInjuries by mutableStateOf("")
+        private set
 
-    val canSaveMedical: Boolean get() = !saving && (examWhen.isNotBlank() || examWhere.isNotBlank())
+    val canSaveMedical: Boolean get() = !saving && (examWhen.isNotBlank() || examWhere.isNotBlank() || examInjuries.isNotBlank())
 
     fun startNewMedical() {
         examWhen = ""
         examWhere = ""
+        examInjuries = ""
         saving = false
     }
 
     fun onExamWhenChange(text: String) { examWhen = text }
     fun onExamWhereChange(text: String) { examWhere = text }
+    fun onExamInjuriesChange(text: String) { examInjuries = text }
 
     fun saveMedical(regionName: String?, onSaved: () -> Unit) {
         if (!canSaveMedical) return
         saving = true
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                val text = "When: ${examWhen.trim()}\nWhere: ${examWhere.trim()}".toByteArray(Charsets.UTF_8)
+                val text = "When: ${examWhen.trim()}\nWhere: ${examWhere.trim()}\nInjuries: ${examInjuries.trim()}".toByteArray(Charsets.UTF_8)
                 val file = storeContent(text, "exam")
                 val metadata = buildMap {
                     regionName?.let { put("region", it) }
                     examWhen.trim().takeIf { it.isNotBlank() }?.let { put("examWhen", it) }
                     examWhere.trim().takeIf { it.isNotBlank() }?.let { put("examPlace", it) }
+                    examInjuries.trim().takeIf { it.isNotBlank() }?.let { put("injuries", it) }
                 }
                 appendRecord(EntryType.MEDICAL, EntrySource.CAPTURED, listOf(file), metadata)
             }

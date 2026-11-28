@@ -177,12 +177,17 @@
     <string name="note_what">What happened (optional)</string>
     <string name="note_who">Who was there (optional)</string>
 
-    <string name="import_add">Import a message or screenshot</string>
+    <string name="import_add">Add screenshots</string>
     <string name="import_sender">Sender (optional)</string>
     <string name="import_badge">imported</string>
 
     <string name="photo_overview">Overview photo</string>
     <string name="photo_closeup">Close-up photo</string>
+    <string name="import_add_more">Add more screenshots</string>
+    <string name="import_screenshot_n">Screenshot %1$d</string>
+    <string name="import_private_notice">Veila keeps encrypted copies of the screenshots. The originals stay in your gallery, so delete them there if someone may look.</string>
+    <string name="medical_injuries">What injuries? (optional)</string>
+    <string name="medical_injuries_hint">For example: bruise on left arm, cut above eye</string>
     <string name="photo_take">Take photo</string>
     <string name="photo_pick">From gallery</string>
     <string name="photo_remove">Remove</string>
