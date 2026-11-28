@@ -519,12 +519,14 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 places = help.places,
                 attribution = help.attribution,
                 fetched = help.fetched,
-                hasLocation = help.myLocation != null,
+                sortedByDistance = help.sortedByDistance,
                 locating = help.locating,
                 onAllCategories = toCategories,
                 onCallNumber = { launch(help.dialIntent(it)) },
-                onUseLocation = {
-                    if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
+                onSortName = help::sortByName,
+                onSortDistance = {
+                    help.sortByDistance()
+                    if (!help.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
                 },
                 onOpenPlace = { launch(help.mapsIntent(it)) },
                 onShowMap = { help.select(null); vm.go(Screen.HELP_MAP) },

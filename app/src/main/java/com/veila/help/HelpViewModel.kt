@@ -41,6 +41,24 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var selected by mutableStateOf<HelpPlace?>(null)
         private set
+    /** The user's sort choice. Distance order needs a known location; until then places stay A-Z. */
+    var sortMode by mutableStateOf(SortMode.DISTANCE)
+        private set
+
+    /** True when the list is actually in distance order right now. */
+    val sortedByDistance: Boolean get() = sortMode == SortMode.DISTANCE && myLocation != null
+
+    fun sortByName() {
+        sortMode = SortMode.NAME
+        refresh()
+    }
+
+    /** Distance order; the screen asks for location permission first if needed. */
+    fun sortByDistance() {
+        sortMode = SortMode.DISTANCE
+        refresh()
+        refreshLocation()
+    }
 
     private var allPlaces: List<HelpPlace> = emptyList()
     private var allNumbers: List<RegionNumber> = emptyList()
@@ -87,8 +105,13 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
 
     private fun refresh() {
         val c = category
-        places = if (c.showsPlaces) sortPlaces(allPlaces.filter { it.type.category == c }, myLocation?.lat, myLocation?.lon)
-        else emptyList()
+        // Distances are shown whenever the location is known, even in A-Z order.
+        val withDistance = sortPlaces(allPlaces.filter { it.type.category == c }, myLocation?.lat, myLocation?.lon)
+        places = when {
+            !c.showsPlaces -> emptyList()
+            sortMode == SortMode.NAME -> withDistance.sortedBy { it.place.name }
+            else -> withDistance
+        }
         contacts = allNumbers.filter { c in it.categories }.map { ContactUi(it.label, it.label, it.number, it.note ?: "") }
     }
 
@@ -106,3 +129,5 @@ class HelpViewModel(private val app: Application) : AndroidViewModel(app) {
 
 fun formatDistance(meters: Double): String =
     if (meters < 1000) "${(meters / 10).toInt() * 10} m" else String.format(Locale.getDefault(), "%.1f km", meters / 1000)
+
+enum class SortMode { NAME, DISTANCE }

@@ -1,5 +1,21 @@
 package com.veila.help
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -93,21 +109,22 @@ fun HelpCategoryScreen(
     places: List<PlaceWithDistance>,
     attribution: String,
     fetched: String,
-    hasLocation: Boolean,
+    sortedByDistance: Boolean,
     locating: Boolean,
     onAllCategories: () -> Unit,
     onCallNumber: (String) -> Unit,
-    onUseLocation: () -> Unit,
+    onSortName: () -> Unit,
+    onSortDistance: () -> Unit,
     onOpenPlace: (HelpPlace) -> Unit,
     onShowMap: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
-    AppScaffold(categoryTitle(category), onQuickExit) { padding ->
+    // Back to all categories is the arrow in the top-left corner, next to the title.
+    AppScaffold(categoryTitle(category), onQuickExit, onBack = onAllCategories) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Column(Modifier.padding(top = 8.dp)) { BigBackButton(stringResource(R.string.help_all_categories), onAllCategories) } }
             if (category == HelpCategory.SHELTERS) {
                 item { InfoCard(stringResource(R.string.shelters_secret_note)) }
             }
@@ -117,19 +134,17 @@ fun HelpCategoryScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.help_nearby), style = MaterialTheme.typography.titleLarge)
                         DataNotice(attribution, fetched)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // "Show map" on the left, the sort menu on the right of the same row.
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(onClick = onShowMap) { Text(stringResource(R.string.help_show_map)) }
-                            if (!hasLocation) {
-                                OutlinedButton(onClick = onUseLocation, enabled = !locating) {
-                                    Text(stringResource(R.string.help_use_location))
-                                }
-                            }
+                            Spacer(Modifier.weight(1f))
+                            SortMenu(sortedByDistance, onSortName, onSortDistance)
                         }
                         SmallNote(
                             stringResource(
                                 when {
                                     locating -> R.string.help_locating
-                                    hasLocation -> R.string.help_sorted_distance
+                                    sortedByDistance -> R.string.help_sorted_distance
                                     else -> R.string.help_sorted_name
                                 }
                             )
@@ -155,10 +170,44 @@ private fun ContactCard(c: ContactUi, onCall: (String) -> Unit) {
                     shape = AppShape.tile,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-                ) { Text(stringResource(R.string.help_call, phone), style = AppText.homeTile) }
+                ) {
+                    // Phone icon and the number, centred in the button.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.ic_phone), stringResource(R.string.call), Modifier.size(28.dp))
+                        Text(phone, style = AppText.homeTile, modifier = Modifier.padding(start = 8.dp))
+                    }
+                }
             }
         }
     }
+}
+
+/** Sort icon button (same height as the buttons next to it) with a drop-down of the two orders. */
+@Composable
+private fun SortMenu(sortedByDistance: Boolean, onSortName: () -> Unit, onSortDistance: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        OutlinedIconButton(
+            onClick = { open = true },
+            shape = ButtonDefaults.outlinedShape,
+            modifier = Modifier.height(ButtonDefaults.MinHeight).width(ButtonDefaults.MinHeight + 16.dp),
+        ) {
+            Icon(painterResource(R.drawable.ic_sort), stringResource(R.string.help_sort))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            SortOption(stringResource(R.string.help_sort_name), selected = !sortedByDistance) { open = false; onSortName() }
+            SortOption(stringResource(R.string.help_sort_distance), selected = sortedByDistance) { open = false; onSortDistance() }
+        }
+    }
+}
+
+@Composable
+private fun SortOption(label: String, selected: Boolean, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(label) },
+        onClick = onClick,
+        trailingIcon = if (selected) ({ Icon(Icons.Filled.Check, contentDescription = null) }) else null,
+    )
 }
 
 @Composable
