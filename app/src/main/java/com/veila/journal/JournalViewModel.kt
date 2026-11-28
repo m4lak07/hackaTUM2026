@@ -154,7 +154,9 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         val alreadyAttached = all.mapNotNull { it.refersTo }.toSet()
         val pending = all.filter { it.refersTo == null && it.id !in alreadyAttached }
         for (target in pending) {
-            val hashBytes = target.recordHash.toByteArray(Charsets.UTF_8)
+            // RFC 3161 wants the raw 32-byte SHA-256 digest; recordHash is its hex string.
+            // (Sending the hex text's bytes made the TSA reject every request with HTTP 400.)
+            val hashBytes = hexToBytes(target.recordHash)
             val request = TimestampClient.buildRequest(hashBytes)
             val response = runCatching { TimestampClient.send(TsaConfig.url, request) }.getOrNull() ?: continue
             val confirmed = TimestampClient.parseAndVerify(request, response, hashBytes) ?: continue
@@ -496,3 +498,6 @@ fun journalEmailIntent(context: Context, email: String, subject: String, body: S
         else -> Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 }
+
+private fun hexToBytes(hex: String): ByteArray =
+    ByteArray(hex.length / 2) { i -> hex.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
