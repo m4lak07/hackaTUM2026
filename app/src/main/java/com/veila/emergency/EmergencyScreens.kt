@@ -74,7 +74,7 @@ fun EmergencyScreen(
                     onClick = onSms,
                     enabled = !preparing,
                     shape = AppShape.tile,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
                 ) { Text(stringResource(R.string.emergency_send_message, who), style = AppText.homeTile) }
                 Card(Modifier.fillMaxWidth()) {
