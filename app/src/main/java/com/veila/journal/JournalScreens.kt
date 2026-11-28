@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -302,10 +303,6 @@ private fun LegacyEntryCard(e: JournalEntry, fmt: DateFormat, isFirst: Boolean, 
                 if (e.text.isNotBlank()) {
                     Text(e.text, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                if (e.media.isNotEmpty()) {
-                    val labels = e.media.mapNotNull { it.label }
-                    SmallLine(if (labels.isNotEmpty()) labels.joinToString(", ") else e.media.size.toString())
-                }
             }
         }
     }
@@ -379,11 +376,11 @@ private fun ChainEntryCard(
                     if (noteText != null) {
                         Text(noteText, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    if (record.files.isNotEmpty()) {
-                        val labels = record.files.mapNotNull { it.label }
-                        SmallLine(if (labels.isNotEmpty()) labels.joinToString(", ") else record.files.size.toString())
-                    }
-                    TextButton(onClick = onDelete) { Text(stringResource(R.string.chain_delete_action)) }
+                    TextButton(
+                        onClick = onDelete,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                        modifier = Modifier.heightIn(min = 1.dp),
+                    ) { Text(stringResource(R.string.chain_delete_action)) }
                 }
             }
         }
