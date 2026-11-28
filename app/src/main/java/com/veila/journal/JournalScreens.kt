@@ -433,7 +433,9 @@ private fun entryTypeLabel(type: EntryType): String = stringResource(
     }
 )
 
-private fun entryTypeIcon(type: EntryType): Int = when (type) {
+/** Not file-private - reused by [EntryTypeScreen] so "New entry" shows the same pictograms as
+ *  the history timeline. */
+fun entryTypeIcon(type: EntryType): Int = when (type) {
     EntryType.NOTE -> R.drawable.ic_entry_note
     EntryType.IMPORT -> R.drawable.ic_entry_import
     EntryType.PHOTO -> R.drawable.ic_entry_photo

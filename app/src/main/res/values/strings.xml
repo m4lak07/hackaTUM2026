@@ -168,9 +168,7 @@
     <string name="entry_import">Messages and screenshots</string>
     <string name="entry_import_sub">Keep threatening messages with date and sender.</string>
     <string name="entry_photo">Photo of injuries or damage</string>
-    <string name="entry_photo_sub">One overview photo and one close-up, with a coin or ruler for scale. No filters.</string>
     <string name="entry_audio">Audio recording</string>
-    <string name="entry_audio_sub">See what applies in your place first.</string>
     <string name="entry_medical">Medical examination</string>
     <string name="entry_medical_sub">Log the date and place of an exam.</string>
 
