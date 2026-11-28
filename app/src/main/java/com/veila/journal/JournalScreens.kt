@@ -43,20 +43,7 @@ fun JournalScreen(entries: List<JournalEntry>?, onNew: () -> Unit, onBack: () ->
             NoteText(stringResource(R.string.journal_note))
             if (entries != null && entries.isEmpty()) Text(stringResource(R.string.journal_empty))
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(entries.orEmpty()) { e ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(fmt.format(Date(e.createdAt)), style = MaterialTheme.typography.labelMedium)
-                            Text(e.text)
-                            if (e.lat != null && e.lon != null) {
-                                Text(
-                                    stringResource(R.string.journal_location_value, e.lat, e.lon),
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                        }
-                    }
-                }
+                items(entries.orEmpty()) { e -> EntryCard(e, fmt) }
             }
         }
     }
@@ -128,3 +115,51 @@ private fun NoteText(text: String) = Text(
     style = MaterialTheme.typography.bodySmall,
     color = MaterialTheme.colorScheme.onSurfaceVariant,
 )
+
+/** One timeline row: date, time, type, and whatever that type recorded. */
+@Composable
+private fun EntryCard(e: JournalEntry, fmt: DateFormat) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(fmt.format(Date(e.createdAt)), style = MaterialTheme.typography.labelMedium)
+                Text(entryTypeLabel(e.type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                if (e.imported) {
+                    Text(stringResource(R.string.import_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                }
+            }
+            if (e.text.isNotBlank()) Text(e.text)
+            e.happenedAt?.let { SmallLine(it) }
+            e.happenedWhere?.let { SmallLine(it) }
+            e.whoWasThere?.let { SmallLine(it) }
+            e.examPlace?.let { SmallLine(it) }
+            e.durationMs?.let { SmallLine(stringResource(R.string.audio_length, formatDuration(it))) }
+            if (e.media.isNotEmpty()) {
+                val labels = e.media.mapNotNull { it.label }
+                SmallLine(if (labels.isNotEmpty()) labels.joinToString(", ") else e.media.size.toString())
+            }
+            if (e.lat != null && e.lon != null) {
+                SmallLine(stringResource(R.string.journal_location_value, e.lat, e.lon))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SmallLine(text: String) = Text(text, style = MaterialTheme.typography.bodySmall)
+
+@Composable
+private fun entryTypeLabel(type: EntryType): String = stringResource(
+    when (type) {
+        EntryType.NOTE -> R.string.timeline_type_note
+        EntryType.IMPORT -> R.string.timeline_type_import
+        EntryType.PHOTO -> R.string.timeline_type_photo
+        EntryType.AUDIO -> R.string.timeline_type_audio
+        EntryType.MEDICAL -> R.string.timeline_type_medical
+    }
+)
+
+private fun formatDuration(ms: Long): String {
+    val totalSeconds = ms / 1000
+    return String.format(java.util.Locale.US, "%d:%02d", totalSeconds / 60, totalSeconds % 60)
+}
