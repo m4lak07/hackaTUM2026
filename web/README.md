@@ -1,8 +1,8 @@
 # Veila helper sign-up
 
 A small website where lawyers sign up to be listed as contacts in the Veila app.
-Vite + TypeScript, data in Supabase. Only Munich accepts sign-ups for now; Amsterdam, Mumbai,
-Seoul and Chicago are shown as "Coming soon".
+Vite + TypeScript, data in Supabase. Munich and Mumbai accept sign-ups; Amsterdam, Seoul and Chicago
+are shown as "Coming soon".
 
 ## Setup
 
@@ -22,7 +22,8 @@ returned by `public_helpers(region)`, and only the public fields (no registratio
 
 ## Opening another city
 
-1. `src/regions.ts`: set `enabled: true` for the region.
+1. `src/regions.ts`: set `enabled: true` for the region and check its wording (registration
+   label, authority example, languages).
 2. Supabase SQL editor: `update public.helper_regions set accepting = true where code = 'NL';`
 
 ## Security model
@@ -40,5 +41,11 @@ returned by `public_helpers(region)`, and only the public fields (no registratio
 - `npm run test:db`: runs `schema.sql` plus `supabase/test.sql` in a throwaway local Postgres
   container (needs Docker). Fake data only; nothing touches Supabase.
 - `npm run test:remote`: tries the same anonymous attacks against your real project with the
-  key from `.env.local`. It leaves one fake pending row named "TEST - delete me"; delete it in
-  the Table Editor afterwards.
+  key from `.env.local`. It leaves two fake pending rows (Munich and Mumbai) named
+  "TEST - delete me"; delete them in the Table Editor afterwards.
+
+## Third-party code
+
+`src/background/fluid.ts` is adapted from
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) by Pavel Dobryakov
+(MIT licence, kept at the top of the file). The gradient blobs in `src/background/blobs.ts` are our own.

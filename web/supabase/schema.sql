@@ -24,7 +24,7 @@ create table if not exists public.helper_regions (
 insert into public.helper_regions (code, city, accepting) values
   ('DE',    'Munich',    true),
   ('NL',    'Amsterdam', false),
-  ('IN',    'Mumbai',    false),
+  ('IN',    'Mumbai',    true),
   ('KR',    'Seoul',     false),
   ('US-IL', 'Chicago',   false)
 on conflict (code) do nothing;

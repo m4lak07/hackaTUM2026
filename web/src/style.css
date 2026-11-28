@@ -1,98 +1,307 @@
+/* Belleza, self-hosted from the @fontsource package (no Google servers). Used only for the "Veila" heading. */
+@import "@fontsource/belleza/latin-400.css";
+
+/* Veila helper sign-up: pink text on a frosted glass card over a deep, slowly moving plum background. */
 :root {
-  --bg: #f7f5fb;
-  --surface: #ffffff;
-  --text: #1f1a2b;
-  --muted: #6b6478;
-  --border: #ddd6e8;
-  --accent: #5b3fa3;
-  --accent-text: #ffffff;
-  --error-bg: #fdecec;
-  --error-text: #9b1c1c;
-  --radius: 10px;
-  color-scheme: light dark;
+  --pink: #f5d7e3;
+  --plum: #560450;
+  --text: var(--pink);
+  --deep: #1a0118;             /* deep plum shade for the page base */
+  --text-soft: #e6c4d4;        /* hint text: pink with a touch of plum, AA on the card */
+  --card-tint: rgba(26, 1, 24, 0.42);
+  --field: rgba(26, 1, 24, 0.55);
+  --field-focus: rgba(26, 1, 24, 0.72);
+  --field-border: rgba(245, 215, 227, 0.22);
+  --field-border-hover: rgba(245, 215, 227, 0.45);
+  --line: rgba(245, 215, 227, 0.14);
+  --glass-edge: rgba(245, 215, 227, 0.24);
+  --focus: rgba(245, 215, 227, 0.3);
+  --radius-card: 28px;
+  --radius: 14px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16131d;
-    --surface: #211d2b;
-    --text: #ece8f4;
-    --muted: #a69fb5;
-    --border: #3a3448;
-    --accent: #a98bf0;
-    --accent-text: #16131d;
-    --error-bg: #3a1c1f;
-    --error-text: #ffb4b4;
-  }
-}
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100vh;
+  display: flow-root; /* keeps the card's margin inside body, so the background has no top band */
   color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* static gradient: the reduced-motion / no-JS background and the base under the blobs */
+  background:
+    radial-gradient(60vmax 60vmax at 15% 20%, rgba(86, 4, 80, 0.7), rgba(86, 4, 80, 0) 70%),
+    radial-gradient(70vmax 70vmax at 85% 85%, rgba(86, 4, 80, 0.5), rgba(86, 4, 80, 0) 70%),
+    var(--deep);
+  background-attachment: fixed;
 }
-main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { margin: 0 0 8px; font-size: 1.75rem; }
-.lead { color: var(--muted); margin: 0 0 24px; }
+
+/* ---- background layers ---------------------------------------------------- */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-blobs { position: absolute; inset: 0; }
+.bg-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.bg-fluid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  filter: blur(6px); /* no crisp wisp edges */
+  transition: opacity 3s var(--ease);
+}
+.bg-fluid.visible { opacity: 0.65; }
+.bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-repeat: repeat;
+}
+
+/* ---- card ------------------------------------------------------------------ */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto 56px;
+  padding: 40px 40px 44px;
+  /* frosted glass: a faint pink sheen over a dark tint, blurred backdrop, light edge */
+  background:
+    linear-gradient(150deg, rgba(245, 215, 227, 0.1) 0%, rgba(245, 215, 227, 0.04) 45%, rgba(245, 215, 227, 0.02) 100%),
+    var(--card-tint);
+  -webkit-backdrop-filter: blur(30px) saturate(1.5);
+  backdrop-filter: blur(30px) saturate(1.5);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 227, 0.28),
+    inset 0 0 40px rgba(245, 215, 227, 0.04),
+    0 30px 80px -24px rgba(0, 0, 0, 0.6),
+    0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+h1 { margin: 0 0 10px; font-size: 2.6rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+h2 { margin: 0 0 8px; font-size: 1.4rem; font-weight: 650; }
+.lead { margin: 0 0 32px; color: var(--text-soft); text-align: center; }
+
+/* "Veila" above the card in Belleza: light purple (a pink/plum mix) with a soft dark halo, so it
+   stays readable even when a pink wisp drifts behind it. Belleza has one weight; the thin stroke
+   in the same colour makes it a little bolder. */
+.brand {
+  position: relative;
+  z-index: 1;
+  margin: 48px auto 24px;
+  font-family: "Belleza", Georgia, "Times New Roman", serif;
+  font-size: 3.8rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: #cfa4c2;
+  -webkit-text-stroke: 1.2px #cfa4c2;
+  text-align: center;
+  text-shadow:
+    0 0 18px rgba(26, 1, 24, 0.75),
+    0 0 42px rgba(26, 1, 24, 0.6),
+    0 2px 4px rgba(26, 1, 24, 0.5);
+}
+
 fieldset {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  margin: 0 0 16px;
-  padding: 16px;
+  margin: 0;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
 }
-legend { font-weight: 600; padding: 0 6px; }
-label { display: block; margin: 0 0 12px; font-weight: 500; }
+legend { padding: 0 0 12px; font-weight: 650; font-size: 1.05rem; float: left; width: 100%; }
+legend ~ * { clear: both; } /* everything after the heading starts below it, even after a hidden hint */
+
+label { display: block; margin: 0 0 16px; font-weight: 550; }
+.optional, .hint { color: var(--text-soft); font-weight: 400; font-size: 0.92rem; }
+.hint { margin: 0 0 12px; }
+
+/* ---- inputs ---------------------------------------------------------------- */
 input:not([type=checkbox]):not([type=radio]) {
   display: block;
   width: 100%;
-  margin-top: 4px;
-  padding: 10px 12px;
+  margin-top: 6px;
+  padding: 12px 14px;
   font: inherit;
+  font-weight: 400;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  background: var(--field);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
 }
-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.optional, .hint { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
-.hint { margin: 0 0 8px; }
-.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
-.checks.inline { display: flex; gap: 24px; }
-label.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 0 0 8px; }
-label.check input { margin-top: 4px; }
-.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+input::placeholder { color: var(--text-soft); opacity: 0.8; }
+input:not([type=checkbox]):not([type=radio]):hover { border-color: var(--field-border-hover); }
+input:not([type=checkbox]):not([type=radio]):focus {
+  outline: none;
+  background: var(--field-focus);
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px var(--focus);
+}
+input[type=checkbox], input[type=radio] {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--pink);
+  flex: none;
+}
+input[type=checkbox]:focus-visible, input[type=radio]:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 20px; }
+.checks.inline { display: flex; flex-wrap: wrap; gap: 28px; }
+label.check { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; font-weight: 400; cursor: pointer; }
+
+/* ---- regions --------------------------------------------------------------- */
+.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .region {
   position: relative;
   margin: 0;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-}
-.region input { position: absolute; opacity: 0; }
-.region:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.region:has(input:focus-visible) { outline: 2px solid var(--accent); }
-.region .city { display: block; font-weight: 600; }
-.region .country { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
-.region.disabled { opacity: 0.5; cursor: not-allowed; }
-.privacy { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
-.privacy p { margin: 0 0 6px; }
-.privacy strong { color: var(--text); }
-.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.banner { padding: 12px 14px; border-radius: 8px; margin: 0 0 16px; }
-.banner.error { background: var(--error-bg); color: var(--error-text); }
-button {
-  width: 100%;
-  padding: 14px;
-  font: inherit;
-  font-weight: 600;
-  color: var(--accent-text);
-  background: var(--accent);
-  border: 0;
+  padding: 14px 16px;
+  background: var(--field);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   cursor: pointer;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
 }
-button:disabled { opacity: 0.6; cursor: default; }
-#done { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-#done h2 { margin-top: 0; }
+.region input { position: absolute; opacity: 0; pointer-events: none; }
+.region:hover { border-color: var(--field-border-hover); }
+.region:has(input:checked) {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 1px var(--pink), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+}
+.region:has(input:focus-visible) { box-shadow: 0 0 0 4px var(--focus); }
+.region .city { display: block; font-weight: 650; }
+.region .country { display: block; color: var(--text-soft); font-size: 0.88rem; font-weight: 400; }
+.region.disabled {
+  cursor: not-allowed;
+  background: transparent;
+  border-style: dashed;
+}
+.region.disabled:hover { border-color: var(--field-border); }
+
+/* ---- privacy --------------------------------------------------------------- */
+.privacy { font-size: 0.94rem; margin-bottom: 16px; }
+.privacy p { margin: 0 0 8px; }
+.privacy a { color: var(--text); text-underline-offset: 3px; }
+.privacy a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; border-radius: 4px; }
+
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---- messages -------------------------------------------------------------- */
+.banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 8px 0 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  animation: settle 0.5s var(--ease);
+}
+.banner.error {
+  color: var(--text);
+  background: rgba(26, 1, 24, 0.8);
+  border: 1px solid rgba(245, 215, 227, 0.4);
+  border-left: 4px solid var(--pink);
+}
+.banner.error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--plum);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.banner[hidden] { display: none; }
+
+/* ---- button ---------------------------------------------------------------- */
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  font: inherit;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--plum);
+  background: var(--pink);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(30, 0, 28, 0.6);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+button:hover { background: #f9e4ec; box-shadow: 0 14px 28px -12px rgba(30, 0, 28, 0.7); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--plum), 0 0 0 7px var(--pink); }
+button:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+/* ---- success --------------------------------------------------------------- */
+#done { text-align: center; padding: 24px 8px 8px; animation: settle 0.6s var(--ease); }
+#done[hidden] { display: none; }
+#done p { margin: 0 auto; max-width: 440px; }
+.done-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--plum);
+  font-size: 1.6rem;
+  box-shadow: 0 10px 24px -12px rgba(30, 0, 28, 0.6);
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- mobile ---------------------------------------------------------------- */
+@media (max-width: 720px) {
+  main { margin: 0 16px 16px; padding: 28px 20px 32px; border-radius: 22px; }
+  .brand { margin: 28px auto 18px; font-size: 3rem; -webkit-text-stroke-width: 1px; }
+  .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checks { grid-template-columns: 1fr; }
+}
+
+/* ---- reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  button:hover { transform: none; }
+}
+
+/* without backdrop-filter support, make the card nearly solid */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  main { background: rgba(26, 1, 24, 0.88); }
+}
+
+/* languages: a centred block of equal columns */
+#languages {
+  grid-template-columns: repeat(auto-fit, 150px);
+  justify-content: center;
+  gap: 4px 24px;
+  margin: 0 auto 16px;
+}
+#languages-hint { text-align: center; }
+@media (max-width: 720px) {
+  #languages { grid-template-columns: repeat(2, 140px); }
+}

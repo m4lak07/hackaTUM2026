@@ -41,6 +41,8 @@ set role anon;
 do $$ begin
   execute pg_temp.row_sql('valid@example.invalid');
   raise notice 'PASS  anon can submit a valid pending Munich entry';
+  execute pg_temp.row_sql('mumbai@example.invalid', region => 'IN');
+  raise notice 'PASS  anon can submit a valid pending Mumbai entry';
 end $$;
 
 select pg_temp.expect_fail('anon cannot read the helpers table',
@@ -61,8 +63,6 @@ select pg_temp.expect_fail('anon cannot delete',
   'delete from public.helpers');
 select pg_temp.expect_fail('anon cannot submit Amsterdam (NL)',
   pg_temp.row_sql('nl@example.invalid', region => 'NL'));
-select pg_temp.expect_fail('anon cannot submit Mumbai (IN)',
-  pg_temp.row_sql('in@example.invalid', region => 'IN'));
 select pg_temp.expect_fail('anon cannot submit Seoul (KR)',
   pg_temp.row_sql('kr@example.invalid', region => 'KR'));
 select pg_temp.expect_fail('anon cannot submit Chicago (US-IL)',
@@ -96,12 +96,14 @@ select pg_temp.expect_true('public_helpers hides registration number, status, id
    from public.public_helpers('DE') p));
 select pg_temp.expect_true('public_helpers returns nothing for other regions',
   (select count(*) = 0 from public.public_helpers('NL')));
+select pg_temp.expect_true('the pending Mumbai entry is not public',
+  (select count(*) = 0 from public.public_helpers('IN')));
 reset role;
 
 -- --------------------------------------------------------- rate limits
 set role anon;
 do $$ begin
-  for i in 1..19 loop  -- 1 row so far; 19 more makes 20 in the window
+  for i in 1..18 loop  -- 2 rows so far; 18 more makes 20 in the window
     execute pg_temp.row_sql('burst' || i || '@example.invalid');
   end loop;
 end $$;

@@ -1,7 +1,10 @@
 import "./style.css";
-import { REGIONS } from "./regions";
-import { AREAS_OF_LAW, LANGUAGES, collectLanguages, validate, type HelperSignup } from "./form";
+import { startBackground } from "./background";
+import { REGIONS, type Region } from "./regions";
+import { AREAS_OF_LAW, collectLanguages, validate, type HelperSignup } from "./form";
 import { supabase, supabaseConfigured, secretKeyRejected } from "./supabase";
+
+startBackground();
 
 const form = document.querySelector<HTMLFormElement>("#signup")!;
 const formError = document.querySelector<HTMLElement>("#form-error")!;
@@ -9,6 +12,10 @@ const configError = document.querySelector<HTMLElement>("#config-error")!;
 const submitButton = document.querySelector<HTMLButtonElement>("#submit")!;
 const done = document.querySelector<HTMLElement>("#done")!;
 const authorityInput = form.elements.namedItem("registering_authority") as HTMLInputElement;
+const registrationLabel = document.querySelector<HTMLElement>("#registration-label")!;
+const languagesBox = document.querySelector<HTMLElement>("#languages")!;
+const languagesHint = document.querySelector<HTMLElement>("#languages-hint")!;
+const otherLanguagesInput = form.elements.namedItem("other_languages") as HTMLInputElement;
 
 function el(tag: string, props: Record<string, unknown> = {}, ...children: (Node | string)[]): HTMLElement {
   const node = Object.assign(document.createElement(tag), props);
@@ -17,10 +24,26 @@ function el(tag: string, props: Record<string, unknown> = {}, ...children: (Node
 }
 
 // ---- render options -------------------------------------------------------
+/** Switches the region-specific wording and language list; keeps languages the person already chose. */
+function applyRegion(r: Region) {
+  registrationLabel.textContent = r.registrationLabel;
+  authorityInput.placeholder = r.authorityExample;
+
+  const chosen = checkedValues("languages");
+  languagesBox.replaceChildren(
+    ...r.languages.map((l) =>
+      el("label", { className: "check" },
+        el("input", { type: "checkbox", name: "languages", value: l, checked: chosen.includes(l) }), " " + l)),
+  );
+  const notOffered = chosen.filter((l) => !r.languages.includes(l));
+  if (notOffered.length) otherLanguagesInput.value = collectLanguages(notOffered, otherLanguagesInput.value).join(", ");
+  languagesHint.hidden = true;
+}
+
 const regionsBox = document.querySelector("#regions")!;
 for (const r of REGIONS) {
   const input = el("input", { type: "radio", name: "region", value: r.code, disabled: !r.enabled });
-  input.addEventListener("change", () => (authorityInput.placeholder = r.authorityExample));
+  input.addEventListener("change", () => applyRegion(r));
   regionsBox.append(
     el("label", { className: r.enabled ? "region" : "region disabled" },
       input,
@@ -31,18 +54,13 @@ for (const r of REGIONS) {
 }
 const enabled = REGIONS.filter((r) => r.enabled);
 if (enabled.length === 1) {
-  const only = form.querySelector<HTMLInputElement>(`input[name=region][value="${enabled[0].code}"]`)!;
-  only.checked = true;
-  authorityInput.placeholder = enabled[0].authorityExample;
+  form.querySelector<HTMLInputElement>(`input[name=region][value="${enabled[0].code}"]`)!.checked = true;
+  applyRegion(enabled[0]);
 }
 
 const areasBox = document.querySelector("#areas")!;
 for (const a of AREAS_OF_LAW) {
   areasBox.append(el("label", { className: "check" }, el("input", { type: "checkbox", name: "areas_of_law", value: a.value }), " " + a.label));
-}
-const languagesBox = document.querySelector("#languages")!;
-for (const l of LANGUAGES) {
-  languagesBox.append(el("label", { className: "check" }, el("input", { type: "checkbox", name: "languages", value: l }), " " + l));
 }
 
 // ---- config check ---------------------------------------------------------
@@ -88,6 +106,7 @@ form.addEventListener("submit", async (event) => {
   // Spam trap filled in: pretend it worked, send nothing.
   if (text("website")) return showDone();
 
+  if (!checkedValues("region")[0]) return showError("Choose a region.");
   const proBono = checkedValues("pro_bono")[0];
   if (!proBono) return showError("Answer the pro bono question.");
 

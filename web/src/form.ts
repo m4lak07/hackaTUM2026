@@ -10,8 +10,6 @@ export const AREAS_OF_LAW: { value: string; label: string }[] = [
   { value: "social_benefits", label: "Social benefits" },
 ];
 
-export const LANGUAGES = ["German", "English", "Turkish", "Arabic", "Russian", "Ukrainian", "Polish", "French", "Spanish", "Italian"];
-
 export const LIMITS = {
   fullName: 120,
   firm: 160,
