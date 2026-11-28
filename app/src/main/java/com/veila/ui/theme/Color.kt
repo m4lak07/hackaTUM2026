@@ -20,7 +20,7 @@ object VeilaColors {
 
     // Dark-mode palette.
     val SignatureDark = Color(0xFF9D2677)
-    val SecondaryDark = Color(0xFFC37DBA)
+    val SecondaryDark = Color(0xFFD686CC)
     val NightBg = Color(0xFF111827)
     val EmergencyDark = Color(0xFFA03015)
     val ExtraDark = Color(0xFF7B8A74)
