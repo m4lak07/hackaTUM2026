@@ -12,7 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -32,6 +37,7 @@ import java.util.Locale
 fun AudioEntryScreen(
     recording: Boolean,
     durationMs: Long,
+    level: Float,
     hasRecording: Boolean,
     error: Boolean,
     micDenied: Boolean,
@@ -65,6 +71,7 @@ fun AudioEntryScreen(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
+                LevelBar(level)
                 Button(onClick = onStop, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.audio_stop)) }
             } else {
                 Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.audio_start)) }
@@ -87,6 +94,20 @@ fun AudioEntryScreen(
             }
         }
     }
+}
+
+/** Live microphone level. Flat means no sound is reaching the microphone. */
+@Composable
+private fun LevelBar(level: Float) {
+    // Speech peaks sit low on a linear scale; a square root makes normal talking clearly visible.
+    val shown by animateFloatAsState(kotlin.math.sqrt(level), animationSpec = tween(90), label = "micLevel")
+    LinearProgressIndicator(
+        progress = { shown },
+        modifier = Modifier.fillMaxWidth().height(10.dp),
+        color = MaterialTheme.colorScheme.primary,
+        trackColor = MaterialTheme.colorScheme.primaryContainer,
+        drawStopIndicator = {},
+    )
 }
 
 private fun formatDuration(ms: Long): String {

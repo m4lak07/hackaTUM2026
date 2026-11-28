@@ -378,6 +378,9 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var audioError by mutableStateOf(false)
         private set
+    /** Current input loudness while recording, 0..1. */
+    var audioLevel by mutableStateOf(0f)
+        private set
 
     private val recorder = AudioRecorder(app)
 
@@ -409,9 +412,11 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val start = System.currentTimeMillis()
             while (audioRecording) {
-                delay(200)
+                delay(100)
                 audioDurationMs = System.currentTimeMillis() - start
+                audioLevel = recorder.level()
             }
+            audioLevel = 0f
         }
     }
 

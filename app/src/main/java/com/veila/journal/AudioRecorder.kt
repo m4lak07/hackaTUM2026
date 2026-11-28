@@ -39,6 +39,10 @@ class AudioRecorder(private val context: Context) {
         }
     }
 
+    /** Loudest input since the last call, 0..1. Drives the level bar, so the user can see the
+     *  microphone is actually picking up sound. */
+    fun level(): Float = (runCatching { recorder?.maxAmplitude ?: 0 }.getOrDefault(0) / 32767f).coerceIn(0f, 1f)
+
     /** False if nothing usable was recorded (e.g. stopped within a split second). */
     fun stop(): Boolean {
         val r = recorder ?: return false

@@ -422,6 +422,7 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             AudioEntryScreen(
                 recording = journal.audioRecording,
                 durationMs = journal.audioDurationMs,
+                level = journal.audioLevel,
                 hasRecording = journal.audioHasRecording,
                 error = journal.audioError,
                 micDenied = micDenied,
