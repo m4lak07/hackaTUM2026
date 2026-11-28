@@ -522,7 +522,7 @@ private fun Screens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit) {
     }
 }
 
-private const val SWIPE_MS = 150
+private const val SWIPE_MS = 90
 
 private val TAB_ROOTS = setOf(Screen.SETTINGS, Screen.EMERGENCY, Screen.JOURNAL, Screen.HELP, Screen.LEGAL_INFO)
 
