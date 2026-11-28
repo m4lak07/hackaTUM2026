@@ -29,4 +29,19 @@ class JournalStoreTest {
         file.appendText("not-valid\n")
         assertEquals(listOf("kept"), store.all().map { it.text })
     }
+
+    /** A line written by the pre-entry-types build: only createdAt/text/lat/lon. Must still decode. */
+    @Test fun decodesALegacyFourFieldLine() {
+        val legacyJson = """{"createdAt":1000,"text":"legacy entry","lat":48.1,"lon":11.5}"""
+        val crypto = AesGcmCrypto { key }
+        val sealed = crypto.encrypt(legacyJson.toByteArray())
+        val file = File.createTempFile("journal", ".dat").apply { delete(); deleteOnExit() }
+        file.appendText(java.util.Base64.getEncoder().encodeToString(sealed) + "\n")
+
+        val entry = JournalStore(file, crypto).all().single()
+        assertEquals("legacy entry", entry.text)
+        assertEquals(EntryType.NOTE, entry.type)
+        assertEquals(emptyList<MediaRef>(), entry.media)
+        assertEquals(null, entry.regionName)
+    }
 }

@@ -19,6 +19,9 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store by lazy {
         JournalStore(File(app.filesDir, "journal.dat"), AesGcmCrypto { KeystoreKeys.getOrCreate("journal") })
     }
+    private val media by lazy {
+        MediaVault(File(app.filesDir, "journal_media"), AesGcmCrypto { KeystoreKeys.getOrCreate("journal") })
+    }
 
     var entries by mutableStateOf<List<JournalEntry>?>(null)
         private set

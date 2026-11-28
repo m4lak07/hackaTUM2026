@@ -6,12 +6,38 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.Base64
 
+enum class EntryType { NOTE, IMPORT, PHOTO, AUDIO, MEDICAL }
+enum class MediaKind { IMAGE, SCREENSHOT }
+
+/** One captured or imported file, encrypted separately under filesDir/journal_media. */
+@Serializable
+data class MediaRef(
+    val file: String,
+    val kind: MediaKind,
+    val label: String? = null,
+    val simulated: Boolean = true,
+)
+
+/**
+ * [text] was the only free-form field; it's now optional ("all fields optional" for a written
+ * note) and the newer fields are all nullable with defaults, so an existing 4-field stored line
+ * decodes fine with [type] defaulting to [EntryType.NOTE] and everything else empty.
+ */
 @Serializable
 data class JournalEntry(
     val createdAt: Long,
-    val text: String,
+    val text: String = "",
     val lat: Double? = null,
     val lon: Double? = null,
+    val type: EntryType = EntryType.NOTE,
+    val regionName: String? = null,
+    val happenedAt: String? = null,
+    val happenedWhere: String? = null,
+    val whoWasThere: String? = null,
+    val media: List<MediaRef> = emptyList(),
+    val imported: Boolean = false,
+    val durationMs: Long? = null,
+    val examPlace: String? = null,
 )
 
 /**
