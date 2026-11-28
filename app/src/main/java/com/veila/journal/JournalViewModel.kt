@@ -81,12 +81,8 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun load() {
         viewModelScope.launch {
-            var all = withContext(Dispatchers.IO) { store.all() }
-            if (all.isEmpty() && BuildConfig.DEBUG) {
-                withContext(Dispatchers.IO) { seedSampleEntries() }
-                all = withContext(Dispatchers.IO) { store.all() }
-            }
-            entries = all
+            // A fresh install starts with an empty journal - no sample entries.
+            entries = withContext(Dispatchers.IO) { store.all() }
             reloadChain()
             startTimestampRetryLoop()
         }
@@ -233,56 +229,6 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
             exportPreparing = false
             onReady(uri, passphrase)
         }
-    }
-
-    /**
-     * Invented sample entries for the demo, one of each type, so the timeline is never empty
-     * right after a fresh install (debug builds only; never runs in a release build).
-     */
-    private fun seedSampleEntries() {
-        val day = 24 * 60 * 60 * 1000L
-        val now = System.currentTimeMillis()
-        val region = Region.DE.code
-        store.add(
-            JournalEntry(
-                createdAt = now - 4 * day,
-                text = "He raised his voice and blocked the door when I tried to leave.",
-                type = EntryType.NOTE,
-                regionName = region,
-                happenedWhere = "Kitchen, home",
-                whoWasThere = "Just the two of us",
-            )
-        )
-        store.add(
-            JournalEntry(
-                createdAt = now - 3 * day,
-                type = EntryType.IMPORT,
-                regionName = region,
-                imported = true,
-                media = listOf(MediaRef(media.put(PlaceholderMedia.png("Imported message (simulated)")), MediaKind.SCREENSHOT, label = "Unknown number")),
-            )
-        )
-        store.add(
-            JournalEntry(
-                createdAt = now - 2 * day,
-                type = EntryType.PHOTO,
-                regionName = region,
-                media = listOf(
-                    MediaRef(media.put(PlaceholderMedia.png("Overview photo (simulated)")), MediaKind.IMAGE, label = LABEL_OVERVIEW),
-                    MediaRef(media.put(PlaceholderMedia.png("Close-up photo (simulated)")), MediaKind.IMAGE, label = LABEL_CLOSEUP),
-                ),
-            )
-        )
-        store.add(JournalEntry(createdAt = now - day, type = EntryType.AUDIO, regionName = region, durationMs = 47_000L))
-        store.add(
-            JournalEntry(
-                createdAt = now - day / 2,
-                type = EntryType.MEDICAL,
-                regionName = region,
-                happenedAt = "Yesterday afternoon",
-                examPlace = "Klinikum München",
-            )
-        )
     }
 
     fun startNewEntry() {
