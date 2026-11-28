@@ -16,6 +16,16 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_FIRST_RUN, false)
         set(v) = prefs.edit().putBoolean(KEY_FIRST_RUN, v).apply()
 
+    /** The chosen region's enum name (not ordinal), or null if none is chosen yet. */
+    var regionName: String?
+        get() = prefs.getString(KEY_REGION, null)
+        set(v) = prefs.edit().apply { if (v == null) remove(KEY_REGION) else putString(KEY_REGION, v) }.apply()
+
+    /** Whether the person has confirmed they are 18+ for body/injury photos. */
+    var adultConfirmed: Boolean
+        get() = prefs.getBoolean(KEY_ADULT, false)
+        set(v) = prefs.edit().putBoolean(KEY_ADULT, v).apply()
+
     fun hasPin(): Boolean = prefs.contains(KEY_PIN_HASH)
 
     fun setPin(pin: String) {
@@ -41,5 +51,7 @@ class Settings(context: Context) {
         const val KEY_FIRST_RUN = "first_run_note_seen"
         const val KEY_PIN_SALT = "pin_salt"
         const val KEY_PIN_HASH = "pin_hash"
+        const val KEY_REGION = "region"
+        const val KEY_ADULT = "adult_confirmed"
     }
 }
