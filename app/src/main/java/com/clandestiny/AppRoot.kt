@@ -19,7 +19,7 @@ import com.clandestiny.help.categoryTitle
 import com.clandestiny.help.HelpMapScreen
 import com.clandestiny.help.HelpViewModel
 import com.clandestiny.help.RegisterInfoScreen
-import com.clandestiny.home.ClandestinyLanding
+import com.clandestiny.home.VeilaLanding
 import com.clandestiny.home.HomeTile
 import com.clandestiny.journal.JournalScreen
 import com.clandestiny.journal.JournalViewModel
@@ -47,7 +47,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.HOME -> {
             BackHandler(onBack = onQuickExit)
-            ClandestinyLanding(
+            VeilaLanding(
                 tiles = listOf(
                     HomeTile(stringResource(R.string.emergency)) { vm.go(Screen.EMERGENCY) },
                     HomeTile(stringResource(R.string.help)) { vm.go(Screen.HELP) },

@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import com.clandestiny.ui.theme.ClandestinyTheme
+import com.clandestiny.ui.theme.VeilaTheme
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.DEBUG) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         setContent {
-            ClandestinyTheme { AppRoot(vm, onQuickExit = ::quickExit) }
+            VeilaTheme { AppRoot(vm, onQuickExit = ::quickExit) }
         }
     }
 

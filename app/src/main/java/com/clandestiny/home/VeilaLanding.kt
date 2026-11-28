@@ -17,12 +17,12 @@ import com.clandestiny.ui.AppScaffold
 import com.clandestiny.ui.theme.AppShape
 import com.clandestiny.ui.theme.AppText
 
-/** One entry on the Clandestiny landing page. New features add a tile. */
+/** One entry on the Veila landing page. New features add a tile. */
 data class HomeTile(val label: String, val onClick: () -> Unit)
 
-/** Clandestiny landing page: the real app's start screen. */
+/** Veila landing page: the real app's start screen. */
 @Composable
-fun ClandestinyLanding(tiles: List<HomeTile>, onQuickExit: () -> Unit) {
+fun VeilaLanding(tiles: List<HomeTile>, onQuickExit: () -> Unit) {
     AppScaffold(title = stringResource(R.string.app_name), onQuickExit = onQuickExit) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(16.dp),
