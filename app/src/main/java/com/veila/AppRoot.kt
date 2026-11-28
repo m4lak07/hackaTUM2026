@@ -26,6 +26,7 @@ import com.veila.journal.EntryTypeScreen
 import com.veila.journal.AudioEntryScreen
 import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
+import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
 import com.veila.journal.NewEntryScreen
@@ -124,8 +125,7 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                         EntryType.IMPORT -> { journal.startNewImport(); vm.go(Screen.ENTRY_IMPORT) }
                         EntryType.PHOTO -> { journal.startNewPhoto(); vm.go(Screen.ENTRY_PHOTO) }
                         EntryType.AUDIO -> { journal.startNewAudio(); vm.go(Screen.ENTRY_AUDIO) }
-                        // The medical screen lands in the next commit.
-                        else -> {}
+                        EntryType.MEDICAL -> { journal.startNewMedical(); vm.go(Screen.ENTRY_MEDICAL) }
                     }
                 },
                 onBack = toList,
@@ -228,6 +228,28 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
                 onOpenSource = { launch(RegionIntents.webIntent(it)) },
                 onWriteInstead = { vm.go(Screen.ENTRY_NOTE) },
                 onSave = { journal.saveAudio(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
+                onBack = toTypes,
+                onQuickExit = onQuickExit,
+            )
+        }
+
+        Screen.ENTRY_MEDICAL -> {
+            val journal: JournalViewModel = viewModel()
+            val region: RegionViewModel = viewModel()
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val toTypes = { vm.go(Screen.ENTRY_TYPE) }
+            BackHandler(onBack = toTypes)
+            MedicalEntryScreen(
+                whenText = journal.examWhen,
+                whereText = journal.examWhere,
+                saving = journal.saving,
+                canSave = journal.canSaveMedical,
+                regionGuide = region.guide,
+                onChangeRegion = { vm.goRegionPicker(Screen.ENTRY_MEDICAL) },
+                onWhenChange = journal::onExamWhenChange,
+                onWhereChange = journal::onExamWhereChange,
+                onOpenSource = { launch(RegionIntents.webIntent(it)) },
+                onSave = { journal.saveMedical(region.region?.name, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
             )

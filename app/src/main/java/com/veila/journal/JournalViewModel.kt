@@ -216,6 +216,42 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
+    var examWhen by mutableStateOf("")
+        private set
+    var examWhere by mutableStateOf("")
+        private set
+
+    val canSaveMedical: Boolean get() = !saving && (examWhen.isNotBlank() || examWhere.isNotBlank())
+
+    fun startNewMedical() {
+        examWhen = ""
+        examWhere = ""
+        saving = false
+    }
+
+    fun onExamWhenChange(text: String) { examWhen = text }
+    fun onExamWhereChange(text: String) { examWhere = text }
+
+    fun saveMedical(regionName: String?, onSaved: () -> Unit) {
+        if (!canSaveMedical) return
+        saving = true
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                store.add(
+                    JournalEntry(
+                        createdAt = System.currentTimeMillis(),
+                        type = EntryType.MEDICAL,
+                        regionName = regionName,
+                        happenedAt = examWhen.trim().ifBlank { null },
+                        examPlace = examWhere.trim().ifBlank { null },
+                    )
+                )
+            }
+            startNewMedical()
+            onSaved()
+        }
+    }
+
     private companion object {
         const val LABEL_OVERVIEW = "Overview"
         const val LABEL_CLOSEUP = "Close-up"
