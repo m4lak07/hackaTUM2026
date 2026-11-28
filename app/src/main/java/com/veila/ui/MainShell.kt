@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.veila.R
+import com.veila.ui.theme.LocalDarkTheme
 
 /** The app's main sections. The first four sit in the bottom bar; settings is top right. */
 enum class ShellTab { EXPERT, EMERGENCY, EVIDENCE, MAP, SETTINGS }
@@ -135,7 +136,8 @@ private fun ShellHeader(settingsSelected: Boolean, onSettings: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painterResource(R.drawable.veila_logo),
+            // Follows the app's own theme choice (Settings), which can differ from the phone's.
+            painterResource(if (LocalDarkTheme.current) R.drawable.veila_logo_dark else R.drawable.veila_logo),
             contentDescription = stringResource(R.string.app_name),
             modifier = Modifier.height(52.dp),
         )
