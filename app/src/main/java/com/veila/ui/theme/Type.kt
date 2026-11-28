@@ -2,21 +2,36 @@ package com.veila.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.veila.R
 
-/** App-wide font. Swap for a bundled font here if wanted. */
-val AppFont = FontFamily.Default
+/** App-wide font: Kigelia, the secondary brand font (ui/fonts/Kigelia_secondary). */
+val AppFont = FontFamily(Font(R.font.kigelia_regular))
 
+/** Primary brand font (Mulegh). Only for the name "Veila" on the welcome page. Demo licence. */
+val BrandFont = FontFamily(Font(R.font.mulegh_regular))
+
+/** Every Material text style uses [AppFont], so text without an explicit style gets it too. */
 val AppTypography = Typography().run {
     copy(
+        displayLarge = displayLarge.copy(fontFamily = AppFont),
+        displayMedium = displayMedium.copy(fontFamily = AppFont),
+        displaySmall = displaySmall.copy(fontFamily = AppFont),
+        headlineLarge = headlineLarge.copy(fontFamily = AppFont),
         headlineMedium = headlineMedium.copy(fontFamily = AppFont, fontWeight = FontWeight.SemiBold),
         headlineSmall = headlineSmall.copy(fontFamily = AppFont),
+        titleLarge = titleLarge.copy(fontFamily = AppFont),
         titleMedium = titleMedium.copy(fontFamily = AppFont, fontWeight = FontWeight.SemiBold),
+        titleSmall = titleSmall.copy(fontFamily = AppFont),
         bodyLarge = bodyLarge.copy(fontFamily = AppFont),
         bodyMedium = bodyMedium.copy(fontFamily = AppFont),
         bodySmall = bodySmall.copy(fontFamily = AppFont),
+        labelLarge = labelLarge.copy(fontFamily = AppFont),
+        labelMedium = labelMedium.copy(fontFamily = AppFont),
+        labelSmall = labelSmall.copy(fontFamily = AppFont),
     )
 }
 
