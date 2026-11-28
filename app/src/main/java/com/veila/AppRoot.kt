@@ -97,7 +97,8 @@ fun AppRoot(vm: AppViewModel, onQuickExit: () -> Unit) {
 
         Screen.REGION_PICKER -> {
             val region: RegionViewModel = viewModel()
-            val back = { vm.go(if (region.region == null) Screen.JOURNAL else vm.regionReturn) }
+            // No sensible "back" out of the mandatory first pick; quick exit still works.
+            val back = { if (region.region != null) vm.go(vm.regionReturn) }
             BackHandler(onBack = back)
             RegionPickerScreen(
                 guides = RegionGuides.all,

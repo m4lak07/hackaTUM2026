@@ -53,9 +53,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         go(Screen.REGION_PICKER)
     }
 
+    /** Choosing a place is mandatory, right after the first-run note, before Home. */
     fun firstRunDone() {
         settings.firstRunNoteSeen = true
-        go(Screen.HOME)
+        goRegionPicker(Screen.HOME)
     }
 
     /** Set when we opened the dialer, SMS, email or maps app, so leaving for it doesn't lock. */
