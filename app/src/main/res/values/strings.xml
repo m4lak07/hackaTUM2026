@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Clandestiny</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="quick_exit">Exit</string>
+    <string name="settings">Settings</string>
+
+    <string name="disguise_clandestiny">Clandestiny (no disguise)</string>
+    <string name="disguise_calculator">Calculator</string>
+    <string name="disguise_period">Period Tracker</string>
+    <string name="disguise_swipe_hint">The app opens as a working decoy. Swipe up from the bottom of the screen to open Clandestiny.</string>
+
+    <string name="setup_welcome">Welcome</string>
+    <string name="setup_intro">Clandestiny keeps a private journal and helps you reach emergency services and support nearby. No account. Your data stays on this phone.</string>
+    <string name="setup_disguise_title">How the app appears</string>
+    <string name="setup_pin_title">PIN (recommended)</string>
+    <string name="setup_pin_body">A PIN stops someone else from opening the app if they find it.</string>
+    <string name="setup_set_pin">Set a PIN</string>
+    <string name="setup_skip_pin">Continue without PIN</string>
+
+    <string name="pin">PIN</string>
+    <string name="pin_enter">Enter PIN</string>
+    <string name="pin_create">Choose a PIN</string>
+    <string name="pin_confirm">Enter the PIN again</string>
+    <string name="pin_length_hint">%1$d to %2$d digits</string>
+    <string name="pin_wrong">Wrong PIN</string>
+    <string name="pin_wait">Too many tries. Wait %d seconds.</string>
+    <string name="pin_mismatch">The PINs didn\'t match. Start again.</string>
+    <string name="pin_change">Change PIN</string>
+    <string name="pin_remove">Remove PIN</string>
 </resources>

@@ -1,25 +1,36 @@
 package com.clandestiny
 
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import com.clandestiny.core.Disguise
 import com.clandestiny.ui.ClandestinyTheme
 
 class MainActivity : ComponentActivity() {
+    private val vm: AppViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Keep app content out of screenshots and the recent-apps preview.
+        // Left off in debug builds so the app can be screenshotted during development.
+        if (!BuildConfig.DEBUG) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        enableEdgeToEdge()
         setContent {
-            ClandestinyTheme {
-                Surface(Modifier.fillMaxSize()) {
-                    Box(contentAlignment = Alignment.Center) { Text("Clandestiny") }
-                }
-            }
+            ClandestinyTheme { AppRoot(vm, onQuickExit = ::quickExit) }
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        vm.lock()
+    }
+
+    private fun quickExit() {
+        vm.lock()
+        // With no decoy, leave the app entirely.
+        if (vm.disguise == Disguise.CLANDESTINY) moveTaskToBack(true)
     }
 }
