@@ -443,10 +443,10 @@ private fun ChainEntryCard(
             if (record.type == EntryType.AUDIO) {
                 record.files.firstOrNull()?.let { VaultAudioButton(it.vaultRef, readContent) }
             }
-            if (record.files.isNotEmpty()) {
-                val labels = record.files.mapNotNull { it.label }
-                SmallLine(if (labels.isNotEmpty()) labels.joinToString(", ") else record.files.size.toString())
-            }
+            // Names of attached photos/screenshots. "text" and "audio" are internal file labels
+            // (the note text shown above, the recording's player), not something to show a person.
+            val labels = record.files.mapNotNull { it.label }.filter { it != "text" && it != "audio" }
+            if (labels.isNotEmpty()) SmallLine(labels.joinToString(", "))
         }
     }
 }
