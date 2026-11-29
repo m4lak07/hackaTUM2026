@@ -7,10 +7,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.veila.ui.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.veila.ui.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,11 +26,13 @@ import com.veila.ui.AppScaffold
 fun MedicalEntryScreen(
     whenText: String,
     whereText: String,
+    injuriesText: String,
     saving: Boolean,
     canSave: Boolean,
     region: Region?,
     onWhenChange: (String) -> Unit,
     onWhereChange: (String) -> Unit,
+    onInjuriesChange: (String) -> Unit,
     onOpenLegalInfo: () -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
@@ -55,6 +57,14 @@ fun MedicalEntryScreen(
                 value = whereText,
                 onValueChange = onWhereChange,
                 label = { Text(stringResource(R.string.medical_where)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = injuriesText,
+                onValueChange = onInjuriesChange,
+                label = { Text(stringResource(R.string.medical_injuries)) },
+                placeholder = { Text(stringResource(R.string.medical_injuries_hint)) },
+                minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
             Button(onClick = onSave, enabled = canSave, modifier = Modifier.fillMaxWidth()) {

@@ -1,5 +1,16 @@
 package com.veila
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.veila.journal.CaptureFiles
+import com.veila.journal.pdfShareIntent
+import com.veila.journal.PdfTarget
+import com.veila.journal.PdfExportState
+import androidx.compose.runtime.DisposableEffect
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -43,6 +54,7 @@ import com.veila.journal.ImportEntryScreen
 import com.veila.journal.JournalScreen
 import com.veila.journal.LegalGateScreen
 import com.veila.journal.chain.ExportScreen
+import com.veila.journal.legaladvice.LegalAdviceCase
 import com.veila.journal.legaladvice.LegalAdviceIntroScreen
 import com.veila.journal.legaladvice.LegalAdviceSelectScreen
 import com.veila.journal.legaladvice.LegalAdviceStatus
@@ -52,7 +64,6 @@ import com.veila.journal.legaladvice.LegalAdviceViewModel
 import com.veila.journal.MedicalEntryScreen
 import com.veila.journal.PhotoEntryScreen
 import com.veila.journal.JournalViewModel
-import com.veila.journal.ShareJournalScreen
 import com.veila.journal.NewEntryScreen
 import com.veila.legal.LegalInfo
 import com.veila.legal.LegalInfoRepository
@@ -194,6 +205,24 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
         Screen.JOURNAL -> {
             val journal: JournalViewModel = viewModel()
             LaunchedEffect(Unit) { journal.load() }
+            // Leaving the page (another tab, the calculator, locking) stops a PDF that is still being made.
+            DisposableEffect(Unit) { onDispose { journal.cancelPdf() } }
+            val context = LocalContext.current
+            val launch = rememberIntentLauncher(vm::markHandoff)
+            val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+                journal.saveTo(uri) { ok ->
+                    if (ok != null) Toast.makeText(context, if (ok) R.string.pdf_saved else R.string.pdf_save_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+            // The finished PDF opens the Save-as picker (Download) or the share sheet (Send).
+            LaunchedEffect(journal.pdfState) {
+                val ready = journal.pdfState as? PdfExportState.Ready ?: return@LaunchedEffect
+                journal.pdfHandedOff()
+                when (ready.target) {
+                    PdfTarget.DOWNLOAD -> { vm.markHandoff(); saveLauncher.launch(ready.suggestedName) }
+                    PdfTarget.SEND -> launch(pdfShareIntent(ready.uri))
+                }
+            }
             // The Evidence section is the start page: back from here leaves, like the old landing page.
             BackHandler(onBack = onQuickExit)
             JournalScreen(
@@ -205,7 +234,13 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 readContent = journal::readContent,
                 // A place is always chosen by now - it's required right after the first-run note.
                 onNew = { journal.startNewEntry(); vm.go(Screen.ENTRY_TYPE) },
-                onShare = { journal.startShare(); vm.go(Screen.JOURNAL_SHARE) },
+                pdfState = journal.pdfState,
+                onPdfDownload = { journal.openPdfDialog(PdfTarget.DOWNLOAD) },
+                onPdfSend = { journal.openPdfDialog(PdfTarget.SEND) },
+                onPdfRange = journal::setPdfRange,
+                onPdfCreate = journal::createPdf,
+                onPdfCancel = journal::cancelPdf,
+                onPdfDismiss = journal::closePdfDialog,
                 onExport = { journal.startExport(); vm.go(Screen.JOURNAL_EXPORT) },
                 onDelete = { journal.deleteChainEntry(it) },
                 onBack = null,
@@ -322,14 +357,24 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val region: RegionViewModel = viewModel()
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
+            val shotPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
+                vm.endHandoff()
+                journal.addImportShots(uris)
+            }
             ImportEntryScreen(
                 senderText = journal.importSender,
-                added = journal.importAdded,
+                shots = journal.importShots,
+                error = journal.importError,
                 saving = journal.saving,
                 canSave = journal.canSaveImport,
                 region = region.region,
+                readContent = journal::readContent,
                 onSenderChange = journal::onImportSenderChange,
-                onImport = journal::simulateImport,
+                onAddScreenshots = {
+                    vm.markHandoff()
+                    shotPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onRemoveScreenshot = journal::removeImportShot,
                 onSave = { journal.saveImport(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
                 onQuickExit = onQuickExit,
@@ -340,19 +385,58 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val journal: JournalViewModel = viewModel()
             val region: RegionViewModel = viewModel()
             val launch = rememberIntentLauncher(vm::markHandoff)
+            val context = LocalContext.current
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
+            // Survives the activity being recreated while the camera app is open.
+            var pendingLabel by rememberSaveable { mutableStateOf<String?>(null) }
+            var pendingUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+            val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+                vm.endHandoff()
+                val label = pendingLabel
+                val uri = pendingUri
+                pendingLabel = null
+                pendingUri = null
+                if (label != null && uri != null) {
+                    if (ok) journal.addCameraPhoto(label, uri) else CaptureFiles.delete(context, uri)
+                }
+            }
+            val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+                vm.endHandoff()
+                val label = pendingLabel
+                pendingLabel = null
+                if (label != null && uri != null) journal.addGalleryPhoto(label, uri)
+            }
             PhotoEntryScreen(
                 adultConfirmed = region.adultConfirmed,
-                hasOverview = journal.hasOverviewPhoto,
-                hasCloseup = journal.hasCloseupPhoto,
+                overview = journal.overviewPhoto,
+                closeup = journal.closeupPhoto,
+                photoError = journal.photoError,
                 saving = journal.saving,
                 canSave = journal.canSavePhoto,
                 region = region.region,
                 helpNumbers = region.region?.let { RegionNumbers.of(it) }.orEmpty(),
+                readContent = journal::readContent,
                 onConfirmAdult = region::confirmAdult,
-                onAddOverview = journal::addOverviewPhoto,
-                onAddCloseup = journal::addCloseupPhoto,
+                onTakePhoto = { label ->
+                    val uri = journal.newCameraTarget()
+                    pendingLabel = label
+                    pendingUri = uri
+                    vm.markHandoff()
+                    try {
+                        camera.launch(uri)
+                    } catch (_: ActivityNotFoundException) {
+                        vm.endHandoff()
+                        CaptureFiles.delete(context, uri)
+                        Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show()
+                    }
+                },
+                onPickPhoto = { label ->
+                    pendingLabel = label
+                    vm.markHandoff()
+                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onRemovePhoto = journal::removePhoto,
                 onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onCallNumber = { launch(RegionIntents.dial(it)) },
                 onOpenHelp = { vm.go(Screen.HELP) },
@@ -367,13 +451,25 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val region: RegionViewModel = viewModel()
             val toTypes = { vm.go(Screen.ENTRY_TYPE) }
             BackHandler(onBack = toTypes)
+            var micDenied by remember { mutableStateOf(false) }
+            val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                micDenied = !granted
+                if (granted) journal.startAudioRecording()
+            }
             AudioEntryScreen(
                 recording = journal.audioRecording,
                 durationMs = journal.audioDurationMs,
+                level = journal.audioLevel,
+                hasRecording = journal.audioHasRecording,
+                error = journal.audioError,
+                micDenied = micDenied,
                 saving = journal.saving,
                 canSave = journal.canSaveAudio,
                 region = region.region,
-                onStart = journal::startAudioRecording,
+                onStart = {
+                    if (journal.hasMicPermission()) journal.startAudioRecording()
+                    else micPermission.launch(Manifest.permission.RECORD_AUDIO)
+                },
                 onStop = journal::stopAudioRecording,
                 onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onWriteInstead = { vm.go(Screen.ENTRY_NOTE) },
@@ -391,38 +487,16 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             MedicalEntryScreen(
                 whenText = journal.examWhen,
                 whereText = journal.examWhere,
+                injuriesText = journal.examInjuries,
                 saving = journal.saving,
                 canSave = journal.canSaveMedical,
                 region = region.region,
                 onWhenChange = journal::onExamWhenChange,
                 onWhereChange = journal::onExamWhereChange,
+                onInjuriesChange = journal::onExamInjuriesChange,
                 onOpenLegalInfo = { vm.go(Screen.LEGAL_INFO) },
                 onSave = { journal.saveMedical(region.region?.code, onSaved = { vm.go(Screen.JOURNAL) }) },
                 onBack = toTypes,
-                onQuickExit = onQuickExit,
-            )
-        }
-
-        Screen.JOURNAL_SHARE -> {
-            val journal: JournalViewModel = viewModel()
-            val em: EmergencyViewModel = viewModel()
-            // Marks the hand-off so opening the email app doesn't lock Veila behind the user.
-            val launch = rememberIntentLauncher(vm::markHandoff)
-            val subject = stringResource(R.string.share_email_subject)
-            val body = stringResource(R.string.share_email_body)
-            val toJournal = { journal.cancelShare(); vm.go(Screen.JOURNAL) }
-            BackHandler(onBack = toJournal)
-            ShareJournalScreen(
-                contactEmail = em.contact.email.ifBlank { null },
-                includeAll = journal.shareIncludeAll,
-                confirming = journal.shareConfirming,
-                preparing = journal.sharePreparing,
-                onIncludeAll = journal::chooseShareIncludeAll,
-                onShare = journal::askShareConfirmation,
-                onConfirm = { journal.shareJournal(em.contact.email, subject, body, launch) },
-                onCancelConfirm = journal::cancelShare,
-                onSetUpContact = { em.startEdit(); vm.goContact(Screen.JOURNAL_SHARE) },
-                onBack = toJournal,
                 onQuickExit = onQuickExit,
             )
         }
@@ -519,12 +593,14 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 places = help.places,
                 attribution = help.attribution,
                 fetched = help.fetched,
-                hasLocation = help.myLocation != null,
+                sortedByDistance = help.sortedByDistance,
                 locating = help.locating,
                 onAllCategories = toCategories,
                 onCallNumber = { launch(help.dialIntent(it)) },
-                onUseLocation = {
-                    if (help.hasLocationPermission()) help.refreshLocation() else permission.launch(LOCATION_PERMISSIONS)
+                onSortName = help::sortByName,
+                onSortDistance = {
+                    help.sortByDistance()
+                    if (!help.hasLocationPermission()) permission.launch(LOCATION_PERMISSIONS)
                 },
                 onOpenPlace = { launch(help.mapsIntent(it)) },
                 onShowMap = { help.select(null); vm.go(Screen.HELP_MAP) },
@@ -569,6 +645,7 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             val legalAdvice: LegalAdviceViewModel = viewModel()
             BackHandler(onBack = toLegalTab)
             LegalAdviceIntroScreen(
+                connected = legalAdvice.connected,
                 onContinue = { legalAdvice.startNewRequest(); vm.go(Screen.LEGAL_ADVICE_SELECT) },
                 onEmergency = { vm.go(Screen.EMERGENCY) },
                 onBack = toLegalTab,
@@ -590,6 +667,14 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 conflictNames = legalAdvice.conflictNames,
                 reviewing = legalAdvice.reviewing,
                 sending = legalAdvice.sending,
+                connected = legalAdvice.connected,
+                includeName = legalAdvice.includeName,
+                senderName = legalAdvice.senderName,
+                filesLeftOut = LegalAdviceCase.filesLeftOut(journal.visibleChainEntries().filter { it.id in legalAdvice.selectedIds }),
+                sendError = legalAdvice.sendError,
+                canSend = legalAdvice.canSend,
+                onIncludeNameChange = legalAdvice::chooseIncludeName,
+                onSenderNameChange = legalAdvice::onSenderNameChange,
                 onToggle = legalAdvice::toggleSelect,
                 onSelectAll = { legalAdvice.selectAll(journal.visibleChainEntries().map { it.id }) },
                 onQuestionChange = legalAdvice::onQuestionChange,
@@ -613,6 +698,10 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
             legalAdvice.request?.let { req ->
                 LegalAdviceStatusScreen(
                     request = req,
+                    connected = legalAdvice.connected,
+                    checkingReply = legalAdvice.checkingReply,
+                    replyCheck = legalAdvice.replyCheck,
+                    onCheckReply = legalAdvice::checkForReply,
                     onWithdraw = legalAdvice::withdraw,
                     onSimulateAdvance = legalAdvice::simulateAdvanceStatus,
                     onBack = toLegalTab,
@@ -645,7 +734,7 @@ private fun Screen.shellTab(contactReturn: Screen): ShellTab? = when (this) {
     Screen.HELP, Screen.HELP_CATEGORY, Screen.HELP_MAP, Screen.REGISTER_INFO -> ShellTab.MAP
     Screen.HOME, Screen.JOURNAL, Screen.ENTRY_TYPE, Screen.ENTRY_LEGAL_GATE, Screen.ENTRY_NOTE,
     Screen.ENTRY_IMPORT, Screen.ENTRY_PHOTO, Screen.ENTRY_AUDIO, Screen.ENTRY_MEDICAL,
-    Screen.JOURNAL_SHARE, Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
+    Screen.JOURNAL_EXPORT -> ShellTab.EVIDENCE
 }
 
 private const val SWIPE_MS = 90

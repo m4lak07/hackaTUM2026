@@ -19,9 +19,9 @@ object RegionNumbers {
             RegionNumber("Police", "110", setOf(HelpCategory.POLICE)),
             RegionNumber("Ambulance", "112", setOf(HelpCategory.MEDICAL)),
             RegionNumber("Non-urgent doctor", "116117", setOf(HelpCategory.MEDICAL)),
-            RegionNumber("Violence against women, 24h", "116 016", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS)),
+            RegionNumber("Violence against women, 24h", "116 016", setOf(HelpCategory.SHELTERS)),
             RegionNumber(
-                "Munich Frauennotruf", "089 / 76 37 37", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS),
+                "Munich Frauennotruf", "089 / 76 37 37", setOf(HelpCategory.SHELTERS),
                 note = "Limited opening hours, not 24h",
             ),
         )
@@ -29,7 +29,7 @@ object RegionNumbers {
             RegionNumber("Police and ambulance emergency", "112", setOf(HelpCategory.POLICE, HelpCategory.MEDICAL)),
             RegionNumber("Police, non-urgent", "0900-8844", setOf(HelpCategory.POLICE)),
             RegionNumber(
-                "Sexual Assault Center, day and night", "0800-0188", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS),
+                "Sexual Assault Center, day and night", "0800-0188", setOf(HelpCategory.SHELTERS),
                 note = "Not reachable from abroad",
             ),
         )
@@ -37,17 +37,17 @@ object RegionNumbers {
             RegionNumber("Emergency, police and health", "112", setOf(HelpCategory.POLICE, HelpCategory.MEDICAL)),
             RegionNumber("Police", "100", setOf(HelpCategory.POLICE)),
             RegionNumber("Ambulance (Maharashtra)", "108", setOf(HelpCategory.MEDICAL)),
-            RegionNumber("Women's helpline", "181", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS)),
+            RegionNumber("Women's helpline", "181", setOf(HelpCategory.SHELTERS)),
         )
         Region.KR -> listOf(
             RegionNumber("Police", "112", setOf(HelpCategory.POLICE)),
             RegionNumber("Ambulance", "119", setOf(HelpCategory.MEDICAL)),
-            RegionNumber("Women's emergency line", "1366", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS)),
+            RegionNumber("Women's emergency line", "1366", setOf(HelpCategory.SHELTERS)),
         )
         Region.US_IL -> listOf(
             RegionNumber("Police and ambulance emergency", "911", setOf(HelpCategory.POLICE, HelpCategory.MEDICAL)),
-            RegionNumber("Chicago Rape Crisis Hotline, 24h", "888-293-2080", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS)),
-            RegionNumber("Illinois Domestic Violence Hotline", "877-863-6338", setOf(HelpCategory.SUPPORT, HelpCategory.SHELTERS)),
+            RegionNumber("Chicago Rape Crisis Hotline, 24h", "888-293-2080", setOf(HelpCategory.SHELTERS)),
+            RegionNumber("Illinois Domestic Violence Hotline", "877-863-6338", setOf(HelpCategory.SHELTERS)),
         )
     }
 }

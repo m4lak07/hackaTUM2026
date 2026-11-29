@@ -19,7 +19,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // A fresh start: remove any unencrypted export left from an earlier share.
-        if (savedInstanceState == null) SharedFiles.clear(this)
+        if (savedInstanceState == null) {
+            SharedFiles.clear(this)
+            com.veila.journal.CaptureFiles.clear(this) // half-finished captures from a killed session
+        }
         // Keep app content out of screenshots and the recent-apps preview.
         // Left off in debug builds so the app can be screenshotted during development.
         if (!BuildConfig.DEBUG) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)

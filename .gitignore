@@ -13,3 +13,6 @@ web/node_modules/
 web/dist/
 web/.env.local
 web/.env*.local
+
+# web crypto check: test keys and ciphertext
+web/crypto-check/out/

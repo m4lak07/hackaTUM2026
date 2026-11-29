@@ -1,5 +1,23 @@
 package com.veila.journal
 
+import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
+import com.veila.R
+import com.veila.journal.pdf.JournalPdfBuilder
+import com.veila.journal.pdf.PDF_DATE
+import com.veila.journal.pdf.PDF_DATE_TIME
+import com.veila.journal.pdf.PdfHeader
+import com.veila.journal.pdf.PdfText
+import com.veila.journal.pdf.buildPdfEntries
+import com.veila.journal.pdf.earliestEntryDate
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.TextStyle
+import java.util.Locale
 import android.app.Application
 import android.net.Uri
 import android.content.Intent
@@ -81,12 +99,8 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun load() {
         viewModelScope.launch {
-            var all = withContext(Dispatchers.IO) { store.all() }
-            if (all.isEmpty() && BuildConfig.DEBUG) {
-                withContext(Dispatchers.IO) { seedSampleEntries() }
-                all = withContext(Dispatchers.IO) { store.all() }
-            }
-            entries = all
+            // A fresh install starts with an empty journal - no sample entries.
+            entries = withContext(Dispatchers.IO) { store.all() }
             reloadChain()
             startTimestampRetryLoop()
         }
@@ -158,7 +172,9 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         val alreadyAttached = all.mapNotNull { it.refersTo }.toSet()
         val pending = all.filter { it.refersTo == null && it.id !in alreadyAttached }
         for (target in pending) {
-            val hashBytes = target.recordHash.toByteArray(Charsets.UTF_8)
+            // RFC 3161 wants the raw 32-byte SHA-256 digest; recordHash is its hex string.
+            // (Sending the hex text's bytes made the TSA reject every request with HTTP 400.)
+            val hashBytes = hexToBytes(target.recordHash)
             val request = TimestampClient.buildRequest(hashBytes)
             val response = runCatching { TimestampClient.send(TsaConfig.url, request) }.getOrNull() ?: continue
             val confirmed = TimestampClient.parseAndVerify(request, response, hashBytes) ?: continue
@@ -235,56 +251,6 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /**
-     * Invented sample entries for the demo, one of each type, so the timeline is never empty
-     * right after a fresh install (debug builds only; never runs in a release build).
-     */
-    private fun seedSampleEntries() {
-        val day = 24 * 60 * 60 * 1000L
-        val now = System.currentTimeMillis()
-        val region = Region.DE.code
-        store.add(
-            JournalEntry(
-                createdAt = now - 4 * day,
-                text = "He raised his voice and blocked the door when I tried to leave.",
-                type = EntryType.NOTE,
-                regionName = region,
-                happenedWhere = "Kitchen, home",
-                whoWasThere = "Just the two of us",
-            )
-        )
-        store.add(
-            JournalEntry(
-                createdAt = now - 3 * day,
-                type = EntryType.IMPORT,
-                regionName = region,
-                imported = true,
-                media = listOf(MediaRef(media.put(PlaceholderMedia.png("Imported message (simulated)")), MediaKind.SCREENSHOT, label = "Unknown number")),
-            )
-        )
-        store.add(
-            JournalEntry(
-                createdAt = now - 2 * day,
-                type = EntryType.PHOTO,
-                regionName = region,
-                media = listOf(
-                    MediaRef(media.put(PlaceholderMedia.png("Overview photo (simulated)")), MediaKind.IMAGE, label = LABEL_OVERVIEW),
-                    MediaRef(media.put(PlaceholderMedia.png("Close-up photo (simulated)")), MediaKind.IMAGE, label = LABEL_CLOSEUP),
-                ),
-            )
-        )
-        store.add(JournalEntry(createdAt = now - day, type = EntryType.AUDIO, regionName = region, durationMs = 47_000L))
-        store.add(
-            JournalEntry(
-                createdAt = now - day / 2,
-                type = EntryType.MEDICAL,
-                regionName = region,
-                happenedAt = "Yesterday afternoon",
-                examPlace = "Klinikum München",
-            )
-        )
-    }
-
     fun startNewEntry() {
         draft = ""
         whereText = ""
@@ -299,31 +265,63 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
 
     var importSender by mutableStateOf("")
         private set
-    var importAdded by mutableStateOf(false)
+    /** Screenshots picked for the entry being written, already encrypted in the vault. */
+    var importShots by mutableStateOf<List<MediaRef>>(emptyList())
+        private set
+    var importError by mutableStateOf(false)
         private set
 
-    val canSaveImport: Boolean get() = !saving && importAdded
+    val canSaveImport: Boolean get() = !saving && importShots.isNotEmpty()
 
     fun startNewImport() {
+        val leftovers = importShots
+        importShots = emptyList()
+        if (leftovers.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { leftovers.forEach { media.delete(it.file) } }
         importSender = ""
-        importAdded = false
+        importError = false
         saving = false
     }
 
     fun onImportSenderChange(text: String) { importSender = text }
 
-    /** Simulated: a real import would pick a message/screenshot. This just marks one "added". */
-    fun simulateImport() { importAdded = true }
+    /** Screenshots from the photo picker. The originals stay where they are; Veila keeps
+     *  encrypted copies of the exact bytes (not re-encoded), so the hash is of the original. */
+    fun addImportShots(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch {
+            val added = withContext(Dispatchers.IO) {
+                uris.mapNotNull { uri ->
+                    runCatching { app.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?.let { MediaRef(media.put(it), MediaKind.IMAGE, simulated = false) }
+                }
+            }
+            importError = added.size < uris.size
+            importShots = importShots + added
+        }
+    }
+
+    fun removeImportShot(ref: MediaRef) {
+        importShots = importShots - ref
+        viewModelScope.launch(Dispatchers.IO) { media.delete(ref.file) }
+    }
 
     fun saveImport(regionName: String?, onSaved: () -> Unit) {
         if (!canSaveImport) return
         saving = true
+        val shots = importShots
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                val file = storeContent(PlaceholderMedia.png("Imported message (simulated)"), importSender.trim().ifBlank { null })
-                val metadata = buildMap { regionName?.let { put("region", it) } }
-                appendRecord(EntryType.IMPORT, EntrySource.IMPORTED, listOf(file), metadata)
+                val files = shots.mapIndexed { i, ref ->
+                    ContentFile(ref.file, sha256Hex(media.get(ref.file) ?: ByteArray(0)), "Screenshot ${i + 1}")
+                }
+                val metadata = buildMap {
+                    regionName?.let { put("region", it) }
+                    importSender.trim().takeIf { it.isNotBlank() }?.let { put("sender", it) }
+                }
+                appendRecord(EntryType.IMPORT, EntrySource.IMPORTED, files, metadata)
             }
+            importShots = emptyList() // saved now, so not a draft to discard
             startNewImport()
             reloadChain()
             onSaved()
@@ -360,25 +358,52 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
     var photoMedia by mutableStateOf<List<MediaRef>>(emptyList())
         private set
 
-    val hasOverviewPhoto: Boolean get() = photoMedia.any { it.label == LABEL_OVERVIEW }
-    val hasCloseupPhoto: Boolean get() = photoMedia.any { it.label == LABEL_CLOSEUP }
+    val overviewPhoto: MediaRef? get() = photoMedia.firstOrNull { it.label == LABEL_OVERVIEW }
+    val closeupPhoto: MediaRef? get() = photoMedia.firstOrNull { it.label == LABEL_CLOSEUP }
     val canSavePhoto: Boolean get() = !saving && photoMedia.isNotEmpty()
 
     fun startNewPhoto() {
-        photoMedia = emptyList()
+        discardDraftPhotos()
         saving = false
     }
 
-    /** Simulated: no camera is opened. Each tap adds one placeholder image, once per kind. */
-    fun addOverviewPhoto() = addPhoto(LABEL_OVERVIEW, hasOverviewPhoto)
-    fun addCloseupPhoto() = addPhoto(LABEL_CLOSEUP, hasCloseupPhoto)
+    /** Photos added but never saved are shredded, so an abandoned draft leaves nothing behind. */
+    private fun discardDraftPhotos() {
+        val leftovers = photoMedia
+        photoMedia = emptyList()
+        if (leftovers.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { leftovers.forEach { media.delete(it.file) } }
+    }
 
-    private fun addPhoto(label: String, already: Boolean) {
-        if (already) return
+    var photoError by mutableStateOf(false)
+        private set
+
+    /** A temporary file the camera app writes into. Read, encrypted and deleted right after. */
+    fun newCameraTarget(): Uri = CaptureFiles.newPhotoUri(app)
+
+    /** Camera result: [uri] is our own temp file, deleted once its bytes are in the vault. */
+    fun addCameraPhoto(label: String, uri: Uri) = addPhotoFrom(label, uri, deleteAfter = true)
+
+    /** Gallery result: the original stays where it is; Veila keeps an encrypted copy. */
+    fun addGalleryPhoto(label: String, uri: Uri) = addPhotoFrom(label, uri, deleteAfter = false)
+
+    private fun addPhotoFrom(label: String, uri: Uri, deleteAfter: Boolean) {
         viewModelScope.launch {
-            val file = withContext(Dispatchers.IO) { media.put(PlaceholderMedia.png("$label photo (simulated)")) }
-            photoMedia = photoMedia + MediaRef(file, MediaKind.IMAGE, label = label)
+            val file = withContext(Dispatchers.IO) {
+                val bytes = runCatching { app.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+                if (deleteAfter) CaptureFiles.delete(app, uri)
+                bytes?.takeIf { it.isNotEmpty() }?.let { media.put(it) }
+            }
+            if (file == null) { photoError = true; return@launch }
+            photoError = false
+            // One photo per kind: a new one replaces the old.
+            photoMedia.firstOrNull { it.label == label }?.let { removePhoto(it) }
+            photoMedia = photoMedia + MediaRef(file, MediaKind.IMAGE, label = label, simulated = false)
         }
+    }
+
+    fun removePhoto(ref: MediaRef) {
+        photoMedia = photoMedia - ref
+        viewModelScope.launch(Dispatchers.IO) { media.delete(ref.file) }
     }
 
     fun savePhoto(regionName: String?, onSaved: () -> Unit) {
@@ -390,6 +415,7 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
                 val metadata = buildMap { regionName?.let { put("region", it) } }
                 appendRecord(EntryType.PHOTO, EntrySource.CAPTURED, files, metadata)
             }
+            photoMedia = emptyList() // saved now, so not a draft to discard
             startNewPhoto()
             reloadChain()
             onSaved()
@@ -400,76 +426,115 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var audioDurationMs by mutableStateOf(0L)
         private set
+    var audioError by mutableStateOf(false)
+        private set
+    /** Current input loudness while recording, 0..1. */
+    var audioLevel by mutableStateOf(0f)
+        private set
 
-    val canSaveAudio: Boolean get() = !saving && !audioRecording && audioDurationMs > 0
+    private val recorder = AudioRecorder(app)
+
+    /** Set when the stop button finished a recording; cleared when it's saved or discarded. */
+    var audioHasRecording by mutableStateOf(false)
+        private set
+
+    val canSaveAudio: Boolean get() = !saving && !audioRecording && audioHasRecording
 
     fun startNewAudio() {
+        recorder.discard()
+        audioHasRecording = false
         audioRecording = false
         audioDurationMs = 0L
+        audioError = false
         saving = false
     }
+
+    fun hasMicPermission(): Boolean = AudioRecorder.hasPermission(app)
 
     /** Never starts on its own - only a deliberate tap on "Start recording" calls this. */
     fun startAudioRecording() {
         if (audioRecording) return
-        audioRecording = true
         audioDurationMs = 0L
+        audioHasRecording = false
+        if (!recorder.start()) { audioError = true; return }
+        audioError = false
+        audioRecording = true
         viewModelScope.launch {
             val start = System.currentTimeMillis()
             while (audioRecording) {
-                delay(200)
+                delay(100)
                 audioDurationMs = System.currentTimeMillis() - start
+                audioLevel = recorder.level()
             }
+            audioLevel = 0f
         }
     }
 
-    fun stopAudioRecording() { audioRecording = false }
+    fun stopAudioRecording() {
+        if (!audioRecording) return
+        audioRecording = false
+        if (recorder.stop()) audioHasRecording = true else audioError = true
+    }
 
     fun saveAudio(regionName: String?, onSaved: () -> Unit) {
         if (!canSaveAudio) return
         saving = true
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                val file = storeContent("Simulated audio recording, ${audioDurationMs}ms".toByteArray(Charsets.UTF_8), "audio")
+            val saved = withContext(Dispatchers.IO) {
+                val bytes = recorder.takeBytes() ?: return@withContext false
+                val file = storeContent(bytes, "audio")
                 val metadata = buildMap {
                     regionName?.let { put("region", it) }
                     put("durationMs", audioDurationMs.toString())
+                    put("mime", AudioRecorder.MIME)
                 }
                 appendRecord(EntryType.AUDIO, EntrySource.CAPTURED, listOf(file), metadata)
+                true
             }
+            if (!saved) { saving = false; audioHasRecording = false; audioError = true; return@launch }
             startNewAudio()
             reloadChain()
             onSaved()
         }
     }
 
+    override fun onCleared() {
+        recorder.discard()
+        super.onCleared()
+    }
+
     var examWhen by mutableStateOf("")
         private set
     var examWhere by mutableStateOf("")
         private set
+    var examInjuries by mutableStateOf("")
+        private set
 
-    val canSaveMedical: Boolean get() = !saving && (examWhen.isNotBlank() || examWhere.isNotBlank())
+    val canSaveMedical: Boolean get() = !saving && (examWhen.isNotBlank() || examWhere.isNotBlank() || examInjuries.isNotBlank())
 
     fun startNewMedical() {
         examWhen = ""
         examWhere = ""
+        examInjuries = ""
         saving = false
     }
 
     fun onExamWhenChange(text: String) { examWhen = text }
     fun onExamWhereChange(text: String) { examWhere = text }
+    fun onExamInjuriesChange(text: String) { examInjuries = text }
 
     fun saveMedical(regionName: String?, onSaved: () -> Unit) {
         if (!canSaveMedical) return
         saving = true
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                val text = "When: ${examWhen.trim()}\nWhere: ${examWhere.trim()}".toByteArray(Charsets.UTF_8)
+                val text = "When: ${examWhen.trim()}\nWhere: ${examWhere.trim()}\nInjuries: ${examInjuries.trim()}".toByteArray(Charsets.UTF_8)
                 val file = storeContent(text, "exam")
                 val metadata = buildMap {
                     regionName?.let { put("region", it) }
                     examWhen.trim().takeIf { it.isNotBlank() }?.let { put("examWhen", it) }
                     examWhere.trim().takeIf { it.isNotBlank() }?.let { put("examPlace", it) }
+                    examInjuries.trim().takeIf { it.isNotBlank() }?.let { put("injuries", it) }
                 }
                 appendRecord(EntryType.MEDICAL, EntrySource.CAPTURED, listOf(file), metadata)
             }
@@ -479,74 +544,143 @@ class JournalViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private companion object {
+    companion object {
         const val LABEL_OVERVIEW = "Overview"
         const val LABEL_CLOSEUP = "Close-up"
     }
-    // --- Share journal: an explicit, separate action. Never part of the emergency message. ---
-    /** "Include my whole journal". Unchecked every time the share screen opens. */
-    var shareIncludeAll by mutableStateOf(false)
+    // --- Journal PDF: Download (Save as) or Send (share sheet). Explicit, never automatic. ---
+    var pdfState by mutableStateOf<PdfExportState>(PdfExportState.Closed)
         private set
-    /** The final "are you sure" dialog is showing. */
-    var shareConfirming by mutableStateOf(false)
-        private set
-    var sharePreparing by mutableStateOf(false)
-        private set
+    private var pdfJob: Job? = null
 
-    fun startShare() {
-        shareIncludeAll = false
-        shareConfirming = false
-        sharePreparing = false
+    /** Opens the period dialog: from the first entry to today, with the entry count. */
+    fun openPdfDialog(target: PdfTarget) {
+        if (pdfState !is PdfExportState.Closed) return
+        viewModelScope.launch {
+            val zone = ZoneId.systemDefault()
+            val today = LocalDate.now(zone)
+            val (from, count) = withContext(Dispatchers.IO) {
+                val chain = chainStore.allInAppendOrder()
+                val legacy = store.all()
+                val first = earliestEntryDate(chain, legacy, zone) ?: today
+                first to buildPdfEntries(chain, legacy, first, today, zone) { null }.size
+            }
+            pdfState = PdfExportState.Choosing(target, minOf(from, today), today, count)
+        }
     }
 
-    fun chooseShareIncludeAll(on: Boolean) { shareIncludeAll = on }
-
-    fun askShareConfirmation() { if (shareIncludeAll) shareConfirming = true }
-
-    fun cancelShare() { shareConfirming = false }
-
-    /**
-     * After confirmation: writes all entries to a temporary unencrypted text file and opens an
-     * email app with it attached, addressed to [email]. The file is readable by the email app
-     * only through FileProvider, and deleted on the next app start.
-     */
-    fun shareJournal(email: String, subject: String, body: String, launch: (Intent) -> Unit) {
-        if (!shareIncludeAll || sharePreparing) return
-        shareConfirming = false
-        sharePreparing = true
+    fun setPdfRange(from: LocalDate, to: LocalDate) {
+        val c = pdfState as? PdfExportState.Choosing ?: return
+        val (f, t) = if (from <= to) from to to else to to from
+        pdfState = c.copy(from = f, to = t)
         viewModelScope.launch {
-            val now = System.currentTimeMillis()
-            val uri = withContext(Dispatchers.IO) {
-                val text = formatJournalExport(store.all(), now)
-                SharedFiles.writeText(app, "journal-${java.time.LocalDate.now()}.txt", text)
+            val count = withContext(Dispatchers.IO) {
+                buildPdfEntries(chainStore.allInAppendOrder(), store.all(), f, t, ZoneId.systemDefault()) { null }.size
             }
-            sharePreparing = false
-            launch(journalEmailIntent(app, email, subject, body, uri))
+            (pdfState as? PdfExportState.Choosing)?.takeIf { it.from == f && it.to == t }?.let { pdfState = it.copy(count = count) }
         }
+    }
+
+    /** Builds the PDF into the temporary shared folder; progress is shown while it runs. */
+    fun createPdf() {
+        val c = pdfState as? PdfExportState.Choosing ?: return
+        if (c.count == 0) return
+        pdfState = PdfExportState.Creating(c.target, 0, c.count, false)
+        val name = "journal_${c.from}_to_${c.to}.pdf"
+        val file = SharedFiles.newFile(app, name)
+        pdfJob = viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val job = coroutineContext[Job]
+                    val zone = ZoneId.systemDefault()
+                    val chain = chainStore.allInAppendOrder()
+                    val entries = buildPdfEntries(chain, store.all(), c.from, c.to, zone, media::get)
+                    val chainText = when {
+                        chain.isEmpty() -> PdfText.CHAIN_NONE
+                        ChainVerifier.verify(chain, signingKeyPair.public) is ChainResult.Failed -> PdfText.CHAIN_FAILED
+                        else -> PdfText.CHAIN_OK
+                    }
+                    val head = PdfHeader(
+                        exportedAt = PDF_DATE_TIME.format(ZonedDateTime.now(zone)) + " " + ZonedDateTime.now(zone).zone.getDisplayName(TextStyle.SHORT, Locale.UK),
+                        period = "${PDF_DATE.format(c.from)} – ${PDF_DATE.format(c.to)}",
+                        entryCount = entries.size,
+                        chainStatus = chainText,
+                    )
+                    val regular = ResourcesCompat.getFont(app, R.font.liberation_serif_regular) ?: Typeface.SERIF
+                    val bold = ResourcesCompat.getFont(app, R.font.liberation_serif_bold) ?: Typeface.create(Typeface.SERIF, Typeface.BOLD)
+                    file.outputStream().use { out ->
+                        JournalPdfBuilder(regular, bold).write(
+                            entries, head, out,
+                            progress = { done, total, pages -> pdfState = PdfExportState.Creating(c.target, done, total, pages) },
+                            checkCancelled = { job?.ensureActive() },
+                        )
+                    }
+                }
+                pdfState = PdfExportState.Ready(c.target, SharedFiles.uriFor(app, file), file, name)
+            } catch (e: CancellationException) {
+                file.delete()
+                throw e
+            } catch (e: Exception) {
+                file.delete()
+                pdfState = PdfExportState.Failed
+            }
+        }
+    }
+
+    /** Cancel button, leaving the page, or locking: stops the build and removes the partial file. */
+    fun cancelPdf() {
+        pdfJob?.cancel()
+        pdfJob = null
+        if (pdfState !is PdfExportState.Ready) pdfState = PdfExportState.Closed
+    }
+
+    /** Ready -> the Save-as picker or share sheet has been opened; nothing more to show. */
+    fun pdfHandedOff() {
+        val r = pdfState as? PdfExportState.Ready ?: return
+        pdfState = if (r.target == PdfTarget.DOWNLOAD) PdfExportState.Saving(r.file) else PdfExportState.Closed
+    }
+
+    /** Result of the Save-as picker: copies the PDF there (null = the user cancelled). */
+    fun saveTo(uri: Uri?, onDone: (Boolean?) -> Unit) {
+        val file = (pdfState as? PdfExportState.Saving)?.file ?: return
+        pdfState = PdfExportState.Closed
+        viewModelScope.launch {
+            val ok = if (uri == null) null else withContext(Dispatchers.IO) {
+                runCatching {
+                    app.contentResolver.openOutputStream(uri)?.use { out -> file.inputStream().use { it.copyTo(out) } } != null
+                }.getOrDefault(false)
+            }
+            withContext(Dispatchers.IO) { file.delete() }
+            onDone(ok)
+        }
+    }
+
+    fun closePdfDialog() {
+        if (pdfState is PdfExportState.Choosing || pdfState is PdfExportState.Failed) pdfState = PdfExportState.Closed
     }
 }
 
-/**
- * Email with the export attached, aimed at the phone's email app. Many email apps accept an
- * attachment only through ACTION_SEND, so the email app is looked up via a mailto: link and the
- * send intent goes straight to it; with several email apps the user picks one.
- */
-fun journalEmailIntent(context: Context, email: String, subject: String, body: String, uri: Uri): Intent {
+enum class PdfTarget { DOWNLOAD, SEND }
+
+sealed class PdfExportState {
+    data object Closed : PdfExportState()
+    data class Choosing(val target: PdfTarget, val from: LocalDate, val to: LocalDate, val count: Int) : PdfExportState()
+    data class Creating(val target: PdfTarget, val done: Int, val total: Int, val writingPages: Boolean) : PdfExportState()
+    data class Ready(val target: PdfTarget, val uri: Uri, val file: File, val suggestedName: String) : PdfExportState()
+    data class Saving(val file: File) : PdfExportState()
+    data object Failed : PdfExportState()
+}
+
+/** Share sheet for the finished PDF (email, messenger, cloud...). */
+fun pdfShareIntent(uri: Uri): Intent {
     val send = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
-        putExtra(Intent.EXTRA_SUBJECT, subject)
-        putExtra(Intent.EXTRA_TEXT, body)
+        type = "application/pdf"
         putExtra(Intent.EXTRA_STREAM, uri)
         clipData = ClipData.newRawUri("", uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    val emailApps = context.packageManager
-        .queryIntentActivities(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), 0)
-        .map { it.activityInfo.packageName }
-        .distinct()
-    return when (emailApps.size) {
-        1 -> send.setPackage(emailApps.single())
-        else -> Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
+    return Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 }
+
+private fun hexToBytes(hex: String): ByteArray =
+    ByteArray(hex.length / 2) { i -> hex.substring(2 * i, 2 * i + 2).toInt(16).toByte() }

@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import com.veila.ui.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,7 +26,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.veila.R
 import com.veila.core.Coordinates
 import com.veila.ui.AppScaffold
-import com.veila.ui.BigBackButton
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -77,11 +76,9 @@ fun HelpMapScreen(
     }
     val youAreHere = stringResource(R.string.map_you_are_here)
 
-    AppScaffold(screenTitle, onQuickExit) { padding ->
+    // Back to the list is the arrow in the top-left corner, next to the title.
+    AppScaffold(screenTitle, onQuickExit, onBack = onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-            BigBackButton(stringResource(R.string.help_back_to_list), onBack)
-        }
         Box(Modifier.fillMaxSize().clipToBounds()) {
             AndroidView(
                 factory = { mapView },

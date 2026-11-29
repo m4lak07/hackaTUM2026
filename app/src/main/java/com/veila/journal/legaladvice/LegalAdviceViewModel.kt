@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.veila.BuildConfig
 import com.veila.R
 import com.veila.core.AesGcmCrypto
 import com.veila.core.KeystoreKeys
@@ -29,6 +30,10 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
     /** DEMO-only stand-in for the lawyer's own key pair - see [KeystoreKeys.getOrCreateEncryptionKeyPair]. */
     private val lawyerKeyPair by lazy { KeystoreKeys.getOrCreateEncryptionKeyPair(LAWYER_KEY_ALIAS) }
     private val json = Json { ignoreUnknownKeys = true }
+    private val api = LegalAdviceApi(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_PUBLISHABLE_KEY)
+
+    /** True when the app is set up to upload real (encrypted) cases; otherwise the on-device demo. */
+    val connected: Boolean get() = api.isConfigured
 
     var request by mutableStateOf<LegalAdviceRequest?>(null)
         private set
@@ -42,9 +47,25 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
         private set
     var sending by mutableStateOf(false)
         private set
+    /** Anonymous by default; she can choose to include her name. */
+    var includeName by mutableStateOf(false)
+        private set
+    var senderName by mutableStateOf("")
+        private set
+    var sendError by mutableStateOf<ApiFailure?>(null)
+        private set
+    var checkingReply by mutableStateOf(false)
+        private set
+    /** Result of the last "Check for reply" that found nothing or failed. */
+    var replyCheck by mutableStateOf<ReplyCheck?>(null)
+        private set
 
+    /** Reads and decrypts off the main thread: a Keystore decrypt on the UI thread stalled
+     *  the tab-switch animation every time the Legal help tab opened. */
     fun load() {
-        request = store.load()
+        viewModelScope.launch {
+            request = withContext(Dispatchers.IO) { store.load() }
+        }
     }
 
     /** None preselected, per brief §2.2. */
@@ -54,7 +75,16 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
         conflictNames = ""
         reviewing = false
         sending = false
+        includeName = false
+        senderName = ""
+        sendError = null
     }
+
+    fun chooseIncludeName(on: Boolean) { includeName = on }
+    fun onSenderNameChange(text: String) { senderName = text }
+
+    /** Sending needs at least one entry, and a name when she chose to include it. */
+    val canSend: Boolean get() = canReview && !sending && (!includeName || senderName.isNotBlank())
 
     fun toggleSelect(id: String) {
         selectedIds = if (id in selectedIds) selectedIds - id else selectedIds + id
@@ -69,8 +99,8 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
 
     val canReview: Boolean get() = selectedIds.isNotEmpty()
 
-    fun startReview() { if (canReview) reviewing = true }
-    fun cancelReview() { reviewing = false }
+    fun startReview() { if (canReview) { reviewing = true; sendError = null } }
+    fun cancelReview() { reviewing = false; sendError = null }
 
     /**
      * Builds the envelope from exactly the selected entries' real content (full file content,
@@ -80,6 +110,7 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
      * standing in for what a server would receive.
      */
     fun send(allEntries: List<ChainRecord>, readContent: (String) -> ByteArray?, onSent: () -> Unit) {
+        if (connected) return sendForReal(allEntries, readContent, onSent)
         if (!canReview || sending) return
         sending = true
         val selectedQuestion = question.trim().ifBlank { null }
@@ -122,6 +153,94 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
             reviewing = false
             sending = false
             onSent()
+        }
+    }
+
+    /**
+     * Real case: text-only payload sealed on this phone with her [LegalAdviceEnvelope] for the
+     * lawyer's published public key, then only the ciphertext is uploaded. "Sent" is shown only
+     * after the server has confirmed and returned a case code.
+     */
+    private fun sendForReal(allEntries: List<ChainRecord>, readContent: (String) -> ByteArray?, onSent: () -> Unit) {
+        if (!canSend) return
+        sending = true
+        sendError = null
+        val chosenName = senderName.takeIf { includeName }
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val key = api.lawyerPublicKey()
+                    val replyKey = LegalAdviceCase.randomBase64()
+                    val secret = LegalAdviceCase.randomBase64()
+                    val selected = allEntries.filter { it.id in selectedIds }
+                    val payload = LegalAdviceCase.textOnlyPayload(selected, readContent, question, conflictNames, chosenName, replyKey)
+                    val sealed = LegalAdviceEnvelope.seal(LegalAdviceCase.payloadJson(payload), key.publicKey())
+                    val code = api.submitCase(sealed, key.keyId, LegalAdviceCase.sha256Hex(secret))
+                    val now = OffsetDateTime.now().toString()
+                    LegalAdviceRequest(
+                        id = UUID.randomUUID().toString(),
+                        status = LegalAdviceStatus.SENT,
+                        selectedEntryIds = selectedIds.toList(),
+                        question = payload.question,
+                        conflictNames = payload.conflictNames,
+                        createdAtIso = now,
+                        sentAtIso = now,
+                        envelopeCiphertextBase64 = sealed.ciphertextBase64,
+                        wrappedKeyBase64 = sealed.wrappedKeyBase64,
+                        caseCode = code,
+                        replySecret = secret,
+                        replyKeyBase64 = replyKey,
+                        sentWithName = chosenName != null,
+                    ).also { store.save(it) }
+                }
+            }
+            sending = false
+            result.onSuccess {
+                request = it
+                reviewing = false
+                replyCheck = null
+                onSent()
+            }.onFailure { e ->
+                sendError = (e as? LegalAdviceApiException)?.failure ?: ApiFailure.FAILED
+            }
+        }
+    }
+
+    /** "Check for reply": fetches the encrypted reply with the case secret and decrypts it here. */
+    fun checkForReply() {
+        val current = request ?: return
+        if (!current.isUploaded || checkingReply) return
+        checkingReply = true
+        replyCheck = null
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    api.replyCiphertext(current.caseCode!!, current.replySecret!!)?.let { ct ->
+                        val reply = LegalAdviceCase.decryptReply(ct, current.replyKeyBase64!!)
+                        val now = OffsetDateTime.now().toString()
+                        current.copy(
+                            status = LegalAdviceStatus.ANSWERED,
+                            answeredAtIso = now,
+                            answer = LegalAdviceAnswer(
+                                documentsWell = reply.documentsWell,
+                                missingOrUnclear = reply.missingOrUnclear,
+                                nextSteps = reply.nextSteps,
+                                expectedOutcome = reply.expectedOutcome,
+                                furtherHelp = reply.furtherHelp,
+                                lawyerName = "", // users never see the lawyer's name
+                                barChamber = "",
+                                dateIso = now,
+                            ),
+                        ).also { store.save(it) }
+                    }
+                }
+            }
+            checkingReply = false
+            result.onSuccess { answered ->
+                if (answered != null) request = answered else replyCheck = ReplyCheck.NONE_YET
+            }.onFailure { e ->
+                replyCheck = if ((e as? LegalAdviceApiException)?.failure == ApiFailure.OFFLINE) ReplyCheck.OFFLINE else ReplyCheck.FAILED
+            }
         }
     }
 
@@ -177,6 +296,8 @@ class LegalAdviceViewModel(private val app: Application) : AndroidViewModel(app)
         barChamber = app.getString(R.string.legal_advice_sample_bar_chamber),
         dateIso = nowIso,
     )
+
+    enum class ReplyCheck { NONE_YET, OFFLINE, FAILED }
 
     private companion object {
         const val LAWYER_KEY_ALIAS = "demo_lawyer_rsa"

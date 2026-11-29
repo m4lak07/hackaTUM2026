@@ -37,6 +37,7 @@
     <string name="journal_new">New entry</string>
     <string name="journal_note">Entries are encrypted on this phone. There is no edit - a correction is a new entry. Deleting one removes its content but keeps a signed record that something was deleted.</string>
     <string name="journal_empty">No entries yet.</string>
+    <string name="journal_history_title">History</string>
     <string name="journal_text_label">What happened?</string>
     <string name="journal_keyboard_voice_note">Tip: you can dictate with the microphone on your keyboard. Keyboard voice typing may send your audio to the keyboard provider (for example Google or Samsung).</string>
     <string name="journal_add_location">Add my current location</string>
@@ -55,6 +56,7 @@
     <string name="chain_delete_confirm">Delete</string>
     <string name="chain_delete_action">Delete…</string>
     <string name="chain_content_removed">Content removed on request. A signed deletion record is kept.</string>
+    <string name="entry_detail_close">Close</string>
 
     <string name="export_title">Export (verified)</string>
     <string name="export_warning_title">Before you export</string>
@@ -110,10 +112,7 @@
     <string name="cat_medical_sub">Hospitals, clinics and medical centres near you</string>
     <string name="cat_shelters">Women\'s shelters</string>
     <string name="cat_shelters_sub">A safe place to stay. Reached by phone</string>
-    <string name="cat_support">Counselling &amp; support</string>
-    <string name="cat_support_sub">Someone to talk to: hotlines and advice centres</string>
     <string name="help_all_categories">All categories</string>
-    <string name="help_back_to_list">Back to list</string>
     <string name="help_nearby">Near you</string>
     <string name="help_open_website">Open website</string>
     <string name="help_browser_note">Websites open in your browser and may show up in its history.</string>
@@ -143,14 +142,14 @@
     <string name="legal_info_help_title">Numbers that can help</string>
     <string name="legal_gate_continue">Continue</string>
 
-    <string name="card_source">Open source</string>
+    <string name="card_source">Read more</string>
 
     <string name="legal_sample_warning">Sample text for testing. It may be wrong or incomplete and is not legal advice. Check with a lawyer or an advice service before you act on it.</string>
     <string name="legal_topic_audio">Audio recording</string>
     <string name="legal_topic_photo">Photo of injuries or damage</string>
     <string name="legal_topic_medical">Medical examination</string>
     <string name="legal_section_not_verified">Not yet verified</string>
-    <string name="legal_source_not_verified">Open source (not yet verified)</string>
+    <string name="legal_source_not_verified">Read more (not yet verified)</string>
     <string name="legal_not_yet_verified_short">not yet verified</string>
     <string name="legal_no_content_warning">Nothing has been checked for this place yet. Audio recording may be illegal here - get advice first.</string>
     <string name="legal_info_link">See legal information</string>
@@ -166,9 +165,7 @@
     <string name="entry_import">Messages and screenshots</string>
     <string name="entry_import_sub">Keep threatening messages with date and sender.</string>
     <string name="entry_photo">Photo of injuries or damage</string>
-    <string name="entry_photo_sub">One overview photo and one close-up, with a coin or ruler for scale. No filters.</string>
     <string name="entry_audio">Audio recording</string>
-    <string name="entry_audio_sub">See what applies in your place first.</string>
     <string name="entry_medical">Medical examination</string>
     <string name="entry_medical_sub">Log the date and place of an exam.</string>
 
@@ -177,12 +174,22 @@
     <string name="note_what">What happened (optional)</string>
     <string name="note_who">Who was there (optional)</string>
 
-    <string name="import_add">Import a message or screenshot</string>
+    <string name="import_add">Add screenshots</string>
     <string name="import_sender">Sender (optional)</string>
     <string name="import_badge">imported</string>
 
-    <string name="photo_overview">Add overview photo</string>
-    <string name="photo_closeup">Add close-up photo</string>
+    <string name="photo_overview">Overview photo</string>
+    <string name="photo_closeup">Close-up photo</string>
+    <string name="import_add_more">Add more screenshots</string>
+    <string name="import_screenshot_n">Screenshot %1$d</string>
+    <string name="import_private_notice">Veila keeps encrypted copies of the screenshots. The originals stay in your gallery, so delete them there if someone may look.</string>
+    <string name="medical_injuries">What injuries? (optional)</string>
+    <string name="medical_injuries_hint">For example: bruise on left arm, cut above eye</string>
+    <string name="photo_take">Take photo</string>
+    <string name="photo_pick">From gallery</string>
+    <string name="photo_remove">Remove</string>
+    <string name="photo_failed">That photo couldn\'t be added. Please try again.</string>
+    <string name="photo_private_notice">Veila keeps an encrypted copy that only this app can open. Photos taken here don\'t go to your gallery. A photo you choose from the gallery stays there too, so delete it there if someone may look.</string>
     <string name="photo_scale_hint">Put a coin or ruler next to the injury so the size is clear.</string>
     <string name="photo_no_intimate">Do not take intimate photos here. If you need those documented, a doctor can do it.</string>
 
@@ -198,6 +205,13 @@
     <string name="audio_stop">Stop recording</string>
     <string name="audio_write_instead">Write a note instead</string>
     <string name="audio_length">Length: %1$s</string>
+    <string name="audio_recording_now">Recording…</string>
+    <string name="audio_mic_denied">Veila needs microphone access to record. You can write a note instead.</string>
+    <string name="audio_failed">The recording didn\'t work. Please try again.</string>
+    <string name="audio_private_notice">The recording is encrypted and kept only inside Veila.</string>
+    <string name="audio_play">Play</string>
+    <string name="audio_stop_playback">Stop</string>
+    <string name="audio_cannot_play">Can\'t play this recording</string>
 
     <string name="medical_when">Date of the exam (optional)</string>
     <string name="medical_where">Where (optional)</string>
@@ -218,27 +232,12 @@
     <string name="settings_message_reset">Reset to default</string>
     <string name="settings_message_saved">Saved.</string>
     <string name="emergency_no_numbers">No verified emergency numbers for this place yet. If you are in danger, call your local emergency number.</string>
-    <string name="share_title">Share journal</string>
-    <string name="share_warning_title">Before you share</string>
-    <string name="share_warning_body">The shared file is NOT encrypted. It stays in the sent email and on the recipient\'s phone, and others may see it there. Once sent, it can\'t be taken back.</string>
-    <string name="share_what_body">This creates one text file with every entry, its date and any saved location, and opens your email app with it attached. Photos and recordings are not included. You press send yourself.</string>
-    <string name="share_to">To: %1$s</string>
-    <string name="share_include_all">Include my whole journal</string>
-    <string name="share_button">Create file and open email</string>
-    <string name="share_preparing">Creating file…</string>
-    <string name="share_needs_email">Add an email address to your trusted contact to share the journal.</string>
-    <string name="share_add_email">Add email to trusted contact</string>
-    <string name="share_confirm_title">Share your journal unencrypted?</string>
-    <string name="share_confirm_body">Anyone who can read this email, on your side or the recipient\'s, can read your whole journal.</string>
-    <string name="share_confirm_yes">Share</string>
-    <string name="share_email_subject">Journal</string>
-    <string name="share_email_body">My journal is attached.</string>
     <string name="card_checked">Last checked: %1$s · Not lawyer-reviewed</string>
     <string name="card_checked_reviewed">Last checked: %1$s · Reviewed by a lawyer</string>
 
     <string name="legal_tab_general_title">Rules and tips for your place</string>
     <string name="legal_tab_general_sub">General legal information - not advice about your situation.</string>
-    <string name="legal_tab_advice_sub">Get a free first assessment from a real lawyer, based on your journal.</string>
+    <string name="legal_tab_advice_sub">Ask a lawyer for a short first assessment, based on entries you choose.</string>
 
     <string name="legal_advice">Get legal advice</string>
     <string name="legal_advice_demo_banner">DEMO: no lawyer receives this. Nothing is sent off this device.</string>
@@ -247,7 +246,7 @@
     <string name="legal_advice_unavailable_body">Getting legal advice through Veila is only available in Germany for now.</string>
     <string name="legal_advice_unavailable_help">See help nearby</string>
 
-    <string name="legal_advice_intro_body1">A real, admitted lawyer can read the timeline entries you choose and send back a short written first assessment, free of charge. This is legal information about how it works, not legal advice itself.</string>
+    <string name="legal_advice_intro_body1">An admitted lawyer can read the timeline entries you choose and may send back a short written first assessment. This is information about how it works, not legal advice itself.</string>
     <string name="legal_advice_intro_body2">Only the lawyer who receives your entries can read them. Sending is always optional, and you choose exactly what to include.</string>
     <string name="legal_advice_intro_body3">This is not an emergency service.</string>
     <string name="legal_advice_intro_medical_note">Medical evidence can fade or disappear quickly. If you want a medical exam, don\'t wait for this answer first.</string>
@@ -309,4 +308,58 @@
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="call">Call</string>
+    <string name="emergency_call_label">%1$s: %2$s</string>
+    <string name="help_sort">Sort</string>
+    <string name="help_sort_name">Sort by name</string>
+    <string name="help_sort_distance">Sort by distance (nearest first)</string>
+    <string name="legal_info_not_advice">This is legal information, not legal advice.</string>
+
+    <!-- Legal advice: real (uploaded) cases -->
+    <string name="legal_advice_prototype_line">Prototype, test data only.</string>
+    <string name="legal_advice_prototype_not_sent">Prototype, test data only. Nothing is sent yet.</string>
+    <string name="legal_advice_text_only">Only text is sent: what you wrote and the details you added. Photos and recordings are not included, and neither is your exact location.</string>
+    <string name="legal_advice_text_only_left_out">%1$d photo(s), recording(s) or file(s) in these entries will not be included.</string>
+    <string name="legal_advice_sender_title">Who is sending</string>
+    <string name="legal_advice_send_without_name">Send without my name</string>
+    <string name="legal_advice_send_with_name">Include my name</string>
+    <string name="legal_advice_name_label">Your name</string>
+    <string name="legal_advice_identify_warning">Even if you don\'t include your name, what you wrote in your entries may identify you.</string>
+    <string name="legal_advice_sending">Sending…</string>
+    <string name="legal_advice_error_offline">Couldn\'t connect. Check your internet connection and try again. Nothing was sent.</string>
+    <string name="legal_advice_error_offline_short">Couldn\'t connect. Check your internet connection and try again.</string>
+    <string name="legal_advice_error_no_lawyer">No lawyer is set up to receive cases right now. Nothing was sent.</string>
+    <string name="legal_advice_error_rate">Too many requests right now. Please try again later. Nothing was sent.</string>
+    <string name="legal_advice_error_failed">Something went wrong. Nothing was sent.</string>
+    <string name="legal_advice_case_code">Case code: %1$s</string>
+    <string name="legal_advice_case_code_no_name">The lawyer sees this code, not your name.</string>
+    <string name="legal_advice_case_code_named">The lawyer sees this code and the name you included.</string>
+    <string name="legal_advice_reply_not_guaranteed">A reply is not guaranteed. You can check here whether one has arrived.</string>
+    <string name="legal_advice_check_reply">Check for reply</string>
+    <string name="legal_advice_checking">Checking…</string>
+    <string name="legal_advice_reply_none_yet">No reply yet. You can check again later.</string>
+    <string name="legal_advice_reply_failed">Couldn\'t check for a reply right now. Please try again later.</string>
+    <string name="legal_advice_reply_title">Reply from the lawyer</string>
+    <string name="legal_advice_reply_received">Received %1$s</string>
+    <string name="ok">OK</string>
+    <string name="pdf_download_cd">Download journal as PDF</string>
+    <string name="pdf_send_cd">Send journal as PDF</string>
+    <string name="pdf_download_title">Download journal as PDF</string>
+    <string name="pdf_send_title">Send journal as PDF</string>
+    <string name="pdf_period">Which period?</string>
+    <string name="pdf_from">From: %1$s</string>
+    <string name="pdf_to">To: %1$s</string>
+    <plurals name="pdf_entry_count">
+        <item quantity="one">%1$d entry in this period</item>
+        <item quantity="other">%1$d entries in this period</item>
+    </plurals>
+    <string name="pdf_warning">The PDF is not encrypted and stays visible in your phone\'s files outside Veila. Photos and text are included; audio is not yet.</string>
+    <string name="pdf_create">Create PDF</string>
+    <string name="pdf_creating">Creating PDF…</string>
+    <string name="pdf_progress_entry">Entry %1$d of %2$d</string>
+    <string name="pdf_progress_page">Page %1$d of %2$d</string>
+    <string name="pdf_failed_title">PDF could not be created</string>
+    <string name="pdf_failed_body">Something went wrong while creating the PDF. Please try again.</string>
+    <string name="pdf_saved">PDF saved</string>
+    <string name="pdf_save_failed">The PDF could not be saved there</string>
 </resources>

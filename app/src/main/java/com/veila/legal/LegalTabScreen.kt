@@ -29,11 +29,13 @@ fun LegalTabScreen(onGeneralInfo: () -> Unit, onPersonalAdvice: () -> Unit, onBa
                 title = stringResource(R.string.legal_tab_general_title),
                 subtitle = stringResource(R.string.legal_tab_general_sub),
                 onClick = onGeneralInfo,
+                trailingIcon = R.drawable.ic_know_how,
             )
             BigChoiceButton(
                 title = stringResource(R.string.legal_advice),
                 subtitle = stringResource(R.string.legal_tab_advice_sub),
                 onClick = onPersonalAdvice,
+                trailingIcon = R.drawable.ic_nav_legal,
             )
         }
     }

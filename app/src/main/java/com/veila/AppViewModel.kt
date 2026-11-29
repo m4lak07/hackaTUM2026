@@ -22,7 +22,7 @@ enum class Screen {
     FIRST_RUN, CALCULATOR, HOME, SETTINGS, JOURNAL,
     REGION_PICKER, LEGAL_TAB, LEGAL_INFO, ENTRY_TYPE, ENTRY_LEGAL_GATE,
     ENTRY_NOTE, ENTRY_IMPORT, ENTRY_PHOTO, ENTRY_AUDIO, ENTRY_MEDICAL,
-    EMERGENCY, CONTACT, JOURNAL_SHARE, JOURNAL_EXPORT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
+    EMERGENCY, CONTACT, JOURNAL_EXPORT, HELP, HELP_CATEGORY, HELP_MAP, REGISTER_INFO,
     LEGAL_ADVICE_UNAVAILABLE, LEGAL_ADVICE_INTRO, LEGAL_ADVICE_SELECT, LEGAL_ADVICE_STATUS,
 }
 
@@ -93,6 +93,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var handoffAt: Long? = null
 
     fun markHandoff() { handoffAt = System.currentTimeMillis() }
+
+    /** Back from a camera/gallery hand-off. If the app never actually left the screen (some
+     *  pickers draw on top), drop the mark so the next real backgrounding still locks. */
+    fun endHandoff() { handoffAt = null }
 
     /** App left the screen: lock unless the user went to an app we opened for them. */
     fun onBackground() {

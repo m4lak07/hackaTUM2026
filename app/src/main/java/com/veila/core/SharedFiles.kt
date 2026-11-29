@@ -32,6 +32,12 @@ object SharedFiles {
         return FileProvider.getUriForFile(context, authority(context), file)
     }
 
+    /** A new, empty file in the shared folder, for exports that are written as a stream (the PDF). */
+    fun newFile(context: Context, name: String): File = File(dir(context).apply { mkdirs() }, name)
+
+    /** content:// URI for a file inside the shared folder. */
+    fun uriFor(context: Context, file: File): Uri = FileProvider.getUriForFile(context, authority(context), file)
+
     /** Deletes every temporary shared file. */
     fun clear(context: Context) {
         dir(context).deleteRecursively()

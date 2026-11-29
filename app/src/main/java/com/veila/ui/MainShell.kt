@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.veila.R
+import com.veila.ui.theme.LocalDarkTheme
 
 /** The app's main sections. The first four sit in the bottom bar; settings is top right. */
 enum class ShellTab { EXPERT, EMERGENCY, EVIDENCE, MAP, SETTINGS }
@@ -135,27 +136,28 @@ private fun ShellHeader(settingsSelected: Boolean, onSettings: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painterResource(R.drawable.veila_logo),
+            // Follows the app's own theme choice (Settings), which can differ from the phone's.
+            painterResource(if (LocalDarkTheme.current) R.drawable.veila_logo_dark else R.drawable.veila_logo),
             contentDescription = stringResource(R.string.app_name),
             modifier = Modifier.height(52.dp),
         )
         Spacer(Modifier.weight(1f))
         val fill by animateColorAsState(
-            if (settingsSelected) colors.primaryContainer else Color.Transparent, label = "settingsFill",
+            if (settingsSelected) colors.secondaryContainer else Color.Transparent, label = "settingsFill",
         )
         Box(
             Modifier
                 .size(46.dp)
                 .clip(CircleShape)
                 .background(fill)
-                .border(StrokeWidth, colors.primary, CircleShape)
+                .border(StrokeWidth, colors.secondary, CircleShape)
                 .selectable(selected = settingsSelected, role = Role.Tab, onClick = onSettings),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painterResource(R.drawable.ic_nav_settings),
                 contentDescription = stringResource(R.string.settings),
-                tint = colors.primary,
+                tint = colors.secondary,
                 modifier = Modifier.size(24.dp),
             )
         }

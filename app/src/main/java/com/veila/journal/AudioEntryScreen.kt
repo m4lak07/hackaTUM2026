@@ -7,12 +7,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.veila.ui.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.veila.ui.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.veila.ui.TextButton
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -24,13 +30,17 @@ import com.veila.ui.AppScaffold
 import java.util.Locale
 
 /**
- * Audio recording. Starts only on a deliberate tap; never on opening the screen. "Write a note
- * instead" is always offered - a safer alternative is never the wrong thing to offer.
+ * Audio recording from the microphone. Starts only on a deliberate tap; never on opening the
+ * screen. "Write a note instead" is always offered - a safer alternative is never wrong.
  */
 @Composable
 fun AudioEntryScreen(
     recording: Boolean,
     durationMs: Long,
+    level: Float,
+    hasRecording: Boolean,
+    error: Boolean,
+    micDenied: Boolean,
     saving: Boolean,
     canSave: Boolean,
     region: Region?,
@@ -42,6 +52,8 @@ fun AudioEntryScreen(
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
 ) {
+    // Leaving the screen mid-recording stops it; what was recorded so far can still be saved.
+    DisposableEffect(Unit) { onDispose { onStop() } }
     AppScaffold(stringResource(R.string.entry_audio), onQuickExit, onBack) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -54,14 +66,21 @@ fun AudioEntryScreen(
                 Text(stringResource(R.string.audio_write_instead))
             }
             if (recording) {
-                Text(stringResource(R.string.audio_length, formatDuration(durationMs)), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.audio_recording_now) + "  " + formatDuration(durationMs),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                LevelBar(level)
                 Button(onClick = onStop, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.audio_stop)) }
             } else {
                 Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.audio_start)) }
-                if (durationMs > 0) Text(stringResource(R.string.audio_length, formatDuration(durationMs)))
+                if (hasRecording) Text(stringResource(R.string.audio_length, formatDuration(durationMs)))
             }
+            if (micDenied) Text(stringResource(R.string.audio_mic_denied), color = MaterialTheme.colorScheme.error)
+            else if (error) Text(stringResource(R.string.audio_failed), color = MaterialTheme.colorScheme.error)
             Text(
-                stringResource(R.string.simulated_notice),
+                stringResource(R.string.audio_private_notice),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -75,6 +94,20 @@ fun AudioEntryScreen(
             }
         }
     }
+}
+
+/** Live microphone level. Flat means no sound is reaching the microphone. */
+@Composable
+private fun LevelBar(level: Float) {
+    // Speech peaks sit low on a linear scale; a square root makes normal talking clearly visible.
+    val shown by animateFloatAsState(kotlin.math.sqrt(level), animationSpec = tween(90), label = "micLevel")
+    LinearProgressIndicator(
+        progress = { shown },
+        modifier = Modifier.fillMaxWidth().height(10.dp),
+        color = MaterialTheme.colorScheme.primary,
+        trackColor = MaterialTheme.colorScheme.primaryContainer,
+        drawStopIndicator = {},
+    )
 }
 
 private fun formatDuration(ms: Long): String {

@@ -23,7 +23,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.veila.ui.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,8 +51,8 @@ fun legalTopicTitle(topic: LegalTopic): String = stringResource(
 )
 
 /**
- * Renders one place's legal information in the same layout for every place: a quiet sample-text
- * note, then one card per topic (title, status pill, plain text, "Open source" links), then
+ * Renders one place's legal information in the same layout for every place: a warning only when
+ * nothing has been checked for the place, then one card per topic (title, status pill, plain text, "Read more" links), then
  * "Last checked". Cards fold open on tap so the page stays short; [only] limits it to one topic
  * (used before capturing that kind of entry) and shows that card open.
  */
@@ -60,16 +60,16 @@ fun legalTopicTitle(topic: LegalTopic): String = stringResource(
 fun LegalInfoBody(info: LegalInfo, onOpenSource: (String) -> Unit, only: LegalTopic? = null) {
     val accent = MaterialTheme.colorScheme.secondary // dark accent
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(Icons.Outlined.Info, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
-            Text(
-                stringResource(
-                    if (legalStatus(info) == LegalStatus.NO_CONTENT_AUDIO_WARNING) R.string.legal_no_content_warning
-                    else R.string.legal_sample_warning
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = accent,
-            )
+        Text(stringResource(R.string.legal_info_not_advice), style = MaterialTheme.typography.bodyMedium, color = accent)
+        if (legalStatus(info) == LegalStatus.NO_CONTENT_AUDIO_WARNING) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Outlined.Info, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                Text(
+                    stringResource(R.string.legal_no_content_warning),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = accent,
+                )
+            }
         }
         LegalTopic.entries.filter { only == null || it == only }.forEach { topic ->
             val s = info.section(topic) ?: return@forEach

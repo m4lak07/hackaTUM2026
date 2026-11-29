@@ -7,9 +7,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.veila.ui.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.veila.ui.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,16 +23,22 @@ import com.veila.region.RegionHeader
 import com.veila.region.SafetyNoticeCard
 import com.veila.ui.AppScaffold
 
-/** Messages and screenshots. Capture is simulated; the saved entry is labelled "imported". */
+/**
+ * Messages and screenshots. Screenshots come from the system photo picker (several at once);
+ * Veila keeps encrypted copies. The saved entry is labelled "imported".
+ */
 @Composable
 fun ImportEntryScreen(
     senderText: String,
-    added: Boolean,
+    shots: List<MediaRef>,
+    error: Boolean,
     saving: Boolean,
     canSave: Boolean,
     region: Region?,
+    readContent: (String) -> ByteArray?,
     onSenderChange: (String) -> Unit,
-    onImport: () -> Unit,
+    onAddScreenshots: () -> Unit,
+    onRemoveScreenshot: (MediaRef) -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
     onQuickExit: () -> Unit,
@@ -50,17 +57,25 @@ fun ImportEntryScreen(
                 label = { Text(stringResource(R.string.import_sender)) },
                 modifier = Modifier.fillMaxWidth(),
             )
-            OutlinedButton(onClick = onImport, enabled = !added, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.import_add))
+            shots.forEachIndexed { i, shot ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            stringResource(R.string.import_screenshot_n, i + 1),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.secondary,
+                        )
+                        VaultImage(shot.file, readContent, null, whole = true)
+                        OutlinedButton(onClick = { onRemoveScreenshot(shot) }) { Text(stringResource(R.string.photo_remove)) }
+                    }
+                }
             }
-            if (added) {
-                Text(
-                    "✓ " + stringResource(R.string.import_badge),
-                    color = MaterialTheme.colorScheme.primary,
-                )
+            Button(onClick = onAddScreenshots, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(if (shots.isEmpty()) R.string.import_add else R.string.import_add_more))
             }
+            if (error) Text(stringResource(R.string.photo_failed), color = MaterialTheme.colorScheme.error)
             Text(
-                stringResource(R.string.simulated_notice),
+                stringResource(R.string.import_private_notice),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

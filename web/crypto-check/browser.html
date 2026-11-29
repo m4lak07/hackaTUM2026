@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Veila crypto check</title>
+<pre id="result">running</pre>
+<script type="module">
+  // Milestone 0, browser half: opens out/sealed.json (from the Kotlin test) with WebCrypto.
+  import { openEnvelope } from "/src/lawyer/envelope.ts";
+  const el = document.getElementById("result");
+  try {
+    const sealed = await (await fetch("/crypto-check/out/sealed.json")).json();
+    const { pkcs8Base64 } = await (await fetch("/crypto-check/out/test-private.json")).json();
+    const raw = Uint8Array.from(atob(pkcs8Base64), (c) => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey("pkcs8", raw, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+    const text = await openEnvelope(sealed, key);
+    el.textContent = (text === sealed.expectedPlaintext ? "BROWSER MATCH " : "BROWSER MISMATCH ") + text.slice(0, 60);
+  } catch (e) {
+    el.textContent = "BROWSER ERROR " + e;
+  }
+</script>

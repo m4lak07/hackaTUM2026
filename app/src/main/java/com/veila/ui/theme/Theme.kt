@@ -3,7 +3,12 @@ package com.veila.ui.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import com.veila.core.ThemeMode
+
+/** True when the app is drawing in dark colours: the in-app choice, not just the phone's setting. */
+val LocalDarkTheme = staticCompositionLocalOf { false }
 
 @Composable
 fun VeilaTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit) {
@@ -12,8 +17,7 @@ fun VeilaTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Un
         colorScheme = if (dark) DarkColors else LightColors,
         typography = AppTypography,
         shapes = AppShapes,
-        content = content,
-    )
+    ) { CompositionLocalProvider(LocalDarkTheme provides dark, content = content) }
 }
 
 /** Whether [this] choice means dark colours right now (SYSTEM follows the phone). */
