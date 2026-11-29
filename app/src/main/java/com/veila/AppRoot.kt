@@ -241,7 +241,6 @@ private fun AppScreens(vm: AppViewModel, screen: Screen, onQuickExit: () -> Unit
                 onPdfCreate = journal::createPdf,
                 onPdfCancel = journal::cancelPdf,
                 onPdfDismiss = journal::closePdfDialog,
-                onExport = { journal.startExport(); vm.go(Screen.JOURNAL_EXPORT) },
                 onDelete = { journal.deleteChainEntry(it) },
                 onBack = null,
                 onQuickExit = onQuickExit,

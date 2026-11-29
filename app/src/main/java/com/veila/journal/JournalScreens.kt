@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.toggleable
@@ -81,7 +82,6 @@ fun JournalScreen(
     onPdfCreate: () -> Unit,
     onPdfCancel: () -> Unit,
     onPdfDismiss: () -> Unit,
-    onExport: () -> Unit,
     onDelete: (String) -> Unit,
     onBack: (() -> Unit)? = null,
     onQuickExit: () -> Unit,
@@ -91,63 +91,65 @@ fun JournalScreen(
     val legacyEntries = entries.orEmpty()
     val isEmpty = entries != null && entries.isEmpty() && chainEntries.isEmpty()
     AppScaffold(stringResource(R.string.journal), onQuickExit, onBack) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = onNew, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.journal_new)) }
-            NoteText(stringResource(R.string.journal_note))
-            if (chainEntries.isNotEmpty()) NoteText(stringResource(R.string.chain_meaning_note))
-            if (chainStatus is ChainResult.Failed) {
-                ChainFailureBanner(chainStatus)
-            }
-            if (chainEntries.isNotEmpty()) {
-                OutlinedButton(onClick = onExport, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.export_title))
+        // One scrolling list for the whole page: the buttons and notes scroll away upwards, so the
+        // history gets the full screen instead of the space left under them.
+        LazyColumn(
+            Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(16.dp),
+        ) {
+            item {
+                Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Button(onClick = onNew, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.journal_new)) }
+                    NoteText(stringResource(R.string.journal_note))
+                    if (chainEntries.isNotEmpty()) NoteText(stringResource(R.string.chain_meaning_note))
+                    if (chainStatus is ChainResult.Failed) {
+                        ChainFailureBanner(chainStatus)
+                    }
+                    // "History" on the left, the journal-as-PDF buttons (Download, Send) on the right.
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            stringResource(R.string.journal_history_title),
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
+                            OutlinedIconButton(onClick = onPdfDownload) {
+                                Icon(painterResource(R.drawable.ic_download), stringResource(R.string.pdf_download_cd), Modifier.size(20.dp))
+                            }
+                            OutlinedIconButton(onClick = onPdfSend) {
+                                Icon(painterResource(R.drawable.ic_share), stringResource(R.string.pdf_send_cd), Modifier.size(20.dp))
+                            }
+                        }
+                    }
+                    if (isEmpty) Text(stringResource(R.string.journal_empty))
                 }
             }
-            // "History" on the left, the journal-as-PDF buttons (Download, Send) on the right.
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.journal_history_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                if (!entries.isNullOrEmpty() || chainEntries.isNotEmpty()) {
-                    OutlinedIconButton(onClick = onPdfDownload) {
-                        Icon(painterResource(R.drawable.ic_download), stringResource(R.string.pdf_download_cd), Modifier.size(20.dp))
-                    }
-                    OutlinedIconButton(onClick = onPdfSend) {
-                        Icon(painterResource(R.drawable.ic_share), stringResource(R.string.pdf_send_cd), Modifier.size(20.dp))
-                    }
-                }
-            }
-            if (isEmpty) Text(stringResource(R.string.journal_empty))
             // One continuous timeline line runs across both groups below - chain entries (newest)
             // then legacy entries - so isFirst/isLast are computed against the combined sequence,
             // not per group, otherwise the line would visibly break where the groups meet.
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                itemsIndexed(chainEntries, key = { _, r -> "chain-" + r.id }) { index, r ->
-                    ChainEntryCard(
-                        record = r,
-                        fmt = fmt,
-                        timestamp = timestampFor(r.id),
-                        deleted = isDeleted(r.id),
-                        readContent = readContent,
-                        onDelete = { confirmDeleteId = r.id },
-                        isFirst = index == 0,
-                        isLast = index == chainEntries.lastIndex && legacyEntries.isEmpty(),
-                    )
-                }
-                itemsIndexed(legacyEntries, key = { _, e -> "legacy-" + e.createdAt }) { index, e ->
-                    LegacyEntryCard(
-                        e = e,
-                        fmt = fmt,
-                        isFirst = index == 0 && chainEntries.isEmpty(),
-                        isLast = index == legacyEntries.lastIndex,
-                    )
-                }
+            itemsIndexed(chainEntries, key = { _, r -> "chain-" + r.id }) { index, r ->
+                ChainEntryCard(
+                    record = r,
+                    fmt = fmt,
+                    timestamp = timestampFor(r.id),
+                    deleted = isDeleted(r.id),
+                    readContent = readContent,
+                    onDelete = { confirmDeleteId = r.id },
+                    isFirst = index == 0,
+                    isLast = index == chainEntries.lastIndex && legacyEntries.isEmpty(),
+                )
+            }
+            itemsIndexed(legacyEntries, key = { _, e -> "legacy-" + e.createdAt }) { index, e ->
+                LegacyEntryCard(
+                    e = e,
+                    fmt = fmt,
+                    isFirst = index == 0 && chainEntries.isEmpty(),
+                    isLast = index == legacyEntries.lastIndex,
+                )
             }
         }
     }
